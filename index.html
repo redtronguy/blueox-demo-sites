@@ -3,46 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blue Ox Cannabis Co. — Website Concepts</title>
+<title>Blue Ox Cannabis Company · Website Concepts</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="assets/ox.svg">
+<link rel="icon" href="assets/logos/blueox-store-logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;background:#0f1720;color:#e9eef2;min-height:100vh;padding:56px 24px}
-.wrap{max-width:1100px;margin:0 auto}
-.top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-.top svg{width:40px;height:40px;color:#5b8fd6}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.top img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 2px #5b8fd6}
 h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.02em}
-.lede{color:#9fb0bd;max-width:44em;margin:8px 0 40px;font-size:17px;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-a.card{display:block;text-decoration:none;color:inherit;border-radius:20px;overflow:hidden;background:#17222d;border:1px solid #243342;transition:transform .2s,border-color .2s}
+.lede{color:#9fb0bd;max-width:46em;margin:10px 0 40px;font-size:17px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+a.card{display:block;text-decoration:none;color:inherit;border-radius:18px;overflow:hidden;background:#17222d;border:1px solid #243342;transition:transform .2s,border-color .2s}
 a.card:hover{transform:translateY(-4px);border-color:#5b8fd6}
-.prev{height:210px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
-.prev b{font-size:26px;line-height:1.05}
-.one .prev{background:linear-gradient(180deg,#e8f1f5,#d6e7ef 60%,#f6f1e7);color:#1f4e6b;font-family:Georgia,serif}
-.two .prev{background:linear-gradient(180deg,#0e1a14,#2b4632);color:#f2e8d5;border-bottom:8px solid #b23a2b;font-family:Georgia,serif}
-.two .prev b span{color:#b23a2b}
-.three .prev{background:radial-gradient(circle at 85% 10%,#2346ff 0,transparent 55%),#0b0d12;color:#fff}
-.three .prev b{font-size:30px;letter-spacing:-.03em}
+.prev{aspect-ratio:16/9;background:#0b1118}
+.prev img{width:100%;height:100%;object-fit:cover;display:block}
 .info{padding:20px 22px 24px}
 .info small{color:#5b8fd6;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
-.info h2{font-size:20px;margin:6px 0 8px}
+.info h2{font-size:21px;margin:6px 0 8px}
 .info p{color:#9fb0bd;font-size:14px;line-height:1.55}
-.note{margin-top:40px;color:#6f8291;font-size:13px;line-height:1.6;border-top:1px solid #243342;padding-top:20px}
-@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.info .go{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:#8fb6ee}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.facts div{background:#17222d;border:1px solid #243342;border-radius:12px;padding:14px 16px;font-size:14px;color:#9fb0bd}
+.facts b{display:block;color:#e9eef2;font-size:15px;margin-bottom:2px}
+.note{margin-top:30px;color:#6f8291;font-size:13px;line-height:1.6;border-top:1px solid #243342;padding-top:20px}
+@media (max-width:900px){.grid,.facts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
- <div class="top"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M4 12c3 11 11 14 18 14h20c7 0 15-3 18-14-1 13-7 20-14 21l-2 14c-1 7-5 12-12 12s-11-5-12-12l-2-14C11 32 5 25 4 12z"/></svg><h1>Blue Ox Cannabis Co.</h1></div>
- <p class="lede">Three website directions to choose from. Each one is a working demo: click around, try the menu filters and view it on your phone. Pick the one that feels most like the shop (or mix and match), and it becomes the real site.</p>
+ <div class="top"><img src="assets/logos/blueox-store-logo.webp" alt=""><h1>Blue Ox Cannabis Company</h1></div>
+ <p class="lede">Three website directions for Blue Ox. Each one is a working demo built on the shop's real details and live menu. Click around, try the menu filters and open it on your phone. Pick the one that feels most like the shop, or mix and match, and it becomes the real site.</p>
  <div class="grid">
-  <a class="card one" href="lakeside/index.html"><div class="prev"><b>Your Lake Country Dispensary.</b></div><div class="info"><small>Concept 1</small><h2>Lake Country Retro</h2><p>A 1970s Minnesota lake-resort poster with a sunset dock, a vintage ox badge, and postcard product cards.</p></div></a>
-  <a class="card two" href="northwoods/index.html"><div class="prev"><b>Legendary Northwoods <span>Cannabis.</span></b></div><div class="info"><small>Concept 2</small><h2>Northwoods Lodge</h2><p>Bold and rugged. Buffalo plaid, pine forest and slab type that leans into the blue ox legend. Fun and very local.</p></div></a>
-  <a class="card three" href="modern/index.html"><div class="prev"><b>Order ahead.<br>Pick up fast.</b></div><div class="info"><small>Concept 3</small><h2>Modern / Shop-first</h2><p>Clean and app-like. Search, a working cart and order-ahead front and center. Built to drive online pickup orders.</p></div></a>
+  <a class="card" href="lakeside/index.html"><div class="prev"><img src="assets/preview-lakeside.webp" alt="Lake Country Retro preview"></div><div class="info"><small>Concept 1</small><h2>Lake Country Retro</h2><p>A 1970s Minnesota lake-resort poster: sunset dock, postcard categories and warm vintage colors. Friendly and very local.</p><span class="go">Open concept →</span></div></a>
+  <a class="card" href="northwoods/index.html"><div class="prev"><img src="assets/preview-northwoods.webp" alt="Northwoods Lodge preview"></div><div class="info"><small>Concept 2</small><h2>Northwoods Lodge</h2><p>Navy, gold and pine. A snowy lodge storefront with rich wood-toned category cards. Premium and rugged.</p><span class="go">Open concept →</span></div></a>
+  <a class="card" href="modern/index.html"><div class="prev"><img src="assets/preview-modern.webp" alt="Modern Apothecary preview"></div><div class="info"><small>Concept 3</small><h2>Modern Apothecary</h2><p>Clean cream and cobalt with botanical line art. Built around education: First Visit, Product Types and Minnesota Law.</p><span class="go">Open concept →</span></div></a>
  </div>
- <p class="note">Demo concepts only. Addresses, hours, products, prices and promos are placeholders. The live site would include the shop's real details, a live menu integration and a final compliance review against Minnesota OCM advertising rules.</p>
+ <div class="facts">
+  <div><b>1112 Jackson Ave</b>Detroit Lakes, MN 56501</div>
+  <div><b>Mon – Sat, 11am – 7pm</b>Closed Sunday</div>
+  <div><b>(218) 997-9859</b>blueoxthc@gmail.com</div>
+  <div><b>Live menu</b><a href="https://blueox.dispensary.shop/rec/menu" style="color:#8fb6ee" target="_blank" rel="noopener">blueox.dispensary.shop</a></div>
+ </div>
+ <p class="note">Demo concepts. All three use the real address, hours, phone, Flowhub menu (snapshot pulled November 30, 2026, prices include tax), grower info and the shop's own logo. Hero and category artwork comes from the concept mockups. Product and grower photos belong to their brands and are shown for preview only. A final compliance review against Minnesota OCM advertising rules happens before launch.</p>
 </div>
 </body>
 </html>
