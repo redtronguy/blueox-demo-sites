@@ -4,7 +4,7 @@ Three static demo sites for Blue Ox Cannabis Co. (Detroit Lakes, MN), hosted on 
 
 | Concept | Path | Vibe |
 |---|---|---|
-| 1. Lakeside | `/lakeside/` | Light, calm, boutique. Lake blues and serif type |
+| 1. Lake Country Retro | `/lakeside/` | 1970s Minnesota lake-resort poster with a desktop homepage mockup |
 | 2. Northwoods Lodge | `/northwoods/` | Rugged, plaid, slab type. Leans into the blue ox legend |
 | 3. Modern / Shop-first | `/modern/` | App-like. Search, cart and order-ahead first |
 
