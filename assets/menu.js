@@ -11,5 +11,6 @@ window.BLUEOX_STORE={
  "shop": "https://blueox.dispensary.shop/rec/menu",
  "maps": "https://www.google.com/maps/search/?api=1&query=Blue+Ox+Cannabis+Company+1112+Jackson+Ave+Detroit+Lakes+MN",
  "license": "MICRO-L24-000333-01-AUR",
+ "hours": "Mon-Sat 11am-7pm, closed Sunday",
  "pulled": "2026-11-30"
 };
