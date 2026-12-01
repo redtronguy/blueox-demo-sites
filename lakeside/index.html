@@ -20,7 +20,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;font-family:"Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
@@ -68,7 +68,7 @@ nav.links a:hover{color:var(--orange)}
 .hero .pin{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-weight:700;color:#f3e7cf;background:rgba(31,53,39,.35);padding:6px 14px;border-radius:999px;font-size:15px}
 
 /* postcards */
-.cards{background:var(--cream);padding:30px 0 30px}
+.cards{background:var(--cream);padding:30px 0 30px;overflow:hidden}
 .cards .wrap{max-width:1520px}
 .rail-wrap{position:relative;z-index:2}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*24px)/4.15);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 16px;scrollbar-width:none}
@@ -88,7 +88,7 @@ nav.links a:hover{color:var(--orange)}
 .postcard .cap{display:flex;justify-content:space-between;align-items:center;padding:10px 4px 2px;font-size:14px;font-weight:700;color:#6b5a3c}
 .postcard .cap b{color:var(--rust)}
 .rail-btn{position:absolute;top:50%;transform:translateY(-60%);width:46px;height:46px;border-radius:50%;border:0;background:var(--pine-d);color:var(--cream);font-size:22px;cursor:pointer;z-index:3;box-shadow:0 4px 10px rgba(0,0,0,.2)}
-.rail-btn.next{right:-12px}.rail-btn.prev{left:-12px}
+.rail-btn.next{right:6px}.rail-btn.prev{left:6px}
 .rail-btn[disabled]{opacity:0;pointer-events:none}
 
 /* MN band */
@@ -172,7 +172,7 @@ section{padding:88px 0}
 .faq p{font-size:15px;color:#5b5140}
 
 /* footer */
-footer{background:var(--footer);color:var(--paper)}
+footer,.infobar{background:var(--footer);color:var(--paper)}
 .foot-row{display:grid;grid-template-columns:1fr 1fr 1fr;position:relative;z-index:2}
 .foot-row>div{display:flex;align-items:center;gap:14px;padding:26px 28px;border-right:2px solid rgba(251,241,221,.25)}
 .foot-row>div:last-child{border-right:0}
@@ -211,6 +211,7 @@ footer{background:var(--footer);color:var(--paper)}
  .hero .art{background-size:cover;background-position:70% center}
  .hero .art::before{background:linear-gradient(180deg,rgba(74,117,133,.92) 0%,rgba(74,117,133,.75) 55%,rgba(74,117,133,.35) 100%)}
  .foot-row{grid-template-columns:1fr}.foot-row>div{border-right:0;border-bottom:2px solid rgba(251,241,221,.25)}
+ .infobar .foot-row>div:last-child{display:none}
 }
 @media (max-width:600px){
  .wrap{padding:0 18px}
@@ -281,7 +282,14 @@ footer{background:var(--footer);color:var(--paper)}
   <svg viewBox="0 0 100 110" aria-hidden="true"><path fill="#f6e6c8" d="M10 2h12v7h8l4 3 14 1 10 4h12l12 4 15 2-16 11-12 10-6 8v9l4 6 6 6 10 6 8 8v21H12V34L8 12z"/></svg>
   <span class="bar"></span>
   <h2>Grown in Minnesota</h2>
-  <p>Everything on our shelves comes from licensed Minnesota growers, including Otter Tail County's own Northern Cultivators.</p>
+ </div>
+</div>
+
+<div class="infobar grain">
+ <div class="foot-row">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="#fbf1dd" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Detroit Lakes, MN</b><em>1112 Jackson Ave</em></div></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="#fbf1dd" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg><div><b>Mon – Sat, 11am – 7pm</b><em>Closed Sundays</em></div></div>
+  <div><div><b>21+ only.</b><em>Keep out of reach of children.</em></div></div>
  </div>
 </div>
 
@@ -347,9 +355,9 @@ footer{background:var(--footer);color:var(--paper)}
 
 <footer class="grain">
  <div class="foot-row">
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="#fbf1dd" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Detroit Lakes, MN</b><em>1112 Jackson Ave</em></div></div>
-  <div><svg viewBox="0 0 24 24" fill="none" stroke="#fbf1dd" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg><div><b>Mon – Sat, 11am – 7pm</b><em>Closed Sundays · (218) 997-9859</em></div></div>
-  <div><div><b>21+ only.</b><em>Keep out of reach of children.</em></div></div>
+  <div><div><b>Blue Ox Cannabis Company</b><em>Your lake country dispensary</em></div></div>
+  <div><div><b><a href="tel:+12189979859" style="text-decoration:none">(218) 997-9859</a></b><em>blueoxthc@gmail.com</em></div></div>
+  <div><div><b><a href="https://blueox.dispensary.shop/rec/menu" target="_blank" rel="noopener" style="text-decoration:none">Live menu ↗</a></b><em>Order ahead for pickup</em></div></div>
  </div>
  <div class="legal"><div class="wrap">
   <strong>Warning:</strong> Cannabis products are not for use by anyone under the age of 21. Cannabis use may cause drowsiness, affect focus, reaction time, and decision-making. These products are not evaluated or approved by the FDA. Pregnant people should avoid cannabis due to the risk of low birth weight, premature birth, stillbirth, and harm to fetal brain development.<br>

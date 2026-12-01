@@ -37,14 +37,15 @@ nav.links a{font:600 19px Figtree;letter-spacing:.18em;text-decoration:none}
 nav.links a:hover{color:var(--cobalt)}
 .menu-toggle{display:none;background:none;border:2px solid var(--ink);color:var(--ink);font-size:20px;padding:2px 12px;cursor:pointer}
 
-.hero{position:relative;min-height:380px;overflow:hidden;display:flex;align-items:center}
-.hero .art{position:absolute;top:0;right:0;bottom:0;width:60%;background:url(img/hero-apothecary.webp) left center/cover no-repeat}
+.hero{position:relative;min-height:max(360px,21.9vw);overflow:hidden;display:flex;align-items:center}
+.hero .art{position:absolute;top:0;right:0;bottom:0;width:60%;background:url(img/hero-apothecary.webp) right center/cover no-repeat}
 .hero .art::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(251,243,234,0) 8%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:40px;padding-bottom:50px}
-.hero .copy{max-width:41%}
-.hero h1{font:600 clamp(44px,4.2vw,74px) Newsreader;line-height:1.02;letter-spacing:-.015em}
+.hero .copy{--cw:calc(40vw - max(0px,(100vw - 1560px)/2) - 76px);max-width:var(--cw)}
+.hero h1{font:600 clamp(36px,calc(var(--cw)/8.6),76px) Newsreader;line-height:1.02;letter-spacing:-.015em;white-space:nowrap}
 .hero p{font-size:clamp(18px,1.4vw,23px);color:#33302b;margin:18px 0 28px;line-height:1.35}
-.hero .ctas{display:flex;gap:28px;flex-wrap:wrap}
+.hero .ctas{display:flex;gap:16px;flex-wrap:wrap}
+.hero .btn{padding:15px 26px;font-size:15px;letter-spacing:.16em;white-space:nowrap}
 
 section{padding:40px 0}
 #featured{padding-top:18px}
@@ -141,6 +142,9 @@ section{padding:40px 0}
 .gate-card .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .gate-card .btn{font-size:14px;padding:13px 26px}
 
+@media (max-width:1450px){
+ .hero .ctas{gap:16px}.hero .btn{padding:14px 24px;font-size:15px;letter-spacing:.16em}
+}
 @media (max-width:1250px){
  .wrap{padding:0 32px}
  .fcard h3{font-size:26px}.fcard .p{font-size:24px}.fcard .tx{padding-left:18px;margin-left:16px}
@@ -155,6 +159,8 @@ section{padding:40px 0}
  .brand b{font-size:26px}
  .hero{flex-direction:column;align-items:stretch}
  .hero .copy{max-width:none}
+ .hero h1{white-space:normal;font-size:clamp(36px,6vw,56px)}
+ .hero h1 br{display:none}
  .hero .art{position:relative;width:100%;height:300px}
  .hero .art::before{display:none}
  .hero .art{background-position:70% center}
@@ -198,7 +204,7 @@ section{padding:40px 0}
 <section class="hero" style="padding:0">
  <div class="art" role="img" aria-label="Concept illustration: glass jars on a stone pedestal with botanical line art"></div>
  <div class="wrap">
-  <div class="copy"><h1>Craft Cannabis, Clearly Explained.</h1>
+  <div class="copy"><h1>Craft Cannabis, <br>Clearly Explained.</h1>
   <p>A boutique Minnesota dispensary with guidance for every experience level.</p>
   <div class="ctas"><a href="#shop" class="btn btn-blue">Shop Now</a><a href="#learn" class="btn btn-line" data-learn="first">New Here? Start Here</a></div></div>
  </div>
@@ -293,8 +299,8 @@ section{padding:40px 0}
  const money=p=>'$'+(p%1?p.toFixed(2):p);
  const DARK=/nativecare-logo|classified/;
  // featured: three real flowers with real photos
- const pick=['Super Boof (3.5g jar)','Black Haze','Octane Mintz (pre-pack)'];
- $('feat').innerHTML=pick.map(n=>M.find(i=>i.n===n)).filter(Boolean).map(i=>`<a class="fcard" href="#shop" data-f="${i.c}"><div class="ph"><img src="../${i.img}" alt="${i.b} ${i.n}"></div><div class="tx"><h3>${i.n.replace(/ \(.*\)/,'')}</h3><div class="s">${i.s||'Flower'}<br>${i.thc.replace('THC ','')} THC<small>${i.b} · ${i.size}</small></div><div class="p">${money(i.p)}</div></div></a>`).join('');
+ const pick=['Black Haze','Flower IX - Topanga Canyon','Cap Junky'];
+ $('feat').innerHTML=pick.map(n=>M.find(i=>i.n===n)).filter(Boolean).map(i=>`<a class="fcard" href="#shop" data-f="${i.c}"><div class="ph"><img src="../${i.img}" alt="${i.b} ${i.n}"></div><div class="tx"><h3>${i.n.replace(/ \(.*\)/,'').replace('Flower IX - ','')}</h3><div class="s">${i.s||'Flower'}<br>${i.thc.replace('THC ','')} THC<small>${i.b} · ${i.size}</small></div><div class="p">${money(i.p)}</div></div></a>`).join('');
  const CANN=['flower','rosin','preroll','vape','edible'];
  let filter='all',limit=12;
  function card(i){
