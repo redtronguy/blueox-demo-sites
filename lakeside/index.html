@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Ox Cannabis Co. — Detroit Lakes, MN</title>
+<meta name="description" content="Blue Ox Cannabis Co. — a lake-country cannabis dispensary in Detroit Lakes, Minnesota. Adults 21+.">
+<link rel="icon" href="../assets/ox.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--lake:#1f4e6b;--lake-2:#2f6f93;--sky:#e8f1f5;--sand:#f6f1e7;--ink:#1b2a33;--muted:#5b6b75;--line:#d9e3e8;--accent:#c9a46a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15}
+.demo-bar{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+.demo-bar a{color:var(--accent)}
+header{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-size:21px;font-weight:600;color:var(--lake)}
+.brand svg{width:34px;height:34px;color:var(--lake)}
+.links{display:flex;gap:28px;list-style:none;font-size:15px;font-weight:500}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--lake)}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--lake);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer}
+.btn:hover{background:var(--lake-2)}
+.btn.ghost{background:transparent;color:var(--lake);border:1.5px solid var(--lake)}
+.menu-toggle{display:none;background:none;border:0;font-size:26px;color:var(--lake);cursor:pointer}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky) 0%,#d6e7ef 60%,var(--sand) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:88px;padding-bottom:120px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;color:var(--lake-2)}
+.hero h1{font-size:clamp(40px,5.4vw,64px);margin:14px 0 18px;color:var(--lake)}
+.hero p{font-size:18px;color:var(--muted);max-width:30em}
+.hero .ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-art{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#fff6e0 0 18%,transparent 19%),linear-gradient(180deg,#f3d9a8 0%,#e9b98a 45%,var(--lake-2) 46%,var(--lake) 100%);box-shadow:0 30px 60px rgba(31,78,107,.25);position:relative}
+.hero-art::after{content:"";position:absolute;left:12%;right:12%;top:46%;height:3px;background:rgba(255,255,255,.5);box-shadow:0 18px 0 rgba(255,255,255,.3),0 36px 0 rgba(255,255,255,.18)}
+.waves{position:absolute;bottom:-1px;left:0;width:100%;height:70px}
+section{padding:96px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 52px}
+.sec-head h2{font-size:clamp(30px,3.6vw,42px);color:var(--lake);margin:10px 0 12px}
+.sec-head p{color:var(--muted)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 22px;text-align:center;transition:transform .2s,box-shadow .2s}
+.cat:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,78,107,.1)}
+.cat .ico{font-size:34px}
+.cat h3{font-size:21px;margin:12px 0 6px;color:var(--lake)}
+.cat p{font-size:14px;color:var(--muted)}
+.menu{background:#fff}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--sand);font:500 14px Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--lake);color:#fff;border-color:var(--lake)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.prod{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--sand)}
+.prod .swatch{height:130px;display:grid;place-items:center;font-size:44px}
+.prod .body{padding:18px 20px 22px;background:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:var(--sky);color:var(--lake-2)}
+.prod h3{font-size:20px;margin:10px 0 4px}
+.prod .meta{font-size:13px;color:var(--muted)}
+.prod .price{margin-top:12px;font-weight:600;color:var(--lake)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-art{border-radius:24px;min-height:380px;background:linear-gradient(160deg,var(--lake) 0%,var(--lake-2) 60%,var(--accent) 140%);color:#fff;display:flex;align-items:flex-end;padding:32px}
+.about-art blockquote{font-family:Fraunces,serif;font-size:26px;line-height:1.3}
+.about h2{font-size:clamp(30px,3.6vw,42px);color:var(--lake);margin:10px 0 16px}
+.about p{color:var(--muted);margin-bottom:14px}
+.vals{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.vals div{font-size:14px}.vals strong{display:block;font-family:Fraunces,serif;font-size:26px;color:var(--lake)}
+.visit{background:var(--lake);color:#fff}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.visit h2{font-size:clamp(30px,3.6vw,42px);margin:10px 0 18px}
+.visit .eyebrow{color:var(--accent)}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.hours td:last-child{text-align:right}
+.map{border-radius:20px;min-height:320px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 12px,transparent 12px 24px),#183f57;display:grid;place-items:center;text-align:center;padding:24px;border:1px solid rgba(255,255,255,.15)}
+.visit .btn{background:#fff;color:var(--lake);margin-top:22px}
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-family:Fraunces,serif;font-size:20px;color:var(--lake);list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-family:Inter;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+.signup{background:var(--sky);border-radius:24px;padding:48px;text-align:center;margin-top:20px}
+.signup form{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.signup input{padding:12px 18px;border-radius:999px;border:1px solid var(--line);font:15px Inter;min-width:280px}
+footer{background:var(--ink);color:#b8c4cb;padding:56px 0 32px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:32px}
+footer h4{color:#fff;font-family:Fraunces,serif;font-size:17px;margin-bottom:10px}
+footer ul{list-style:none}footer li{margin:6px 0}footer a{text-decoration:none}
+.legal{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;font-size:12px;line-height:1.7}
+.gate{position:fixed;inset:0;z-index:100;background:rgba(27,42,51,.75);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px}
+.gate-card{background:var(--sand);border-radius:24px;padding:44px 36px;max-width:420px;text-align:center}
+.gate-card svg{width:56px;height:56px;color:var(--lake)}
+.gate-card h2{color:var(--lake);font-size:28px;margin:12px 0 8px}
+.gate-card p{color:var(--muted);font-size:15px;margin-bottom:24px}
+.gate-card .row{display:flex;gap:10px;justify-content:center}
+.gate.hidden{display:none}
+@media (max-width:900px){
+ .hero .wrap,.about .wrap,.visit .wrap{grid-template-columns:1fr}
+ .hero-art{max-width:320px;margin:0 auto}
+ .cats{grid-template-columns:repeat(2,1fr)}
+ .products{grid-template-columns:1fr 1fr}
+ .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--sand);padding:20px 24px;border-bottom:1px solid var(--line)}
+ .links.open{display:flex}
+ .menu-toggle{display:block}
+ .nav .btn{display:none}
+ footer .cols{grid-template-columns:1fr}
+}
+@media (max-width:560px){.products,.cats{grid-template-columns:1fr}section{padding:72px 0}.signup{padding:32px 20px}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+ <div class="gate-card">
+  <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M4 12c3 11 11 14 18 14h20c7 0 15-3 18-14-1 13-7 20-14 21l-2 14c-1 7-5 12-12 12s-11-5-12-12l-2-14C11 32 5 25 4 12z"/></svg>
+  <h2 id="gate-title">Welcome to the lake.</h2>
+  <p>You must be 21 or older to visit this site. Please confirm your age.</p>
+  <div class="row"><button class="btn" id="yes">I'm 21+</button><a class="btn ghost" href="https://www.google.com">I'm under 21</a></div>
+ </div>
+</div>
+
+<div class="demo-bar">Design concept 1 of 3 · Lakeside — <a href="../">see all concepts</a></div>
+
+<header>
+ <div class="wrap nav">
+  <a href="#" class="brand"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M4 12c3 11 11 14 18 14h20c7 0 15-3 18-14-1 13-7 20-14 21l-2 14c-1 7-5 12-12 12s-11-5-12-12l-2-14C11 32 5 25 4 12z"/></svg>Blue Ox Cannabis Co.</a>
+  <ul class="links" id="links">
+   <li><a href="#shop">Shop</a></li><li><a href="#menu">Menu</a></li><li><a href="#about">Our Story</a></li><li><a href="#visit">Visit</a></li><li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#menu" class="btn">Order for pickup</a>
+  <button class="menu-toggle" id="toggle" aria-label="Open menu">☰</button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">Detroit Lakes, Minnesota</span>
+   <h1>Lake-country cannabis, done right.</h1>
+   <p>Thoughtfully selected flower, edibles and more from Minnesota growers — with friendly, no-pressure guidance from people who live here too.</p>
+   <div class="ctas"><a href="#menu" class="btn">Browse the menu</a><a href="#visit" class="btn ghost">Hours &amp; directions</a></div>
+  </div>
+  <div class="hero-art" role="img" aria-label="Illustrated sunset over a lake"></div>
+ </div>
+ <svg class="waves" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#f6f1e7" d="M0 40c120 20 240 30 360 20S600 20 720 20s240 30 360 30 240-20 360-30v50H0z"/></svg>
+</section>
+
+<section id="shop">
+ <div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Shop by category</span><h2>Find your kind of calm</h2><p>Not sure where to start? Our budtenders are happy to walk you through it.</p></div>
+  <div class="cats">
+   <a class="cat" href="#menu" style="text-decoration:none"><div class="ico">🌿</div><h3>Flower</h3><p>Indica, sativa &amp; hybrid strains</p></a>
+   <a class="cat" href="#menu" style="text-decoration:none"><div class="ico">🍬</div><h3>Edibles</h3><p>Gummies, chocolates &amp; beverages</p></a>
+   <a class="cat" href="#menu" style="text-decoration:none"><div class="ico">💨</div><h3>Vapes</h3><p>Cartridges &amp; all-in-ones</p></a>
+   <a class="cat" href="#menu" style="text-decoration:none"><div class="ico">🧴</div><h3>Topicals</h3><p>Balms, lotions &amp; more</p></a>
+  </div>
+ </div>
+</section>
+
+<section class="menu" id="menu">
+ <div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Featured this week</span><h2>On the shelf</h2><p>Sample menu for demo purposes. A live menu (Dutchie, Jane, etc.) would plug in here.</p></div>
+  <div class="filters" id="filters">
+   <button class="chip on" data-f="all">All</button><button class="chip" data-f="flower">Flower</button><button class="chip" data-f="edible">Edibles</button><button class="chip" data-f="vape">Vapes</button><button class="chip" data-f="topical">Topicals</button>
+  </div>
+  <div class="products" id="products"></div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap">
+  <div class="about-art"><blockquote>"Big as the legend, friendly as the neighbors."</blockquote></div>
+  <div>
+   <span class="eyebrow">Our story</span>
+   <h2>Rooted in lake country</h2>
+   <p>Named for the legendary blue ox of northwoods folklore, Blue Ox Cannabis Co. was built for the people of Detroit Lakes and the folks who come up for the summer.</p>
+   <p>We keep it simple: quality, lab-tested products, honest advice and a shop that feels like stopping in at the bait store — no judgment, just good conversation.</p>
+   <div class="vals"><div><strong>Local</strong>Minnesota-made products</div><div><strong>Tested</strong>Every product lab-verified</div><div><strong>Friendly</strong>First-timers welcome</div></div>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visit">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow">Come see us</span>
+   <h2>Visit the shop</h2>
+   <p style="opacity:.85;margin-bottom:22px">123 Example Ave · Detroit Lakes, MN 56501<br>(218) 555-0100 <em style="opacity:.6">— placeholder details</em></p>
+   <table class="hours">
+    <tr><td>Monday – Thursday</td><td>10am – 8pm</td></tr>
+    <tr><td>Friday – Saturday</td><td>10am – 9pm</td></tr>
+    <tr><td>Sunday</td><td>11am – 6pm</td></tr>
+   </table>
+   <a class="btn" href="#">Get directions</a>
+  </div>
+  <div class="map">Map embed goes here<br><small style="opacity:.6">(Google Maps iframe on the live site)</small></div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Good to know</span><h2>Frequently asked</h2></div>
+  <div class="faq">
+   <details><summary>What do I need to bring?</summary><p>A valid, unexpired government-issued photo ID showing you're 21 or older. We check every customer, every visit.</p></details>
+   <details><summary>How much can I buy?</summary><p>Minnesota sets daily purchase limits for adult-use cannabis (for example, up to 2 oz of flower). Our staff will help you stay within the limits — current rules are posted in store.</p></details>
+   <details><summary>Can I order ahead?</summary><p>Yes — browse the menu online, reserve your order and pick it up in store. Payment and ID check happen at pickup.</p></details>
+   <details><summary>What payment do you take?</summary><p>Cash and debit. An ATM is available on site. <em>(Confirm with owner.)</em></p></details>
+   <details><summary>I'm new to cannabis. Where should I start?</summary><p>Start low and go slow. Tell our budtenders what you're looking for and they'll suggest lower-dose options to begin with.</p></details>
+  </div>
+  <div class="signup">
+   <h2 style="color:var(--lake);font-size:30px">Get the lake report</h2>
+   <p style="color:var(--muted)">New drops, events and member deals — straight to your inbox.</p>
+   <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;color:var(--lake);font-weight:600&quot;>Thanks — you\'re on the list! (demo)</p>'"><input type="email" placeholder="you@example.com" required aria-label="Email"><button class="btn">Sign up</button></form>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><h4>Blue Ox Cannabis Co.</h4><p>Lake-country cannabis in Detroit Lakes, Minnesota.</p></div>
+   <div><h4>Shop</h4><ul><li><a href="#menu">Menu</a></li><li><a href="#shop">Categories</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+   <div><h4>Visit</h4><ul><li>123 Example Ave</li><li>Detroit Lakes, MN 56501</li><li>(218) 555-0100</li></ul></div>
+  </div>
+  <div class="legal">For use only by adults 21 and older. Keep out of reach of children and pets. Do not drive or operate machinery under the influence of cannabis. Cannabis products have not been evaluated by the FDA. Consumption is permitted only in private residences or licensed venues. Not for resale. Do not transport across state lines.<br>© 2026 Blue Ox Cannabis Co. · Demo concept — content and details are placeholders.</div>
+ </div>
+</footer>
+
+<script>
+const PRODUCTS=[
+ {n:"Lakeshore Haze",c:"flower",t:"Sativa",m:"3.5g · THC 22%",p:"$40",e:"🌿",bg:"#dfeee4"},
+ {n:"Northern Pine",c:"flower",t:"Indica",m:"3.5g · THC 24%",p:"$45",e:"🌲",bg:"#d9e8dc"},
+ {n:"Sunset Dock",c:"flower",t:"Hybrid",m:"3.5g · THC 20%",p:"$38",e:"🌅",bg:"#f6e2cc"},
+ {n:"Wild Blueberry Gummies",c:"edible",t:"Edible",m:"10 pc · 5mg each",p:"$22",e:"🫐",bg:"#e3e2f3"},
+ {n:"Dark Chocolate Bar",c:"edible",t:"Edible",m:"10 pc · 10mg each",p:"$28",e:"🍫",bg:"#efe2d6"},
+ {n:"Sparkling Lemonade",c:"edible",t:"Beverage",m:"12 oz · 5mg",p:"$8",e:"🍋",bg:"#f7f0c9"},
+ {n:"Calm Water Cart",c:"vape",t:"Vape",m:"1g · Indica",p:"$45",e:"💧",bg:"#dceaf2"},
+ {n:"Trailhead All-in-One",c:"vape",t:"Vape",m:"0.5g · Sativa",p:"$32",e:"🥾",bg:"#e7e4dc"},
+ {n:"Cabin Balm",c:"topical",t:"Topical",m:"1 oz · 1:1",p:"$30",e:"🧴",bg:"#f1e6dc"}
+];
+const grid=document.getElementById('products');
+function render(f){grid.innerHTML=PRODUCTS.filter(p=>f==='all'||p.c===f).map(p=>`<article class="prod"><div class="swatch" style="background:${p.bg}">${p.e}</div><div class="body"><span class="tag">${p.t}</span><h3>${p.n}</h3><div class="meta">${p.m}</div><div class="price">${p.p}</div></div></article>`).join('')}
+render('all');
+document.getElementById('filters').addEventListener('click',e=>{if(!e.target.dataset.f)return;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===e.target));render(e.target.dataset.f)});
+document.getElementById('toggle').onclick=()=>document.getElementById('links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>document.getElementById('links').classList.remove('open'));
+const gate=document.getElementById('gate');
+try{if(localStorage.getItem('bo_age_ok')==='1')gate.classList.add('hidden')}catch(e){}
+document.getElementById('yes').onclick=()=>{try{localStorage.setItem('bo_age_ok','1')}catch(e){}gate.classList.add('hidden')};
+</script>
+</body>
+</html>

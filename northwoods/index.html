@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Ox Cannabis Co. — Northwoods Dispensary · Detroit Lakes, MN</title>
+<meta name="description" content="Blue Ox Cannabis Co. — a northwoods dispensary in Detroit Lakes, Minnesota. Adults 21+.">
+<link rel="icon" href="../assets/ox.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Roboto+Slab:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#16261d;--pine-2:#1f3529;--moss:#3e5a3f;--cream:#f2e8d5;--cream-2:#e6d8bc;--red:#b23a2b;--blue:#3d6e9e;--muted:#a9b3a4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Work Sans",system-ui,sans-serif;background:var(--pine);color:var(--cream);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.slab{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;letter-spacing:.01em}
+h2,h3{font-family:"Roboto Slab",Georgia,serif}
+.demo-bar{background:var(--red);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+.demo-bar a{color:#fff;font-weight:600}
+.plaid{background-color:var(--red);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 14px,transparent 14px 28px),repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 14px,transparent 14px 28px),repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 7px)}
+header{position:sticky;top:0;z-index:20;background:var(--pine);border-bottom:4px solid var(--red)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.badge{width:48px;height:48px;border-radius:50%;background:var(--blue);display:grid;place-items:center;border:3px solid var(--cream)}
+.badge svg{width:28px;height:28px;color:var(--cream)}
+.brand .name{line-height:1}
+.brand .name b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:22px;letter-spacing:.04em}
+.brand .name small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.links{display:flex;gap:26px;list-style:none;font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.12em}
+.links a{text-decoration:none}
+.links a:hover{color:var(--red)}
+.btn{display:inline-block;padding:13px 24px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:13px;border:0;cursor:pointer;box-shadow:4px 4px 0 var(--cream)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--cream)}
+.btn.alt{background:var(--cream);color:var(--pine);box-shadow:4px 4px 0 var(--red)}
+.menu-toggle{display:none;background:none;border:0;color:var(--cream);font-size:28px;cursor:pointer}
+.hero{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(180deg,#0e1a14 0%,#1d3326 55%,#2b4632 100%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 30% 8%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 52% 22%,#fff7 50%,transparent),radial-gradient(1px 1px at 70% 12%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 88% 26%,#fff8 50%,transparent),radial-gradient(1px 1px at 42% 34%,#fff5 50%,transparent)}
+.moon{position:absolute;right:12%;top:12%;width:110px;height:110px;border-radius:50%;background:var(--cream);box-shadow:0 0 80px rgba(242,232,213,.35)}
+.trees{position:absolute;bottom:0;left:0;width:100%;height:260px}
+.hero .wrap{position:relative;z-index:2;padding:80px 24px 200px}
+.hero .kicker{display:inline-block;background:var(--cream);color:var(--pine);padding:6px 14px;font-weight:600;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.hero h1{font-size:clamp(48px,8vw,108px);line-height:.95;margin:22px 0;text-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:19px;max-width:34em;color:var(--cream-2)}
+.hero .ctas{display:flex;gap:18px;margin-top:32px;flex-wrap:wrap}
+.strip{height:22px}
+section{padding:96px 0}
+.label{font-weight:600;letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:var(--red)}
+.title{font-size:clamp(34px,4.4vw,56px);line-height:1.05;margin:10px 0 18px}
+.trail{display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--cream)}
+.trail a{padding:34px 26px;text-decoration:none;border-right:3px solid var(--cream);transition:background .2s}
+.trail a:last-child{border-right:0}
+.trail a:hover{background:var(--moss)}
+.trail .num{font-family:"Alfa Slab One",serif;font-size:44px;color:var(--red);line-height:1}
+.trail h3{font-size:24px;margin:12px 0 6px}
+.trail p{color:var(--muted);font-size:15px}
+.menu{background:var(--cream);color:var(--pine)}
+.menu .title{color:var(--pine)}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.tabs{display:flex;border:3px solid var(--pine)}
+.tabs button{background:none;border:0;border-right:3px solid var(--pine);padding:10px 18px;font:600 13px "Work Sans";letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--pine)}
+.tabs button:last-child{border-right:0}
+.tabs button.on{background:var(--pine);color:var(--cream)}
+.board{border-top:3px solid var(--pine)}
+.row{display:grid;grid-template-columns:60px 1.6fr 1fr 1fr 90px;gap:16px;align-items:center;padding:20px 6px;border-bottom:1px dashed rgba(22,38,29,.35)}
+.row .ico{font-size:30px}
+.row h3{font-size:21px}
+.row .sub{font-size:13px;color:#5a6a5c}
+.pill{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border:2px solid var(--pine)}
+.pill.indica{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pill.sativa{background:var(--red);color:#fff;border-color:var(--red)}
+.pill.hybrid{background:var(--moss);color:#fff;border-color:var(--moss)}
+.row .price{font-family:"Alfa Slab One",serif;font-size:22px;text-align:right}
+.menu .note{font-size:13px;color:#5a6a5c;margin-top:18px}
+.legend .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.legend-art{position:relative;aspect-ratio:4/5;background:var(--blue);border:6px solid var(--cream);display:grid;place-items:center;box-shadow:14px 14px 0 var(--red)}
+.legend-art svg{width:58%;color:var(--cream)}
+.legend-art .stamp{position:absolute;bottom:22px;left:22px;right:22px;text-align:center;font-family:"Alfa Slab One",serif;font-size:22px;letter-spacing:.08em;border-top:2px solid var(--cream);padding-top:12px}
+.legend p{color:var(--cream-2);margin-bottom:16px;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.stats div{border:2px solid var(--moss);padding:16px}
+.stats b{display:block;font-family:"Alfa Slab One",serif;font-size:30px;color:var(--red);font-weight:400}
+.stats span{font-size:13px;color:var(--muted)}
+.visit{background:var(--pine-2)}
+.visit .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px}
+.sign{background:var(--cream);color:var(--pine);padding:38px;border:6px double var(--pine);outline:4px solid var(--cream)}
+.sign h3{font-family:"Alfa Slab One",serif;font-weight:400;font-size:28px;margin-bottom:14px}
+.sign table{width:100%;border-collapse:collapse;font-size:16px}
+.sign td{padding:9px 0;border-bottom:1px dashed rgba(22,38,29,.3)}
+.sign td:last-child{text-align:right;font-weight:600}
+.map{min-height:300px;border:3px solid var(--cream);display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(0deg,transparent 0 38px,rgba(242,232,213,.07) 38px 40px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(242,232,213,.07) 38px 40px),var(--pine);margin-top:24px}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.q{border:2px solid var(--moss);padding:26px}
+.q h3{font-size:19px;margin-bottom:8px;color:var(--cream)}
+.q p{color:var(--muted);font-size:15px}
+.camp{text-align:center;padding:80px 24px}
+.camp h2{font-size:clamp(30px,4vw,48px);margin-bottom:10px}
+.camp form{display:flex;gap:14px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.camp input{padding:13px 18px;border:3px solid var(--cream);background:transparent;color:var(--cream);font:15px "Work Sans";min-width:280px}
+.camp input::placeholder{color:var(--muted)}
+footer{background:#0d1712;padding:56px 0 30px;font-size:14px;color:var(--muted)}
+footer .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:30px}
+footer h4{color:var(--cream);font-family:"Alfa Slab One",serif;font-weight:400;font-size:18px;margin-bottom:8px;letter-spacing:.04em}
+.legal{border-top:2px solid var(--moss);padding-top:20px;font-size:12px;line-height:1.7}
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(10,18,13,.92)}
+.gate-card{background:var(--cream);color:var(--pine);max-width:440px;text-align:center;padding:44px 34px;border:6px double var(--pine);outline:6px solid var(--cream)}
+.gate-card .badge{margin:0 auto 14px;width:70px;height:70px}.gate-card .badge svg{width:40px;height:40px}
+.gate-card h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:30px;margin-bottom:6px}
+.gate-card p{margin-bottom:24px;color:#4b5a4d}
+.gate-card .btns{display:flex;gap:16px;justify-content:center}
+.gate-card .btn.alt{background:var(--pine);color:var(--cream)}
+.gate.hidden{display:none}
+@media (max-width:900px){
+ .trail{grid-template-columns:1fr 1fr}.trail a:nth-child(2){border-right:0}.trail a:nth-child(-n+2){border-bottom:3px solid var(--cream)}
+ .legend .wrap,.visit .wrap{grid-template-columns:1fr}
+ .legend-art{max-width:360px}
+ .row{grid-template-columns:44px 1fr 80px}.row .c3,.row .c4{display:none}
+ .faq-grid{grid-template-columns:1fr}
+ .links{display:none;position:absolute;top:78px;left:0;right:0;flex-direction:column;background:var(--pine);padding:22px 24px;border-bottom:4px solid var(--red)}
+ .links.open{display:flex}.menu-toggle{display:block}.nav .btn{display:none}
+}
+@media (max-width:560px){.trail{grid-template-columns:1fr}.trail a{border-right:0;border-bottom:3px solid var(--cream)}.trail a:last-child{border-bottom:0}.stats{grid-template-columns:1fr}section{padding:72px 0}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+ <div class="gate-card">
+  <div class="badge"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M4 12c3 11 11 14 18 14h20c7 0 15-3 18-14-1 13-7 20-14 21l-2 14c-1 7-5 12-12 12s-11-5-12-12l-2-14C11 32 5 25 4 12z"/></svg></div>
+  <h2 id="gate-title">Hold up, partner.</h2>
+  <p>This trail is for adults 21 and over. Are you of age?</p>
+  <div class="btns"><button class="btn" id="yes">Yep, 21+</button><a class="btn alt" href="https://www.google.com">Not yet</a></div>
+ </div>
+</div>
+
+<div class="demo-bar">Design concept 2 of 3 · Northwoods Lodge — <a href="../">see all concepts</a></div>
+
+<header>
+ <div class="wrap nav">
+  <a href="#" class="brand"><span class="badge"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M4 12c3 11 11 14 18 14h20c7 0 15-3 18-14-1 13-7 20-14 21l-2 14c-1 7-5 12-12 12s-11-5-12-12l-2-14C11 32 5 25 4 12z"/></svg></span><span class="name"><b>BLUE OX</b><small>Cannabis Co.</small></span></a>
+  <ul class="links" id="links"><li><a href="#trail">Shop</a></li><li><a href="#menu">Menu</a></li><li><a href="#legend">The Legend</a></li><li><a href="#visit">Visit</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <a href="#menu" class="btn">Order Pickup</a>
+  <button class="menu-toggle" id="toggle" aria-label="Open menu">☰</button>
+ </div>
+</header>
+
+<section class="hero" style="padding:0">
+ <div class="stars"></div><div class="moon"></div>
+ <svg class="trees" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#14241b" d="M0 260V150l40-60 40 60 30-90 40 90 35-70 35 70 40-110 40 110 30-60 30 60 45-100 45 100 35-70 35 70 40-90 40 90 30-50 30 50 45-120 45 120 35-80 35 80 40-60 40 60 30-100 30 100 45-70 45 70 40-110 40 110 35-60 35 60 40-90 40 90 30-70 30 70 45-100 45 100 35-60 35 60 40-80 40 80V260z"/>
+  <path fill="#0e1a14" d="M0 260V200l30-40 30 40 40-70 40 70 30-40 30 40 50-80 50 80 30-50 30 50 40-60 40 60 30-40 30 40 50-90 50 90 30-50 30 50 40-70 40 70 30-40 30 40 50-80 50 80 30-50 30 50 40-60 40 60 30-40 30 40 50-90 50 90 30-50 30 50V260z"/>
+ </svg>
+ <div class="wrap">
+  <span class="kicker">Detroit Lakes · Minnesota</span>
+  <h1 class="slab">Legendary<br>Northwoods <span>Cannabis.</span></h1>
+  <p>Big-hearted service, hand-picked Minnesota flower and a lodge you'll actually want to stop into on the way to the lake.</p>
+  <div class="ctas"><a href="#menu" class="btn">See the Menu</a><a href="#visit" class="btn alt">Find the Lodge</a></div>
+ </div>
+</section>
+<div class="strip plaid" aria-hidden="true"></div>
+
+<section id="trail">
+ <div class="wrap">
+  <span class="label">Pick your trail</span>
+  <h2 class="title">Shop the lodge</h2>
+  <div class="trail">
+   <a href="#menu"><div class="num">01</div><h3>Flower</h3><p>Indica, sativa &amp; hybrid — by the eighth or ounce.</p></a>
+   <a href="#menu"><div class="num">02</div><h3>Edibles</h3><p>Gummies, chocolate &amp; drinks for the dock.</p></a>
+   <a href="#menu"><div class="num">03</div><h3>Vapes</h3><p>Carts &amp; disposables that pack light.</p></a>
+   <a href="#menu"><div class="num">04</div><h3>Pre-Rolls</h3><p>Ready for the campfire.</p></a>
+  </div>
+ </div>
+</section>
+
+<section class="menu" id="menu">
+ <div class="wrap">
+  <div class="menu-head">
+   <div><span class="label">Today's board</span><h2 class="title">What's on the shelf</h2></div>
+   <div class="tabs" id="tabs"><button class="on" data-f="all">All</button><button data-f="flower">Flower</button><button data-f="edible">Edibles</button><button data-f="vape">Vapes</button><button data-f="preroll">Pre-Rolls</button></div>
+  </div>
+  <div class="board" id="board"></div>
+  <p class="note">Sample menu for demo purposes — the live site would pull from the shop's POS / online-menu provider.</p>
+ </div>
+</section>
+
+<section class="legend" id="legend">
+ <div class="wrap">
+  <div class="legend-art"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M4 12c3 11 11 14 18 14h20c7 0 15-3 18-14-1 13-7 20-14 21l-2 14c-1 7-5 12-12 12s-11-5-12-12l-2-14C11 32 5 25 4 12z"/></svg><div class="stamp">EST. DETROIT LAKES</div></div>
+  <div>
+   <span class="label">The legend</span>
+   <h2 class="title">Big as the tall tales. Honest as the locals.</h2>
+   <p>Every northwoods kid grew up hearing about the giant blue ox who carved out ten thousand lakes. We figured a shop in the heart of lake country deserved a name just as big.</p>
+   <p>Behind the counter you'll find neighbors, not salespeople — folks who'll tell you straight what's good, what's new and what fits your weekend.</p>
+   <div class="stats"><div><b>100%</b><span>Lab-tested products</span></div><div><b>MN</b><span>Grown &amp; made</span></div><div><b>21+</b><span>ID checked, always</span></div></div>
+  </div>
+ </div>
+</section>
+<div class="strip plaid" aria-hidden="true"></div>
+
+<section class="visit" id="visit">
+ <div class="wrap">
+  <div>
+   <span class="label">Find the lodge</span>
+   <h2 class="title">Stop in on the way to the lake</h2>
+   <p style="color:var(--cream-2);font-size:17px">123 Example Ave · Detroit Lakes, MN 56501<br>(218) 555-0100 <em style="color:var(--muted)">— placeholder details</em></p>
+   <div class="map">Map embed goes here<br><small style="color:var(--muted)">(Google Maps on the live site)</small></div>
+  </div>
+  <div class="sign">
+   <h3>Lodge Hours</h3>
+   <table>
+    <tr><td>Mon – Thu</td><td>10am – 8pm</td></tr>
+    <tr><td>Fri – Sat</td><td>10am – 9pm</td></tr>
+    <tr><td>Sunday</td><td>11am – 6pm</td></tr>
+   </table>
+   <p style="margin-top:18px;font-size:14px;color:#4b5a4d">Valid photo ID required. Cash &amp; debit accepted.</p>
+   <a href="#" class="btn" style="margin-top:20px">Get Directions</a>
+  </div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <span class="label">Campfire questions</span>
+  <h2 class="title">FAQ</h2>
+  <div class="faq-grid">
+   <div class="q"><h3>What do I need to bring?</h3><p>A valid, unexpired government photo ID showing you're 21+. No exceptions.</p></div>
+   <div class="q"><h3>How much can I buy?</h3><p>Minnesota sets daily purchase limits (for example, up to 2 oz of flower). We'll keep you within them.</p></div>
+   <div class="q"><h3>Can I order ahead?</h3><p>Yes. Reserve online, pay and show ID at pickup.</p></div>
+   <div class="q"><h3>Where can I consume?</h3><p>Private residences or licensed venues only — not in vehicles, public spaces or on the water.</p></div>
+  </div>
+ </div>
+</section>
+
+<div class="plaid camp">
+ <div style="background:var(--pine);max-width:760px;margin:0 auto;padding:44px 28px;border:3px solid var(--cream)">
+  <h2 class="slab">Join the Ox Crew</h2>
+  <p style="color:var(--cream-2)">Drops, deals and lodge events. No spam — scout's honor.</p>
+  <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;font-weight:600&quot;>Welcome to the crew! (demo)</p>'"><input type="email" placeholder="you@example.com" required aria-label="Email"><button class="btn">Sign Me Up</button></form>
+ </div>
+</div>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div><h4>BLUE OX CANNABIS CO.</h4><p>Legendary northwoods cannabis · Detroit Lakes, MN</p></div>
+   <div><h4>Visit</h4><p>123 Example Ave<br>Detroit Lakes, MN 56501</p></div>
+   <div><h4>Contact</h4><p>(218) 555-0100<br>hello@example.com</p></div>
+  </div>
+  <div class="legal">For use only by adults 21 and older. Keep out of reach of children and pets. Do not drive or operate machinery under the influence of cannabis. Cannabis products have not been evaluated by the FDA. Consumption permitted only in private residences or licensed venues. Do not transport across state lines.<br>© 2026 Blue Ox Cannabis Co. · Demo concept — content and details are placeholders.</div>
+ </div>
+</footer>
+
+<script>
+const ITEMS=[
+ {n:"Paul's Pine OG",c:"flower",s:"indica",d:"3.5g",th:"THC 25%",p:"$45",e:"🌲"},
+ {n:"Ten Thousand Lakes",c:"flower",s:"hybrid",d:"3.5g",th:"THC 21%",p:"$40",e:"🌊"},
+ {n:"Lumberjack Lemon",c:"flower",s:"sativa",d:"3.5g",th:"THC 23%",p:"$42",e:"🍋"},
+ {n:"Campfire S'mores Bites",c:"edible",s:"hybrid",d:"10 pc",th:"5mg each",p:"$22",e:"🔥"},
+ {n:"Chokecherry Gummies",c:"edible",s:"indica",d:"10 pc",th:"10mg each",p:"$26",e:"🍒"},
+ {n:"Loon Call Cart",c:"vape",s:"sativa",d:"1g",th:"THC 85%",p:"$45",e:"🪶"},
+ {n:"Northern Lights Disposable",c:"vape",s:"indica",d:"0.5g",th:"THC 82%",p:"$32",e:"✨"},
+ {n:"Bonfire Pre-Roll 2pk",c:"preroll",s:"hybrid",d:"2 × 0.5g",th:"THC 20%",p:"$16",e:"🪵"},
+ {n:"Portage Pre-Roll",c:"preroll",s:"sativa",d:"1g",th:"THC 22%",p:"$12",e:"🛶"}
+];
+const board=document.getElementById('board');
+function draw(f){board.innerHTML=ITEMS.filter(i=>f==='all'||i.c===f).map(i=>`<div class="row"><div class="ico">${i.e}</div><div><h3>${i.n}</h3><div class="sub">${i.d} · ${i.th}</div></div><div class="c3"><span class="pill ${i.s}">${i.s}</span></div><div class="c4 sub" style="text-transform:capitalize">${i.c==='preroll'?'Pre-roll':i.c}</div><div class="price">${i.p}</div></div>`).join('')}
+draw('all');
+document.getElementById('tabs').addEventListener('click',e=>{const f=e.target.dataset.f;if(!f)return;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b===e.target));draw(f)});
+document.getElementById('toggle').onclick=()=>document.getElementById('links').classList.toggle('open');
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>document.getElementById('links').classList.remove('open'));
+const gate=document.getElementById('gate');
+try{if(localStorage.getItem('bo_age_ok')==='1')gate.classList.add('hidden')}catch(e){}
+document.getElementById('yes').onclick=()=>{try{localStorage.setItem('bo_age_ok','1')}catch(e){}gate.classList.add('hidden')};
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLUE OX — Cannabis Co. · Detroit Lakes, MN</title>
+<meta name="description" content="Blue Ox Cannabis Co. — shop online, pick up in Detroit Lakes, MN. Adults 21+.">
+<link rel="icon" href="../assets/ox.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2346ff;--blue-d:#1430c9;--ink:#0b0d12;--ink-2:#171a22;--paper:#f5f6f8;--line:#e3e6ec;--muted:#6b7280;--lime:#c8ff3d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.g{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em}
+.demo-bar{background:var(--lime);color:var(--ink);font-size:13px;text-align:center;padding:6px 12px;font-weight:500}
+.demo-bar a{text-decoration:underline}
+header{position:sticky;top:0;z-index:30;background:rgba(245,246,248,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:70px}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk";font-weight:700;font-size:22px;letter-spacing:-.03em}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center}
+.logo svg{width:22px;height:22px;color:#fff}
+.links{display:flex;gap:22px;font-weight:500;font-size:15px}
+.links a{color:var(--muted)}.links a:hover{color:var(--ink)}
+.search{flex:1;max-width:380px;margin-left:auto;position:relative}
+.search input{width:100%;padding:11px 16px 11px 40px;border-radius:12px;border:1px solid var(--line);background:#fff;font:15px "DM Sans"}
+.search input:focus{outline:2px solid var(--blue);border-color:transparent}
+.search span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.cart-btn{position:relative;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:11px 16px;font:600 14px "DM Sans";cursor:pointer;display:flex;gap:8px;align-items:center}
+.cart-btn b{background:var(--lime);color:var(--ink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--blue-d)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.outline{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.hero{padding:28px 0}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:16px}
+.tile{border-radius:28px;overflow:hidden;position:relative}
+.main{grid-row:span 2;background:var(--ink);color:#fff;padding:56px;min-height:540px;display:flex;flex-direction:column;justify-content:flex-end}
+.main::before{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-160px;border-radius:50%;background:radial-gradient(circle,var(--blue) 0%,transparent 65%);opacity:.9}
+.main::after{content:"";position:absolute;width:260px;height:260px;right:120px;top:120px;border-radius:50%;background:radial-gradient(circle,var(--lime) 0%,transparent 65%);opacity:.35}
+.main>*{position:relative;z-index:1}
+.main .tag{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:6px 12px;border-radius:999px;font-size:13px;width:max-content}
+.main .tag i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.main h1{font-size:clamp(44px,6.4vw,88px);line-height:.95;margin:22px 0 18px;font-weight:700}
+.main p{max-width:30em;color:#c5cad6;font-size:18px}
+.main .ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.side{padding:32px;display:flex;flex-direction:column;justify-content:space-between;min-height:262px}
+.side.deal{background:var(--blue);color:#fff}
+.side.deal .big{font-family:"Space Grotesk";font-size:64px;font-weight:700;line-height:1}
+.side.status{background:#fff;border:1px solid var(--line)}
+.open{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:#0a8f4a}
+.open i{width:10px;height:10px;border-radius:50%;background:#18c26a;box-shadow:0 0 0 4px rgba(24,194,106,.2)}
+.side h3{font-size:26px}
+.side small{color:inherit;opacity:.75}
+.marquee{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;margin:28px 0 0}
+.marquee div{display:inline-block;animation:scroll 30s linear infinite;font-family:"Space Grotesk";font-size:18px;font-weight:500}
+.marquee span{margin:0 28px}.marquee em{color:var(--lime);font-style:normal}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:80px 0}
+.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:20px;flex-wrap:wrap}
+.head h2{font-size:clamp(32px,4vw,52px);line-height:1}
+.head p{color:var(--muted);max-width:28em}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px}
+.cat{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;text-align:left;font:inherit;transition:all .15s}
+.cat:hover{border-color:var(--ink)}
+.cat.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cat .e{font-size:26px}.cat b{display:block;font-family:"Space Grotesk";font-size:17px;margin-top:8px}.cat small{color:var(--muted);font-size:13px}
+.cat.on small{color:#9aa1ad}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(11,13,18,.08)}
+.card .img{border-radius:14px;aspect-ratio:1/1;display:grid;place-items:center;font-size:56px;position:relative}
+.card .strain{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 9px;border-radius:999px;background:#fff}
+.card h3{font-size:18px;margin:14px 4px 2px}
+.card .m{font-size:13px;color:var(--muted);margin:0 4px}
+.card .bot{display:flex;justify-content:space-between;align-items:center;margin:14px 4px 4px}
+.card .price{font-family:"Space Grotesk";font-weight:700;font-size:20px}
+.add{width:40px;height:40px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-size:22px;cursor:pointer}
+.add:hover{background:var(--blue-d)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+.how{background:var(--ink);color:#fff}
+.how .head p{color:#9aa1ad}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--ink-2);border:1px solid #262a35;border-radius:22px;padding:30px}
+.step .n{font-family:"Space Grotesk";font-size:14px;color:var(--lime);font-weight:700}
+.step h3{font-size:24px;margin:16px 0 8px}
+.step p{color:#9aa1ad}
+.info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+.box h3{font-size:22px;margin-bottom:14px}
+.box table{width:100%;font-size:15px;border-collapse:collapse}
+.box td{padding:7px 0;border-bottom:1px solid var(--line)}.box td:last-child{text-align:right;font-weight:500}
+.box.map{background:var(--blue);color:#fff;border:0;display:flex;flex-direction:column;justify-content:space-between;min-height:260px;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:32px 32px}
+.acc details{border-bottom:1px solid var(--line);padding:12px 0}
+.acc summary{cursor:pointer;font-weight:700;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc p{color:var(--muted);font-size:14px;margin-top:6px}
+.cta-band{background:var(--lime);border-radius:28px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta-band h2{font-size:clamp(30px,4vw,48px);line-height:1}
+.cta-band form{display:flex;gap:10px;flex-wrap:wrap}
+.cta-band input{padding:14px 18px;border-radius:14px;border:0;font:15px "DM Sans";min-width:260px}
+.cta-band .btn{background:var(--ink)}
+footer{padding:48px 0 28px;font-size:14px;color:var(--muted)}
+footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:20px}
+footer .legal{font-size:12px;line-height:1.7}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:#fff;z-index:60;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.open{transform:none;box-shadow:-20px 0 40px rgba(0,0,0,.12)}
+.drawer header{position:static;display:flex;justify-content:space-between;align-items:center;padding:22px 24px;background:#fff}
+.drawer .items{flex:1;overflow:auto;padding:12px 24px}
+.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci .e{font-size:30px;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:var(--paper)}
+.ci div{flex:1}.ci small{color:var(--muted)}
+.ci button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px}
+.drawer footer{padding:20px 24px;border-top:1px solid var(--line)}
+.drawer .tot{display:flex;justify-content:space-between;font-family:"Space Grotesk";font-size:20px;font-weight:700;color:var(--ink);margin-bottom:14px}
+.close{background:none;border:0;font-size:26px;cursor:pointer}
+.scrim{position:fixed;inset:0;background:rgba(11,13,18,.4);z-index:50;display:none}.scrim.on{display:block}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:70;transition:transform .25s;font-weight:500}
+.toast.on{transform:translate(-50%,0)}
+.gate{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;padding:20px;color:#fff}
+.gate::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,var(--blue),transparent 65%);opacity:.6}
+.gate-card{position:relative;text-align:center;max-width:460px}
+.gate-card .logo{justify-content:center;font-size:30px;margin-bottom:24px}.gate-card .logo i{width:48px;height:48px;border-radius:14px}.gate-card .logo svg{width:30px;height:30px}
+.gate-card h2{font-size:clamp(36px,6vw,56px);line-height:1;margin-bottom:12px}
+.gate-card p{color:#9aa1ad;margin-bottom:28px}
+.gate-card .b{display:flex;gap:12px;justify-content:center}
+.gate.hidden{display:none}
+@media (max-width:1000px){
+ .links{display:none}.hero-grid{grid-template-columns:1fr}.main{grid-row:auto;padding:36px;min-height:460px}
+ .grid{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(3,1fr)}
+ .steps,.info{grid-template-columns:1fr}
+}
+@media (max-width:620px){.search{display:none}.cart-btn{margin-left:auto}.cats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr;gap:10px}.card h3{font-size:16px}.cta-band{padding:32px}section{padding:60px 0}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+ <div class="gate-card">
+  <div class="logo g"><i><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M4 12c3 11 11 14 18 14h20c7 0 15-3 18-14-1 13-7 20-14 21l-2 14c-1 7-5 12-12 12s-11-5-12-12l-2-14C11 32 5 25 4 12z"/></svg></i>BLUE OX</div>
+  <h2 id="gate-title">Are you 21 or older?</h2>
+  <p>You must be of legal age to enter this site.</p>
+  <div class="b"><button class="btn" id="yes">Yes, enter</button><a class="btn outline" href="https://www.google.com">No</a></div>
+ </div>
+</div>
+
+<div class="demo-bar">Design concept 3 of 3 · Modern / Shop-first — <a href="../">see all concepts</a></div>
+
+<header>
+ <div class="wrap nav">
+  <a href="#" class="logo"><i><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M4 12c3 11 11 14 18 14h20c7 0 15-3 18-14-1 13-7 20-14 21l-2 14c-1 7-5 12-12 12s-11-5-12-12l-2-14C11 32 5 25 4 12z"/></svg></i>BLUE OX</a>
+  <nav class="links"><a href="#shop">Shop</a><a href="#how">Pickup</a><a href="#visit">Visit</a></nav>
+  <label class="search"><span>⌕</span><input id="q" type="search" placeholder="Search flower, gummies, vapes…" aria-label="Search products"></label>
+  <button class="cart-btn" id="cartBtn">Cart <b id="count">0</b></button>
+ </div>
+</header>
+
+<div class="wrap hero">
+ <div class="hero-grid">
+  <div class="tile main">
+   <span class="tag"><i></i>Now open · Detroit Lakes, MN</span>
+   <h1>Order ahead.<br>Pick up fast.</h1>
+   <p>Browse the full menu, reserve in seconds and skip the wait. Premium Minnesota cannabis for adults 21+.</p>
+   <div class="ctas"><a href="#shop" class="btn">Shop the menu →</a><a href="#visit" class="btn outline">Store info</a></div>
+  </div>
+  <div class="tile side deal"><small>This week</small><div><div class="big">20% off</div><h3 style="margin-top:6px">All pre-rolls · Thu–Sun</h3></div><small>Demo promo — not a real offer</small></div>
+  <div class="tile side status"><span class="open" id="openNow"><i></i>Open now</span><div><h3>123 Example Ave</h3><small style="color:var(--muted)">Detroit Lakes, MN · placeholder</small></div><a href="#visit" style="font-weight:700;color:var(--blue)">Hours &amp; directions →</a></div>
+ </div>
+</div>
+<div class="marquee" aria-hidden="true"><div><span>LOCAL MN FLOWER</span><span><em>✦</em></span><span>ORDER AHEAD</span><span><em>✦</em></span><span>LAB TESTED</span><span><em>✦</em></span><span>21+ ID REQUIRED</span><span><em>✦</em></span><span>CASH &amp; DEBIT</span><span><em>✦</em></span><span>LOCAL MN FLOWER</span><span><em>✦</em></span><span>ORDER AHEAD</span><span><em>✦</em></span><span>LAB TESTED</span><span><em>✦</em></span><span>21+ ID REQUIRED</span><span><em>✦</em></span><span>CASH &amp; DEBIT</span><span><em>✦</em></span></div></div>
+
+<section id="shop">
+ <div class="wrap">
+  <div class="head"><h2>Shop the menu</h2><p>Sample products for this demo. On the live site this connects to the shop's real-time menu and inventory.</p></div>
+  <div class="cats" id="cats">
+   <button class="cat on" data-f="all"><span class="e">✦</span><b>Everything</b><small id="c-all"></small></button>
+   <button class="cat" data-f="flower"><span class="e">🌿</span><b>Flower</b><small id="c-flower"></small></button>
+   <button class="cat" data-f="preroll"><span class="e">🎋</span><b>Pre-rolls</b><small id="c-preroll"></small></button>
+   <button class="cat" data-f="edible"><span class="e">🍬</span><b>Edibles</b><small id="c-edible"></small></button>
+   <button class="cat" data-f="vape"><span class="e">💨</span><b>Vapes</b><small id="c-vape"></small></button>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="how" id="how">
+ <div class="wrap">
+  <div class="head"><h2>Pickup in 3 steps</h2><p>Most orders are ready in about 15 minutes.</p></div>
+  <div class="steps">
+   <div class="step"><div class="n">01</div><h3>Build your cart</h3><p>Browse by category or search. Add what you like.</p></div>
+   <div class="step"><div class="n">02</div><h3>Reserve</h3><p>Place your order — we'll text you when it's ready.</p></div>
+   <div class="step"><div class="n">03</div><h3>Pick up</h3><p>Show your 21+ ID, pay with cash or debit and go.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="visit">
+ <div class="wrap">
+  <div class="head"><h2>Visit</h2></div>
+  <div class="info">
+   <div class="box"><h3>Hours</h3><table id="hours"><tr><td>Mon–Thu</td><td>10am–8pm</td></tr><tr><td>Fri–Sat</td><td>10am–9pm</td></tr><tr><td>Sunday</td><td>11am–6pm</td></tr></table></div>
+   <div class="box map"><h3>123 Example Ave<br>Detroit Lakes, MN 56501</h3><div><p style="opacity:.8;font-size:14px;margin-bottom:12px">Map embed goes here on the live site · placeholder address</p><a class="btn light" href="#">Get directions</a></div></div>
+   <div class="box acc"><h3>FAQ</h3>
+    <details><summary>What do I need?</summary><p>Valid government photo ID showing 21+.</p></details>
+    <details><summary>Purchase limits?</summary><p>Minnesota sets daily limits (e.g., up to 2 oz flower). We'll keep you within them.</p></details>
+    <details><summary>Payment?</summary><p>Cash and debit. ATM on site. (Confirm with owner.)</p></details>
+    <details><summary>Where can I consume?</summary><p>Private residences or licensed venues only.</p></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="wrap" style="padding-bottom:60px">
+ <div class="cta-band"><h2>Drops &amp; deals,<br>first.</h2><form onsubmit="event.preventDefault();this.innerHTML='<b>You\'re in. (demo)</b>'"><input type="email" placeholder="you@example.com" required aria-label="Email"><button class="btn">Join</button></form></div>
+</div>
+
+<footer>
+ <div class="wrap">
+  <div class="row"><span class="logo" style="color:var(--ink)">BLUE OX</span><span>123 Example Ave · Detroit Lakes, MN · (218) 555-0100</span></div>
+  <div class="legal">For use only by adults 21 and older. Keep out of reach of children and pets. Do not drive or operate machinery under the influence of cannabis. Cannabis products have not been evaluated by the FDA. Consumption permitted only in private residences or licensed venues. Do not transport across state lines.<br>© 2026 Blue Ox Cannabis Co. · Demo concept — content, prices and details are placeholders.</div>
+ </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+ <header><h3 class="g" style="font-size:22px">Your cart</h3><button class="close" id="close" aria-label="Close cart">×</button></header>
+ <div class="items" id="items"></div>
+ <footer><div class="tot"><span>Subtotal</span><span id="sub">$0</span></div><button class="btn" style="width:100%;justify-content:center" onclick="toast('Demo only — checkout would hand off to the menu provider')">Reserve for pickup</button></footer>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const P=[
+ {id:1,n:"Blue Lagoon",c:"flower",s:"Hybrid",m:"3.5g · THC 22%",p:40,e:"🌿",bg:"#e5ecff"},
+ {id:2,n:"Night Shift",c:"flower",s:"Indica",m:"3.5g · THC 26%",p:48,e:"🌙",bg:"#e8e4ff"},
+ {id:3,n:"Volt",c:"flower",s:"Sativa",m:"3.5g · THC 23%",p:44,e:"⚡",bg:"#f2ffd6"},
+ {id:4,n:"Daily Joint",c:"preroll",s:"Hybrid",m:"1g · THC 20%",p:12,e:"🚬",bg:"#eef0f3"},
+ {id:5,n:"Mini Five-Pack",c:"preroll",s:"Indica",m:"5 × 0.5g",p:30,e:"✋",bg:"#ece8ff"},
+ {id:6,n:"Sour Blue Rings",c:"edible",s:"Hybrid",m:"10 pc · 10mg",p:24,e:"🔵",bg:"#e2ebff"},
+ {id:7,n:"Lime Fizz Seltzer",c:"edible",s:"Sativa",m:"12oz · 5mg",p:8,e:"🥤",bg:"#f2ffd6"},
+ {id:8,n:"Midnight Mints",c:"edible",s:"Indica",m:"20 pc · 2.5mg",p:20,e:"🌌",bg:"#e8e4ff"},
+ {id:9,n:"Pulse Cart",c:"vape",s:"Sativa",m:"1g · THC 86%",p:45,e:"🔋",bg:"#eef0f3"},
+ {id:10,n:"Drift Disposable",c:"vape",s:"Indica",m:"0.5g · THC 83%",p:32,e:"☁️",bg:"#e5ecff"},
+ {id:11,n:"Live Resin Cart",c:"vape",s:"Hybrid",m:"1g · THC 80%",p:55,e:"💎",bg:"#f2ffd6"},
+ {id:12,n:"Infused Pre-Roll",c:"preroll",s:"Sativa",m:"1g · THC 35%",p:18,e:"🔥",bg:"#fff0e5"}
+];
+let f='all',q='',cart=[];
+const $=id=>document.getElementById(id);
+['all','flower','preroll','edible','vape'].forEach(k=>$('c-'+k).textContent=(k==='all'?P.length:P.filter(p=>p.c===k).length)+' items');
+function render(){const list=P.filter(p=>(f==='all'||p.c===f)&&(p.n+p.c+p.s).toLowerCase().includes(q));$('grid').innerHTML=list.length?list.map(p=>`<article class="card"><div class="img" style="background:${p.bg}"><span class="strain">${p.s}</span>${p.e}</div><h3>${p.n}</h3><div class="m">${p.m}</div><div class="bot"><span class="price">$${p.p}</span><button class="add" data-id="${p.id}" aria-label="Add ${p.n} to cart">+</button></div></article>`).join(''):'<div class="empty">No products match that search.</div>'}
+render();
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;f=b.dataset.f;document.querySelectorAll('.cat').forEach(c=>c.classList.toggle('on',c===b));render()});
+$('q').addEventListener('input',e=>{q=e.target.value.toLowerCase();render();if(q)document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;const p=P.find(x=>x.id==b.dataset.id);cart.push(p);drawCart();toast(p.n+' added to cart')});
+function drawCart(){$('count').textContent=cart.length;$('items').innerHTML=cart.length?cart.map((p,i)=>`<div class="ci"><span class="e">${p.e}</span><div><b>${p.n}</b><br><small>${p.m}</small></div><strong>$${p.p}</strong><button data-i="${i}" aria-label="Remove">×</button></div>`).join(''):'<p style="color:var(--muted);padding:20px 0">Your cart is empty.</p>';$('sub').textContent='$'+cart.reduce((a,p)=>a+p.p,0)}
+drawCart();
+$('items').addEventListener('click',e=>{if(e.target.dataset.i!==undefined){cart.splice(+e.target.dataset.i,1);drawCart()}});
+const openCart=o=>{$('drawer').classList.toggle('open',o);$('scrim').classList.toggle('on',o)};
+$('cartBtn').onclick=()=>openCart(true);$('close').onclick=()=>openCart(false);$('scrim').onclick=()=>openCart(false);
+let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)}
+// open/closed indicator based on placeholder hours (America/Chicago)
+(function(){try{const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}));const d=now.getDay(),h=now.getHours()+now.getMinutes()/60;const [o,c]=d===0?[11,18]:d>=5?[10,21]:[10,20];if(!(h>=o&&h<c)){const el=$('openNow');el.innerHTML='<i style="background:#e11d48;box-shadow:0 0 0 4px rgba(225,29,72,.2)"></i>Closed now';el.style.color='#be123c'}}catch(e){}})();
+const gate=$('gate');
+try{if(localStorage.getItem('bo_age_ok')==='1')gate.classList.add('hidden')}catch(e){}
+$('yes').onclick=()=>{try{localStorage.setItem('bo_age_ok','1')}catch(e){}gate.classList.add('hidden')};
+</script>
+</body>
+</html>
