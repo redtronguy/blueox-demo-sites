@@ -73,8 +73,8 @@ nav.links .sep{width:5px;height:5px;background:var(--gold);transform:rotate(45de
 .menu-toggle{display:none;background:none;border:1px solid var(--gold);color:var(--gold-l);font-size:20px;padding:4px 12px;cursor:pointer}
 
 /* hero */
-.hero{position:relative;overflow:hidden;text-align:center;padding:0;min-height:720px;display:flex;align-items:center;background:radial-gradient(ellipse at 50% 62%,#1b2c55 0%,#101a33 38%,#07090f 78%)}
-.hero .rays{position:absolute;left:50%;top:62%;width:2400px;height:2400px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(212,173,91,.13) 0deg 3deg,transparent 3deg 9deg);-webkit-mask:radial-gradient(circle,#000 0 18%,rgba(0,0,0,.5) 34%,transparent 52%);mask:radial-gradient(circle,#000 0 18%,rgba(0,0,0,.5) 34%,transparent 52%);animation:spin 240s linear infinite}
+.hero{position:relative;overflow:hidden;text-align:center;padding:0;min-height:720px;display:flex;align-items:center;background:radial-gradient(ellipse at 50% var(--ry,62%),#1b2c55 0%,#101a33 38%,#07090f 78%)}
+.hero .rays{position:absolute;left:50%;top:var(--ry,62%);width:3200px;height:3200px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(212,173,91,.13) 0deg 3deg,transparent 3deg 9deg);-webkit-mask:radial-gradient(circle,#000 0 30%,rgba(0,0,0,.55) 55%,transparent 80%);mask:radial-gradient(circle,#000 0 30%,rgba(0,0,0,.55) 55%,transparent 80%);animation:spin 240s linear infinite}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .hero .skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:230px}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:70px;padding-bottom:230px}
@@ -228,7 +228,7 @@ section>.wrap,.info>.wrap,footer>.wrap{position:relative;z-index:2}
 #visit .sun{position:absolute;width:900px;height:900px;border-radius:50%;z-index:0;pointer-events:none;background:repeating-conic-gradient(rgba(212,173,91,.09) 0 4deg,transparent 4deg 12deg);-webkit-mask:radial-gradient(circle,#000 0 20%,transparent 62%);mask:radial-gradient(circle,#000 0 20%,transparent 62%);animation:spinS 120s linear infinite}
 #visit .sun.a{left:-450px;bottom:-450px}#visit .sun.b{right:-450px;top:-450px;animation-direction:reverse}
 @keyframes spinS{to{transform:rotate(360deg)}}
-.hero::after{content:"";position:absolute;left:50%;top:62%;width:900px;height:900px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(243,220,154,.22),transparent 60%);animation:pulse 6s ease-in-out infinite;z-index:0;pointer-events:none}
+.hero::after{content:"";position:absolute;left:50%;top:var(--ry,62%);width:900px;height:900px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(243,220,154,.22),transparent 60%);animation:pulse 6s ease-in-out infinite;z-index:0;pointer-events:none}
 @keyframes pulse{50%{opacity:.45;transform:translate(-50%,-50%) scale(1.12)}}
 .beam{position:absolute;bottom:120px;width:180px;height:1100px;transform-origin:50% 100%;background:linear-gradient(0deg,rgba(243,220,154,.22),rgba(243,220,154,0) 85%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);z-index:0;pointer-events:none;filter:blur(2px)}
 .beam.l{left:12%;animation:sweepL 11s ease-in-out infinite alternate}
@@ -536,6 +536,11 @@ footer .crest .flourish{width:360px;height:40px;margin:14px auto 0}
     if(p.sp){cx.strokeStyle=`rgba(255,242,196,${al*.8})`;cx.lineWidth=.6;const l=p.r*4*tw;cx.beginPath();cx.moveTo(p.x-l,p.y);cx.lineTo(p.x+l,p.y);cx.moveTo(p.x,p.y-l);cx.lineTo(p.x,p.y+l);cx.stroke()}}
    requestAnimationFrame(f)})(0);
  }
+
+ /* center the sunburst on the badge */
+ const hero=document.querySelector('.hero'),medal=document.querySelector('.medal img');
+ const centerRays=()=>{const h=hero.getBoundingClientRect(),m=medal.getBoundingClientRect();hero.style.setProperty('--ry',(m.top+m.height/2-h.top)+'px')};
+ centerRays();addEventListener('resize',centerRays);addEventListener('load',centerRays);
  const gate=$('gate');
  try{if(localStorage.getItem('bo_age_ok')==='1')gate.classList.add('hidden')}catch(e){}
  $('yes').onclick=()=>{try{localStorage.setItem('bo_age_ok','1')}catch(e){}gate.classList.add('hidden')};
