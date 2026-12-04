@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Ox Cannabis Company · The Grand Parlor · Detroit Lakes, MN</title>
+<meta name="description" content="Blue Ox Cannabis Company, a craft dispensary at 1112 Jackson Ave in Detroit Lakes, Minnesota. Minnesota-grown flower, live rosin, edibles and accessories. Open Mon–Sat 11am–7pm. Adults 21+.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logos/blueox-store-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Poiret+One&family=Josefin+Sans:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#07090f;--ink-2:#0d1220;--navy:#101a33;--navy-2:#16244a;
+ --teal:#0f3b3f;--jade:#2b7a73;
+ --gold:#d4ad5b;--gold-l:#f3dc9a;--gold-d:#8f6b2a;--brass:#b8893c;
+ --ivory:#f4ead3;--ivory-2:#e3d4b2;--wine:#5b1a24;--muted:#a99c80;
+ --foil:linear-gradient(180deg,#fff2c4 0%,#f0cf7f 28%,#b8893c 52%,#f3dc9a 70%,#9a7230 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Josefin Sans",system-ui,sans-serif;color:var(--ivory);background:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.foil{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* backgrounds: fan scales and chevrons drawn in CSS */
+.fans{background-color:var(--ink);background-image:
+ radial-gradient(circle at 50% 100%,transparent 0 14px,rgba(212,173,91,.16) 14px 15px,transparent 15px 22px,rgba(212,173,91,.10) 22px 23px,transparent 23px);
+ background-size:48px 24px}
+.chev{background-color:var(--navy);background-image:
+ linear-gradient(135deg,rgba(212,173,91,.08) 25%,transparent 25%),linear-gradient(225deg,rgba(212,173,91,.08) 25%,transparent 25%);
+ background-size:36px 36px;background-position:0 0,18px 0}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 15px "Josefin Sans";letter-spacing:.22em;text-transform:uppercase;padding:17px 34px 14px;text-decoration:none;border:0;cursor:pointer;position:relative;transition:transform .15s,filter .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-gold{background:var(--foil);color:var(--ink);box-shadow:0 0 0 1px var(--gold-d),0 0 0 4px var(--ink),0 0 0 5px var(--gold),0 10px 24px rgba(0,0,0,.5)}
+.btn-line{background:rgba(7,9,15,.6);color:var(--gold-l);box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 0 4px rgba(7,9,15,.6),inset 0 0 0 5px rgba(212,173,91,.5)}
+.btn-line:hover{color:var(--ink);background:var(--gold-l)}
+
+.demo-bar{background:#000;color:#bfb497;font-size:12.5px;text-align:center;padding:6px 12px;letter-spacing:.04em}
+.demo-bar a{color:var(--gold-l);font-weight:600}
+
+/* gate */
+.gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,5,9,.94)}
+.gate.hidden{display:none}
+.gate-card{position:relative;max-width:540px;width:100%;text-align:center;padding:58px 44px 46px;background:var(--ink-2);border:1px solid var(--gold);outline:1px solid rgba(212,173,91,.5);outline-offset:8px}
+.gate-card::before,.gate-card::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:120px;height:14px;background:
+ linear-gradient(90deg,transparent 0 10px,var(--gold) 10px 12px,transparent 12px 20px,var(--gold) 20px 22px,transparent 22px 98px,var(--gold) 98px 100px,transparent 100px 108px,var(--gold) 108px 110px,transparent 110px)}
+.gate-card::before{top:16px}.gate-card::after{bottom:16px}
+.gate-card img{width:120px;height:120px;border-radius:50%;margin:0 auto 22px;box-shadow:0 0 0 3px var(--ink-2),0 0 0 5px var(--gold),0 0 0 9px var(--ink-2),0 0 0 10px rgba(212,173,91,.5)}
+.gate-card h2{font:400 34px Limelight;letter-spacing:.04em;margin-bottom:10px}
+.gate-card p{color:var(--muted);font-size:16px;margin-bottom:28px}
+.gate .btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:rgba(7,9,15,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(212,173,91,.45);box-shadow:0 3px 0 -2px rgba(212,173,91,.25)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:86px}
+.brand{display:flex;align-items:center;gap:18px;text-decoration:none}
+.brand img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 2px var(--ink),0 0 0 3px var(--gold)}
+.brand .word{line-height:1}
+.brand b{display:block;font:400 30px Limelight;letter-spacing:.12em}
+.brand span{display:block;font:400 13px "Poiret One";letter-spacing:.42em;color:var(--gold-l);margin-top:5px;font-weight:700}
+nav.links{display:flex;gap:6px;align-items:center}
+nav.links a{font:600 13px "Josefin Sans";letter-spacing:.26em;text-transform:uppercase;text-decoration:none;padding:12px 16px 9px;color:var(--ivory-2);position:relative}
+nav.links a::after{content:"";position:absolute;left:50%;bottom:2px;width:0;height:1px;background:var(--gold);transition:width .25s,left .25s}
+nav.links a:hover{color:var(--gold-l)}
+nav.links a:hover::after{width:70%;left:15%}
+nav.links .sep{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);opacity:.7}
+.menu-toggle{display:none;background:none;border:1px solid var(--gold);color:var(--gold-l);font-size:20px;padding:4px 12px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:0;min-height:720px;display:flex;align-items:center;background:radial-gradient(ellipse at 50% 62%,#1b2c55 0%,#101a33 38%,#07090f 78%)}
+.hero .rays{position:absolute;left:50%;top:62%;width:2400px;height:2400px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(212,173,91,.13) 0deg 3deg,transparent 3deg 9deg);-webkit-mask:radial-gradient(circle,#000 0 18%,rgba(0,0,0,.5) 34%,transparent 52%);mask:radial-gradient(circle,#000 0 18%,rgba(0,0,0,.5) 34%,transparent 52%);animation:spin 240s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero .skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:230px}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:70px;padding-bottom:230px}
+.medal{position:relative;width:230px;height:230px;margin:30px auto 76px}
+.medal svg{position:absolute;inset:-60px;width:350px;height:350px}
+.medal img{position:absolute;inset:30px;width:170px;height:170px;border-radius:50%;box-shadow:0 0 0 4px var(--ink),0 0 0 6px var(--gold),0 0 40px rgba(243,220,154,.35)}
+.hero .kicker{font:700 15px "Poiret One";letter-spacing:.6em;color:var(--gold-l);text-transform:uppercase;margin-bottom:14px}
+.hero h1{font:400 clamp(48px,7vw,104px)/1 Limelight;letter-spacing:.04em;filter:drop-shadow(0 4px 0 rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(212,173,91,.25))}
+.hero .sub{font:italic 500 clamp(20px,2.2vw,28px) "Cormorant Garamond";color:var(--ivory-2);margin:18px auto 0;max-width:30em}
+.rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto}
+.rule i{display:block;height:1px;width:110px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.rule b{width:10px;height:10px;transform:rotate(45deg);border:1px solid var(--gold);position:relative}
+.rule b::after{content:"";position:absolute;inset:2px;background:var(--gold)}
+.hero .ctas{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.hero .loc{margin-top:30px;font:600 13px "Josefin Sans";letter-spacing:.42em;color:var(--muted)}
+
+/* marquee ticker */
+.ticker{background:var(--foil);color:var(--ink);overflow:hidden;white-space:nowrap;border-top:1px solid var(--gold-d);border-bottom:1px solid var(--gold-d)}
+.ticker div{display:inline-block;padding:13px 0 10px;font:700 14px "Josefin Sans";letter-spacing:.3em;text-transform:uppercase;animation:tick 40s linear infinite}
+.ticker span{margin:0 26px}
+.ticker em{font-style:normal;display:inline-block;transform:rotate(45deg);width:7px;height:7px;background:var(--ink);vertical-align:2px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* section frame */
+section{padding:110px 0;position:relative}
+.head{text-align:center;max-width:760px;margin:0 auto 54px}
+.eyebrow{font:700 14px "Poiret One";letter-spacing:.5em;text-transform:uppercase;color:var(--gold-l)}
+.h2{font:400 clamp(36px,4.4vw,60px)/1.08 Limelight;letter-spacing:.03em;margin-top:12px}
+.lede{font:500 20px/1.55 "Cormorant Garamond";color:var(--ivory-2);margin-top:14px}
+
+/* deco frame used by cards */
+.frame{position:relative;border:1px solid var(--gold);background:var(--ink-2)}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,173,91,.35);pointer-events:none;z-index:1}
+.corner{position:absolute;width:22px;height:22px;z-index:2;pointer-events:none}
+.corner::before,.corner::after{content:"";position:absolute;background:var(--gold)}
+.corner::before{width:22px;height:2px}.corner::after{width:2px;height:22px}
+.c-tl{top:-5px;left:-5px}.c-tr{top:-5px;right:-5px;transform:scaleX(-1)}.c-bl{bottom:-5px;left:-5px;transform:scaleY(-1)}.c-br{bottom:-5px;right:-5px;transform:scale(-1)}
+
+/* parlor doors (categories) */
+#rooms{padding:110px 0 120px}
+.doors{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.door{text-decoration:none;display:block;position:relative;aspect-ratio:3/4.6;border-radius:999px 999px 0 0;overflow:hidden;border:1px solid var(--gold);transition:transform .25s,box-shadow .25s;background:var(--navy)}
+.door::before{content:"";position:absolute;inset:9px;border-radius:999px 999px 0 0;border:1px solid rgba(212,173,91,.55);z-index:3;pointer-events:none}
+.door:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 4px rgba(212,173,91,.15)}
+.door .glow{position:absolute;inset:0;background:repeating-conic-gradient(from 180deg at 50% 100%,rgba(212,173,91,.20) 0deg 4deg,transparent 4deg 12deg);z-index:0}
+.door .ph{position:absolute;left:50%;top:22%;width:62%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#f4ead3 center/cover no-repeat;box-shadow:0 0 0 3px var(--ink),0 0 0 4px var(--gold);z-index:1}
+.door .ph.logo{background-size:72% auto;background-color:#f4ead3}
+.door .lbl{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 26px;text-align:center;z-index:2;background:linear-gradient(0deg,var(--ink) 30%,transparent)}
+.door h3{font:400 30px Limelight;letter-spacing:.06em}
+.door small{display:block;font:600 12px "Josefin Sans";letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l);margin-top:6px}
+.d1{background:linear-gradient(180deg,#123c40,#07090f)}.d2{background:linear-gradient(180deg,#4a1820,#07090f)}.d3{background:linear-gradient(180deg,#1b2c55,#07090f)}.d4{background:linear-gradient(180deg,#3d3115,#07090f)}
+
+/* info strip */
+.info{background:var(--ink);border-top:1px solid rgba(212,173,91,.35);border-bottom:1px solid rgba(212,173,91,.35)}
+.info .wrap{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:30px;padding-top:30px;padding-bottom:30px;text-align:center}
+.info .k{display:block;font:700 12px "Josefin Sans";letter-spacing:.4em;color:var(--gold-l);margin-bottom:6px}
+.info .v{font:500 22px "Cormorant Garamond";color:var(--ivory)}
+.info .dia{width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
+
+/* menu */
+#menu{background:var(--ink-2)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:46px}
+.tab{background:transparent;color:var(--ivory-2);border:1px solid rgba(212,173,91,.45);font:600 12.5px "Josefin Sans";letter-spacing:.24em;text-transform:uppercase;padding:13px 18px 10px;cursor:pointer;transition:all .15s}
+.tab:hover{border-color:var(--gold);color:var(--gold-l)}
+.tab.on{background:var(--foil);color:var(--ink);border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.prod{display:flex;flex-direction:column}
+.prod .ph{position:relative;aspect-ratio:1;background:#f4ead3;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:12px 12px 0;border-bottom:1px solid var(--gold)}
+.prod .ph img{width:100%;height:100%;object-fit:cover}
+.prod .ph.logo img{object-fit:contain;padding:22%}
+.prod .ph.logo.dark{background:#141414}
+.prod .ph .none{font:400 28px Limelight;color:var(--gold-d);letter-spacing:.08em}
+.strain{position:absolute;top:10px;left:10px;font:700 10.5px "Josefin Sans";letter-spacing:.2em;text-transform:uppercase;padding:6px 10px 4px;background:var(--ink);color:var(--gold-l);border:1px solid var(--gold)}
+.prod .body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1;text-align:center}
+.prod .br{font:700 11px "Josefin Sans";letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.prod h3{font:600 22px/1.2 "Cormorant Garamond";margin:6px 0 4px;color:var(--ivory)}
+.prod .meta{font-size:13px;color:var(--muted);letter-spacing:.05em}
+.prod .row{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px dashed rgba(212,173,91,.3);margin-top:auto}
+.prod .price{font:400 26px Limelight;color:var(--gold-l)}
+.prod .price small{font:500 13px "Josefin Sans";color:var(--muted)}
+.prod .go{font:700 11px "Josefin Sans";letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--ivory-2);border-bottom:1px solid var(--gold);padding-bottom:2px}
+.prod .go:hover{color:var(--gold-l)}
+.more{display:block;margin:44px auto 0}
+.order{margin-top:70px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:40px 46px}
+.order h3{font:400 32px Limelight;letter-spacing:.03em}
+.order p{font:500 19px "Cormorant Garamond";color:var(--ivory-2);margin-top:4px}
+
+/* growers */
+#growers .gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.g{padding:44px 34px 38px;text-align:center}
+.g .logo{width:150px;height:150px;margin:0 auto 22px;border-radius:50%;background:#f4ead3;display:flex;align-items:center;justify-content:center;padding:26px;box-shadow:0 0 0 3px var(--ink-2),0 0 0 4px var(--gold)}
+.g .logo.dark{background:#141414}
+.g .logo img{max-height:100%;object-fit:contain}
+.g .where{font:700 11.5px "Josefin Sans";letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.g h3{font:400 30px Limelight;margin:8px 0 10px}
+.g p{font:500 18px/1.55 "Cormorant Garamond";color:var(--ivory-2)}
+
+/* visit */
+#visit{background:var(--ink-2)}
+#visit .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:stretch}
+.sign{padding:50px 46px;text-align:center}
+.sign h3{font:400 34px Limelight;letter-spacing:.05em}
+.sign table{width:100%;max-width:380px;margin:22px auto;border-collapse:collapse;font:500 20px "Cormorant Garamond"}
+.sign td{padding:10px 4px;border-bottom:1px dotted rgba(212,173,91,.45)}
+.sign td:last-child{text-align:right;color:var(--gold-l)}
+.sign .addr{font:500 20px/1.6 "Cormorant Garamond"}
+.sign .addr a{color:var(--gold-l);text-decoration:none}
+.sign .note{font-size:14px;color:var(--muted);margin:16px auto 26px;max-width:32em}
+.sign .ctas{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.map{min-height:420px;padding:12px}
+.map iframe{width:100%;height:100%;min-height:400px;border:0;display:block;filter:grayscale(.85) sepia(.35) contrast(1.05) brightness(.85)}
+
+/* faq */
+.faqs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(212,173,91,.4);border-left:1px solid rgba(212,173,91,.4)}
+.faq{padding:36px 32px;border-right:1px solid rgba(212,173,91,.4);border-bottom:1px solid rgba(212,173,91,.4)}
+.faq .n{font:400 30px Limelight;color:var(--gold)}
+.faq h3{font:700 15px "Josefin Sans";letter-spacing:.2em;text-transform:uppercase;margin:6px 0 8px}
+.faq p{font:500 18px/1.55 "Cormorant Garamond";color:var(--ivory-2)}
+
+/* footer */
+footer{background:#040509;border-top:1px solid var(--gold);padding:60px 0 46px;font-size:13px;color:#8f856e;line-height:1.7}
+footer .crest{text-align:center;margin-bottom:34px}
+footer .crest b{display:block;font:400 34px Limelight;letter-spacing:.14em}
+footer .crest span{font:700 12px "Poiret One";letter-spacing:.5em;color:var(--gold)}
+footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding:26px 0;margin-bottom:26px;border-top:1px solid rgba(212,173,91,.25);border-bottom:1px solid rgba(212,173,91,.25);text-align:center}
+footer h4{font:700 12px "Josefin Sans";letter-spacing:.32em;text-transform:uppercase;color:var(--gold-l);margin-bottom:6px}
+footer .cols div{color:var(--ivory-2);font-size:14px}
+footer strong{color:var(--ivory-2)}
+
+@media (max-width:1100px){
+ .doors,.grid{grid-template-columns:repeat(2,1fr)}
+ #growers .gcards,.faqs{grid-template-columns:1fr}
+ #visit .wrap{grid-template-columns:1fr}
+ footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+ .wrap{padding:0 22px}
+ nav.links{display:none;position:absolute;top:86px;left:0;right:0;flex-direction:column;background:var(--ink);border-bottom:1px solid var(--gold);padding:12px 0}
+ nav.links.open{display:flex}
+ nav.links .sep{display:none}
+ .menu-toggle{display:block}
+ header.top .wrap{position:relative}
+ .brand b{font-size:22px}.brand span{font-size:10px;letter-spacing:.3em}
+ .hero{min-height:620px}
+ .medal{transform:scale(.78);margin:0 auto 40px}
+ .hero .kicker{letter-spacing:.3em;font-size:13px}
+ .hero .wrap{padding-bottom:200px}
+ .info .wrap{grid-template-columns:1fr;gap:16px}.info .dia{display:none}
+ .order{flex-direction:column;text-align:center;padding:34px 24px}
+ section{padding:80px 0}
+ .grid{gap:16px}
+ .prod .ph{margin:8px 8px 0}.prod .body{padding:12px 10px 16px}.prod h3{font-size:18px}.prod .go{display:none}.prod .price{font-size:22px}
+ .tab{padding:10px 12px 8px;font-size:11px;letter-spacing:.16em}
+ .door h3{font-size:24px}.doors{gap:16px}
+ .sign{padding:40px 22px}
+ footer .cols{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.hero .rays,.ticker div{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+ <div class="gate-card">
+  <img src="../assets/logos/blueox-store-logo.webp" alt="Blue Ox Cannabis Company">
+  <h2 id="gate-title" class="foil">Members Only</h2>
+  <p>The parlor is open to guests 21 and older. Valid photo ID is required at the door.</p>
+  <div class="btns"><button class="btn btn-gold" id="yes" type="button">I'm 21 or older</button><a class="btn btn-line" href="https://www.google.com">I'm under 21</a></div>
+ </div>
+</div>
+
+<div class="demo-bar">Design concept · The Grand Parlor (1920s Art Deco) · <a href="../index.html">see all concepts</a></div>
+
+<header class="top">
+ <div class="wrap">
+  <a href="#" class="brand" aria-label="Blue Ox Cannabis Company home">
+   <img src="../assets/logos/blueox-store-logo.webp" alt="">
+   <span class="word"><b class="foil">BLUE OX</b><span>CANNABIS COMPANY</span></span>
+  </a>
+  <nav class="links" id="links"><a href="#rooms">The Rooms</a><span class="sep"></span><a href="#menu">Bill of Fare</a><span class="sep"></span><a href="#growers">Growers</a><span class="sep"></span><a href="#visit">Visit</a></nav>
+  <button class="menu-toggle" id="toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="rays" aria-hidden="true"></div>
+ <svg class="skyline" viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1220"/><stop offset="1" stop-color="#07090f"/></linearGradient></defs>
+  <path fill="url(#sk)" stroke="#d4ad5b" stroke-opacity=".55" stroke-width="1.2" d="M0 230 V150 H40 V120 H60 V100 H80 V120 H100 V150 H130 V90 H145 V70 H155 V40 L160 20 L165 40 V70 H175 V90 H190 V150 H230 V130 H270 V110 H290 V130 H330 V160 H370 V100 H385 V80 H400 V60 H410 V80 H425 V100 H440 V160 H480 V140 H520 V170 H560 V120 H575 V95 H590 V70 H600 V45 L610 10 L620 45 V70 H630 V95 H645 V120 H660 V170 H700 V150 H740 V130 H760 V150 H790 V110 H805 V85 H820 V85 H835 V110 H850 V160 H880 V135 H920 V160 H960 V90 H975 V65 H985 V40 L990 22 L995 40 V65 H1005 V90 H1020 V160 H1060 V140 H1090 V120 H1110 V140 H1140 V170 H1180 V110 H1195 V90 H1215 V110 H1230 V170 H1270 V145 H1300 V125 H1320 V145 H1350 V160 H1390 V130 H1440 V230 Z"/>
+  <g fill="#f3dc9a" opacity=".55"><rect x="150" y="80" width="3" height="5"/><rect x="157" y="80" width="3" height="5"/><rect x="150" y="100" width="3" height="5"/><rect x="164" y="110" width="3" height="5"/><rect x="392" y="90" width="3" height="5"/><rect x="402" y="110" width="3" height="5"/><rect x="595" y="80" width="3" height="5"/><rect x="605" y="80" width="3" height="5"/><rect x="615" y="100" width="3" height="5"/><rect x="605" y="125" width="3" height="5"/><rect x="595" y="140" width="3" height="5"/><rect x="812" y="100" width="3" height="5"/><rect x="980" y="75" width="3" height="5"/><rect x="990" y="95" width="3" height="5"/><rect x="980" y="120" width="3" height="5"/><rect x="1200" y="120" width="3" height="5"/><rect x="1208" y="140" width="3" height="5"/></g>
+ </svg>
+ <div class="wrap">
+  <div class="medal">
+   <svg viewBox="0 0 350 350" aria-hidden="true">
+    <g fill="none" stroke="#d4ad5b">
+     <circle cx="175" cy="175" r="128" stroke-opacity=".7"/>
+     <circle cx="175" cy="175" r="140" stroke-opacity=".35" stroke-dasharray="2 6"/>
+     <path d="M175 10 L183 30 L175 46 L167 30 Z M175 304 L183 320 L175 340 L167 320 Z M10 175 L30 167 L46 175 L30 183 Z M304 175 L320 167 L340 175 L320 183 Z" fill="#d4ad5b" stroke="none"/>
+     <path d="M58 58 L74 66 L66 74 Z M292 58 L284 74 L276 66 Z M58 292 L66 276 L74 284 Z M292 292 L276 284 L284 276 Z" fill="#d4ad5b" stroke="none" opacity=".8"/>
+    </g>
+   </svg>
+   <img src="../assets/logos/blueox-store-logo.webp" alt="Blue Ox Cannabis Company badge">
+  </div>
+  <div class="kicker">Est. Detroit Lakes · Minnesota</div>
+  <h1 class="foil">The Grand Parlor<br>of Fine Cannabis</h1>
+  <p class="sub">Minnesota-grown flower, live rosin and edibles, kept in a room that feels like an occasion.</p>
+  <div class="rule"><i></i><b></b><i></i></div>
+  <div class="ctas"><a href="#menu" class="btn btn-gold">See the Bill of Fare</a><a href="#visit" class="btn btn-line">Plan a Visit</a></div>
+  <div class="loc">1112 JACKSON AVE · OPEN MON – SAT 11 – 7</div>
+ </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section id="rooms" class="fans">
+ <div class="wrap">
+  <div class="head"><span class="eyebrow">Step inside</span><h2 class="h2 foil">Choose Your Room</h2><p class="lede">Four doors, one counter. Pick a room and we'll take you straight to that part of the menu.</p></div>
+  <div class="doors">
+   <a class="door d1" href="#menu" data-go="flower"><span class="glow"></span><span class="ph" style="background-image:url(../assets/photos/black-haze.webp)"></span><span class="lbl"><h3 class="foil">Flower</h3><small id="n-flower"></small></span></a>
+   <a class="door d2" href="#menu" data-go="rosin"><span class="glow"></span><span class="ph logo" style="background-image:url(../assets/logos/northern-cultivators-logo.webp)"></span><span class="lbl"><h3 class="foil">Live Rosin</h3><small id="n-rosin"></small></span></a>
+   <a class="door d3" href="#menu" data-go="edible"><span class="glow"></span><span class="ph" style="background-image:url(../assets/photos/nc-781db11e.webp)"></span><span class="lbl"><h3 class="foil">Edibles</h3><small id="n-edible"></small></span></a>
+   <a class="door d4" href="#menu" data-go="gear"><span class="glow"></span><span class="ph" style="background-image:url(../assets/photos/lookah-dragon-egg-blue.webp)"></span><span class="lbl"><h3 class="foil">The Bar Cart</h3><small id="n-gear"></small></span></a>
+  </div>
+ </div>
+</section>
+
+<div class="info">
+ <div class="wrap">
+  <div><span class="k">HOURS</span><span class="v">Mon – Sat, 11am – 7pm · Closed Sunday</span></div>
+  <span class="dia"></span>
+  <div><span class="k">ADDRESS</span><span class="v">1112 Jackson Ave, Detroit Lakes</span></div>
+  <span class="dia"></span>
+  <div><span class="k">ADMISSION</span><span class="v">Guests 21+ with valid ID</span></div>
+ </div>
+</div>
+
+<section id="menu" class="chev">
+ <div class="wrap">
+  <div class="head"><span class="eyebrow">This week's</span><h2 class="h2 foil">Bill of Fare</h2><p class="lede">A real menu snapshot from <span id="pulled"></span>. Prices include tax. Stock changes daily, so check the live menu before you head over.</p></div>
+  <div class="tabs" id="tabs">
+   <button class="tab on" data-f="all">All Cannabis</button><button class="tab" data-f="flower">Flower</button><button class="tab" data-f="rosin">Live Rosin</button><button class="tab" data-f="preroll">Pre-Rolls</button><button class="tab" data-f="vape">Vapes</button><button class="tab" data-f="edible">Edibles</button><button class="tab" data-f="hemp">Hemp</button><button class="tab" data-f="gear">Accessories</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button class="btn btn-line more" id="more" type="button" hidden>Show more</button>
+  <div class="order frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div><h3 class="foil">Reserve ahead, collect at the counter.</h3><p>Place your order on the live menu, then show your 21+ ID and pay when you arrive.</p></div><a class="btn btn-gold" id="shopBottom" target="_blank" rel="noopener">Open the Live Menu ↗</a></div>
+ </div>
+</section>
+
+<section id="growers" class="fans">
+ <div class="wrap">
+  <div class="head"><span class="eyebrow">The company we keep</span><h2 class="h2 foil">Our Growers</h2><p class="lede">Everything on our shelves comes from licensed Minnesota cultivators, several within an easy drive of Detroit Lakes. Ask at the counter and we'll tell you who grew what.</p></div>
+  <div class="gcards">
+   <div class="g frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="logo"><img src="../assets/logos/northern-cultivators-logo.webp" alt="Northern Cultivators"></div><span class="where">Otter Tail County, MN</span><h3 class="foil">Northern Cultivators</h3><p>A craft grower and hash maker right next door. On our shelves: live rosin, live rosin disposables and gummies.</p></div>
+   <div class="g frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="logo"><img src="../assets/logos/trailhead-logo.webp" alt="Trailhead Cannabis Company"></div><span class="where">Brainerd, MN</span><h3 class="foil">Trailhead</h3><p>Family-owned, grown and made under one roof. On our shelves: jarred flower, Trail Joints and solventless vapes.</p></div>
+   <div class="g frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="logo dark"><img src="../assets/logos/nativecare-logo.webp" alt="NativeCare"></div><span class="where">Red Lake Nation</span><h3 class="foil">NativeCare</h3><p>Grown on Red Lake Nation sovereign land. On our shelves: Black Haze, Cap Junky, Hella Jelly and the Flower IX line.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="visit">
+ <div class="wrap">
+  <div class="sign frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+   <span class="eyebrow">Visit us</span>
+   <h3 class="foil" style="margin-top:10px">Parlor Hours</h3>
+   <table><tr><td>Monday – Saturday</td><td>11am – 7pm</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table>
+   <div class="addr">1112 Jackson Ave, Detroit Lakes, MN 56501<br><a href="tel:+12189979859">(218) 997-9859</a> · <a href="mailto:blueoxthc@gmail.com">blueoxthc@gmail.com</a></div>
+   <p class="note">Attached to Sun Dog Hydroponics. Bring a valid government photo ID showing you're 21+. Prices include tax.</p>
+   <div class="ctas"><a class="btn btn-gold" id="dir" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-line" href="tel:+12189979859">Call Us</a></div>
+  </div>
+  <div class="map frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><iframe src="https://www.google.com/maps?q=1112+Jackson+Ave,+Detroit+Lakes,+MN+56501&amp;output=embed" loading="lazy" title="Map: Blue Ox Cannabis Company, 1112 Jackson Ave, Detroit Lakes" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+ </div>
+</section>
+
+<section id="faq" class="chev">
+ <div class="wrap">
+  <div class="head"><span class="eyebrow">House rules</span><h2 class="h2 foil">Before You Stop In</h2></div>
+  <div class="faqs">
+   <div class="faq"><span class="n">I</span><h3>What do I need?</h3><p>A valid, unexpired government photo ID showing you're 21 or older. We check every guest, every visit.</p></div>
+   <div class="faq"><span class="n">II</span><h3>How much can I buy?</h3><p>Minnesota's daily limits are 2 oz of flower, 8 g of concentrate and 800 mg of THC in edibles. We'll keep you within them.</p></div>
+   <div class="faq"><span class="n">III</span><h3>Can I order ahead?</h3><p>Yes. Reserve on our live menu, then pay and show your ID when you pick up.</p></div>
+   <div class="faq"><span class="n">IV</span><h3>New to cannabis?</h3><p>Start low and go slow. Tell us what you're after and we'll point you to lower-dose options.</p></div>
+   <div class="faq"><span class="n">V</span><h3>Grow your own?</h3><p>Minnesota allows home growing for adults 21+. Sun Dog Hydroponics, attached to our shop, has the lights, tents and nutrients.</p></div>
+   <div class="faq"><span class="n">VI</span><h3>Where can I consume?</h3><p>Private residences or licensed venues only. Not in vehicles, public spaces or on the water.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div class="crest"><b class="foil">BLUE OX</b><span>CANNABIS COMPANY · DETROIT LAKES</span></div>
+  <div class="cols">
+   <div><h4>Visit</h4>1112 Jackson Ave<br>Detroit Lakes, MN 56501</div>
+   <div><h4>Hours</h4>Mon – Sat 11am – 7pm<br>Closed Sunday</div>
+   <div><h4>Contact</h4>(218) 997-9859<br>blueoxthc@gmail.com</div>
+   <div><h4>Live Menu</h4><a href="https://blueox.dispensary.shop/rec/menu" target="_blank" rel="noopener" style="color:var(--gold-l)">blueox.dispensary.shop</a></div>
+  </div>
+  <strong>Warning:</strong> Cannabis products are not for use by anyone under the age of 21. Cannabis use may cause drowsiness, affect focus, reaction time, and decision-making. These products are not evaluated or approved by the FDA. Pregnant people should avoid cannabis due to the risk of low birth weight, premature birth, stillbirth, and harm to fetal brain development.<br>
+  Keep out of reach of children and pets. Do not drive under the influence. Do not transport across state lines.<br>
+  Minnesota OCM license MICRO-L24-000333-01-AUR · Demo concept. Ornament and skyline are original CSS/SVG art. Product and grower photos belong to their brands.
+ </div>
+</footer>
+
+<script src="../assets/menu.js"></script>
+<script>
+(function(){
+ const S=window.BLUEOX_STORE, M=window.BLUEOX_MENU, $=id=>document.getElementById(id);
+ $('shopBottom').href=S.shop;
+ $('dir').href=S.maps;
+ $('pulled').textContent=new Date(S.pulled+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+ const CANN=['flower','rosin','preroll','vape','edible'];
+ ['flower','rosin','edible','gear'].forEach(c=>{$('n-'+c).textContent=M.filter(i=>i.c===c).length+' on the shelf'});
+ const items=['Minnesota-grown','Live rosin from next door','Order ahead, pick up in store','Guests 21+','Mon – Sat 11 – 7','1112 Jackson Ave','Detroit Lakes'];
+ const run=items.map(t=>`<span>${t}</span><em></em>`).join('');
+ $('tick').innerHTML=run+run+run+run;
+ const money=p=>'$'+(p%1?p.toFixed(2):p);
+ const DARK=/nativecare-logo|classified/;
+ let filter='all',limit=12;
+ function card(i){
+  const ph=i.img?`<img loading="lazy" src="../${i.img}" alt="${(i.b?i.b+' ':'')+i.n}">`:`<span class="none">Blue Ox</span>`;
+  const cls=i.kind==='logo'?'logo'+(DARK.test(i.img||'')?' dark':''):'';
+  const meta=[i.size,i.thc].filter(Boolean).join(' · ');
+  return `<article class="prod frame"><div class="ph ${cls}">${ph}${i.s?`<span class="strain">${i.s}</span>`:''}</div><div class="body"><div class="br">${i.b||'&nbsp;'}</div><h3>${i.n}</h3>${meta?`<div class="meta">${meta}</div>`:''}<div class="row"><span class="price">${money(i.p)}${i.size?`<small> /${i.size}</small>`:''}</span><a class="go" href="${S.shop}" target="_blank" rel="noopener">Reserve</a></div></div></article>`;
+ }
+ function render(){
+  const list=M.filter(i=>filter==='all'?CANN.includes(i.c):i.c===filter).slice().sort((a,b)=>(a.kind!=='photo')-(b.kind!=='photo'));
+  $('grid').innerHTML=list.slice(0,limit).map(card).join('');
+  $('more').hidden=list.length<=limit;$('more').textContent=`Show all ${list.length}`;
+  document.querySelectorAll('#tabs .tab').forEach(t=>t.classList.toggle('on',t.dataset.f===filter));
+ }
+ $('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;filter=t.dataset.f;limit=12;render()});
+ $('more').addEventListener('click',()=>{limit=999;render()});
+ document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',()=>{filter=a.dataset.go;limit=12;render()}));
+ render();
+ $('toggle').onclick=()=>{const o=$('links').classList.toggle('open');$('toggle').setAttribute('aria-expanded',o)};
+ document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('links').classList.remove('open'));
+ const gate=$('gate');
+ try{if(localStorage.getItem('bo_age_ok')==='1')gate.classList.add('hidden')}catch(e){}
+ $('yes').onclick=()=>{try{localStorage.setItem('bo_age_ok','1')}catch(e){}gate.classList.add('hidden')};
+})();
+</script>
+</body>
+</html>

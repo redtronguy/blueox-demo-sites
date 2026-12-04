@@ -1,14 +1,15 @@
 # Blue Ox Cannabis Co. — Website Demo Concepts
 
-Three static demo sites for Blue Ox Cannabis Co. (Detroit Lakes, MN), hosted on GitHub Pages.
+Four static demo sites for Blue Ox Cannabis Co. (Detroit Lakes, MN), hosted on GitHub Pages.
 
 | Concept | Path | Vibe |
 |---|---|---|
 | 1. Lake Country Retro | `/lakeside/` | 1970s Minnesota lake-resort poster, postcard categories |
 | 2. Northwoods Lodge | `/northwoods/` | Navy, gold and pine; snowy lodge storefront hero |
 | 3. Modern Apothecary | `/modern/` | Cream and cobalt, botanical line art, education-first |
+| 4. The Grand Parlor | `/deco/` | 1920s Art Deco: black, gold foil, sunbursts, skyline; all ornament is CSS/SVG |
 
-The root `index.html` is a picker page that links to all three.
+The root `index.html` is a picker page that links to all four.
 
 ## Features (all concepts)
 - 21+ age gate (remembered per browser via localStorage)
@@ -35,7 +36,7 @@ python3 -m http.server 8000
 
 ## Shared data
 `assets/menu.js` holds the menu snapshot (88 items from Blue Ox's Flowhub storefront, pulled 2026-11-30) and store facts
-(address, phone, hours Mon–Sat 11–7, Flowhub link, OCM license). All three concepts read it, so updating it updates every site.
+(address, phone, hours Mon–Sat 11–7, Flowhub link, OCM license). All four concepts read it, so updating it updates every site.
 `assets/photos/` has product photos (Flowhub, NativeCare, Trailhead, Northern Cultivators); `assets/logos/` has Blue Ox and grower logos.
 
 ## Live site
