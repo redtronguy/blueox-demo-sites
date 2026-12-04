@@ -205,6 +205,79 @@ footer h4{font:700 12px "Josefin Sans";letter-spacing:.32em;text-transform:upper
 footer .cols div{color:var(--ivory-2);font-size:14px}
 footer strong{color:var(--ivory-2)}
 
+
+/* ===== animated backgrounds ===== */
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;mix-blend-mode:screen}
+section,.info,footer{isolation:isolate}
+section>.wrap,.info>.wrap,footer>.wrap{position:relative;z-index:2}
+.fans{animation:fanDrift 30s linear infinite}
+@keyframes fanDrift{to{background-position:48px 48px}}
+.chev{animation:chevDrift 22s linear infinite}
+@keyframes chevDrift{to{background-position:0 72px,18px 72px}}
+.fans::before,.chev::before,#visit::before,.info::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:linear-gradient(105deg,transparent 35%,rgba(243,220,154,.07) 45%,rgba(255,242,196,.13) 50%,rgba(243,220,154,.07) 55%,transparent 65%);
+ background-size:250% 100%;animation:sheen 9s ease-in-out infinite}
+@keyframes sheen{0%{background-position:130% 0}60%,100%{background-position:-130% 0}}
+.fans::after,.chev::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse 60% 50% at var(--gx,30%) 40%,rgba(43,122,115,.18),transparent 70%),radial-gradient(ellipse 50% 45% at var(--gx2,75%) 70%,rgba(91,26,36,.22),transparent 70%);
+ animation:glowMove 18s ease-in-out infinite alternate}
+@property --gx{syntax:"<percentage>";inherits:false;initial-value:30%}
+@property --gx2{syntax:"<percentage>";inherits:false;initial-value:75%}
+@keyframes glowMove{to{--gx:70%;--gx2:25%}}
+#visit{background:radial-gradient(ellipse at 50% 120%,#1b2c55,var(--ink-2) 60%);overflow:hidden}
+#visit .sun{position:absolute;width:900px;height:900px;border-radius:50%;z-index:0;pointer-events:none;background:repeating-conic-gradient(rgba(212,173,91,.09) 0 4deg,transparent 4deg 12deg);-webkit-mask:radial-gradient(circle,#000 0 20%,transparent 62%);mask:radial-gradient(circle,#000 0 20%,transparent 62%);animation:spinS 120s linear infinite}
+#visit .sun.a{left:-450px;bottom:-450px}#visit .sun.b{right:-450px;top:-450px;animation-direction:reverse}
+@keyframes spinS{to{transform:rotate(360deg)}}
+.hero::after{content:"";position:absolute;left:50%;top:62%;width:900px;height:900px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(243,220,154,.22),transparent 60%);animation:pulse 6s ease-in-out infinite;z-index:0;pointer-events:none}
+@keyframes pulse{50%{opacity:.45;transform:translate(-50%,-50%) scale(1.12)}}
+.beam{position:absolute;bottom:120px;width:180px;height:1100px;transform-origin:50% 100%;background:linear-gradient(0deg,rgba(243,220,154,.22),rgba(243,220,154,0) 85%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);z-index:0;pointer-events:none;filter:blur(2px)}
+.beam.l{left:12%;animation:sweepL 11s ease-in-out infinite alternate}
+.beam.r{right:12%;animation:sweepR 13s ease-in-out infinite alternate}
+@keyframes sweepL{from{transform:rotate(-32deg)}to{transform:rotate(18deg)}}
+@keyframes sweepR{from{transform:rotate(30deg)}to{transform:rotate(-20deg)}}
+.skyline .win rect{animation:twinkle 4s ease-in-out infinite}
+.skyline .win rect:nth-child(3n){animation-delay:-1.3s;animation-duration:5.5s}
+.skyline .win rect:nth-child(4n+1){animation-delay:-2.6s;animation-duration:3.2s}
+@keyframes twinkle{50%{opacity:.15}}
+.medal svg{animation:spinS 60s linear infinite}
+.door .glow{animation:doorGlow 7s ease-in-out infinite}
+.door:nth-child(2) .glow{animation-delay:-1.7s}.door:nth-child(3) .glow{animation-delay:-3.4s}.door:nth-child(4) .glow{animation-delay:-5.1s}
+@keyframes doorGlow{50%{opacity:.35}}
+.foil{background-size:100% 220%;animation:foilShift 6s ease-in-out infinite}
+@keyframes foilShift{50%{background-position:0 100%}}
+.btn-gold{background-size:100% 220%;animation:foilShift 6s ease-in-out infinite}
+
+/* ===== flourishes ===== */
+.flourish{display:block;width:min(420px,86%);height:42px;margin:18px auto 0;color:var(--gold);overflow:visible}
+.flourish .draw{stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2.2s cubic-bezier(.6,0,.2,1)}
+.flourish .pop{opacity:0;transform:scale(.3);transform-origin:200px 21px;transform-box:view-box;transition:opacity .6s 1.2s,transform .8s 1.2s cubic-bezier(.3,1.6,.5,1)}
+.flourish.in .draw{stroke-dashoffset:0}.flourish.in .pop{opacity:1;transform:none}
+.divider{position:relative;height:0;z-index:4;display:flex;justify-content:center}
+.divider .medallion{position:absolute;top:-34px;width:560px;max-width:92%;height:68px;display:flex;align-items:center;justify-content:center}
+.divider .medallion::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent)}
+.divider .flourish{position:relative;margin:0;width:100%;height:68px;filter:drop-shadow(0 0 6px rgba(243,220,154,.35))}
+.divider .bg{fill:var(--ink)}
+.corner{width:44px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23d4ad5b'%3E%3Cpath d='M1 43V1h42' stroke-width='2'/%3E%3Cpath d='M6 43V6h37' stroke-width='1' opacity='.6'/%3E%3Cpath d='M11 30V11h19' stroke-width='1'/%3E%3Cpath d='M11 22a11 11 0 0 1 11-11M11 17a6 6 0 0 1 6-6' stroke-width='1'/%3E%3Cpath d='M1 1l12 12' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23d4ad5b' stroke='none'/%3E%3C/svg%3E") no-repeat}
+.corner::before,.corner::after{display:none}
+.c-tl{top:-8px;left:-8px}.c-tr{top:-8px;right:-8px}.c-bl{bottom:-8px;left:-8px}.c-br{bottom:-8px;right:-8px}
+.prod .corner{width:30px;height:30px;background-size:30px}
+.prod .corner.c-tl{top:-6px;left:-6px}.prod .corner.c-tr{top:-6px;right:-6px}.prod .corner.c-bl{bottom:-6px;left:-6px}.prod .corner.c-br{bottom:-6px;right:-6px}
+.prod{transition:transform .25s,box-shadow .25s}.prod:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px var(--gold-l)}
+.door .crown{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:70px;height:30px;z-index:3;color:var(--gold)}
+.door .lbl .flourish{width:130px;height:16px;margin-top:8px}
+.side-orn{position:absolute;top:50%;width:90px;height:340px;transform:translateY(-50%);color:var(--gold);opacity:.5;z-index:1;pointer-events:none}
+.side-orn.l{left:14px}.side-orn.r{right:14px;transform:translateY(-50%) scaleX(-1)}
+.order .flourish,.sign .flourish,.g .flourish{width:200px;height:24px;margin:10px auto 6px}
+.order .flourish{margin:8px 0 2px}
+.gate-card .flourish{width:240px;height:28px;margin:-6px auto 14px}
+footer .crest .flourish{width:360px;height:40px;margin:14px auto 0}
+.faq .n{display:inline-flex;align-items:center;gap:10px}
+.faq .n::before,.faq .n::after{content:"";width:26px;height:1px;background:var(--gold);opacity:.6}
+.faq{transition:background .3s}.faq:hover{background:rgba(212,173,91,.06)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:1100px){.side-orn{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.flourish .draw{stroke-dashoffset:0}.flourish .pop{opacity:1;transform:none}#dust{display:none}}
 @media (max-width:1100px){
  .doors,.grid{grid-template-columns:repeat(2,1fr)}
  #growers .gcards,.faqs{grid-template-columns:1fr}
@@ -233,15 +306,41 @@ footer strong{color:var(--ivory-2)}
  .sign{padding:40px 22px}
  footer .cols{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.hero .rays,.ticker div{animation:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="fl" viewBox="0 0 400 42">
+   <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <g id="flh">
+     <path class="draw" stroke-width="1.6" d="M214 21H318"/>
+     <path class="draw" stroke-width="1" d="M220 15H290M220 27H290"/>
+     <path class="draw" stroke-width="1" d="M290 15L298 21L290 27"/>
+     <path class="draw" stroke-width="1.6" d="M318 21C340 21 352 9 344 3.5C337 -1 328 6 333 12C337 16.5 344 13 342 9"/>
+     <path class="draw" stroke-width="1.2" d="M318 21C340 21 352 33 344 38.5C337 43 328 36 333 30C337 25.5 344 29 342 33"/>
+     <path class="draw" stroke-width="1" d="M352 21H392"/>
+     <path class="draw" stroke-width="1" d="M232 21a14 14 0 0 1 14 -14M232 21a14 14 0 0 0 14 14"/>
+    </g>
+    <use href="#flh" transform="matrix(-1 0 0 1 400 0)"/>
+   </g>
+   <g class="pop">
+    <path d="M200 3L212 21L200 39L188 21Z" fill="var(--ink,#07090f)" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M200 10L207 21L200 32L193 21Z" fill="currentColor"/>
+    <circle cx="172" cy="21" r="2.2" fill="currentColor"/><circle cx="228" cy="21" r="2.2" fill="currentColor"/>
+    <circle cx="396" cy="21" r="2" fill="currentColor"/><circle cx="4" cy="21" r="2" fill="currentColor"/>
+   </g>
+  </symbol>
+  <symbol id="crown" viewBox="0 0 70 30"><g fill="none" stroke="currentColor"><path d="M5 29a30 30 0 0 1 60 0"/><path d="M15 29a20 20 0 0 1 40 0"/><path d="M35 29V2M35 29L18 8M35 29L52 8M35 29L8 18M35 29L62 18" stroke-width=".8" opacity=".8"/></g><path d="M35 0l3 5-3 5-3-5z" fill="currentColor"/></symbol>
+  <symbol id="side" viewBox="0 0 90 340"><g fill="none" stroke="currentColor"><path d="M10 0V340M18 20V320M26 60V280"/><path d="M26 170c30 0 50-20 40-40-8-14-26-6-20 6 4 8 14 6 12-2"/><path d="M26 170c30 0 50 20 40 40-8 14-26 6-20-6 4-8 14-6 12 2"/><path d="M26 140L44 170L26 200"/><circle cx="18" cy="20" r="3" fill="currentColor"/><circle cx="18" cy="320" r="3" fill="currentColor"/><path d="M10 0L26 60M10 340L26 280" opacity=".6"/></g></symbol>
+ </defs>
+</svg>
+<canvas id="dust" aria-hidden="true"></canvas>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
  <div class="gate-card">
   <img src="../assets/logos/blueox-store-logo.webp" alt="Blue Ox Cannabis Company">
-  <h2 id="gate-title" class="foil">Members Only</h2>
+  <h2 id="gate-title" class="foil">Members Only</h2><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg>
   <p>The parlor is open to guests 21 and older. Valid photo ID is required at the door.</p>
   <div class="btns"><button class="btn btn-gold" id="yes" type="button">I'm 21 or older</button><a class="btn btn-line" href="https://www.google.com">I'm under 21</a></div>
  </div>
@@ -261,11 +360,11 @@ footer strong{color:var(--ivory-2)}
 </header>
 
 <section class="hero">
- <div class="rays" aria-hidden="true"></div>
+ <div class="rays" aria-hidden="true"></div><div class="beam l" aria-hidden="true"></div><div class="beam r" aria-hidden="true"></div>
  <svg class="skyline" viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true">
   <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1220"/><stop offset="1" stop-color="#07090f"/></linearGradient></defs>
   <path fill="url(#sk)" stroke="#d4ad5b" stroke-opacity=".55" stroke-width="1.2" d="M0 230 V150 H40 V120 H60 V100 H80 V120 H100 V150 H130 V90 H145 V70 H155 V40 L160 20 L165 40 V70 H175 V90 H190 V150 H230 V130 H270 V110 H290 V130 H330 V160 H370 V100 H385 V80 H400 V60 H410 V80 H425 V100 H440 V160 H480 V140 H520 V170 H560 V120 H575 V95 H590 V70 H600 V45 L610 10 L620 45 V70 H630 V95 H645 V120 H660 V170 H700 V150 H740 V130 H760 V150 H790 V110 H805 V85 H820 V85 H835 V110 H850 V160 H880 V135 H920 V160 H960 V90 H975 V65 H985 V40 L990 22 L995 40 V65 H1005 V90 H1020 V160 H1060 V140 H1090 V120 H1110 V140 H1140 V170 H1180 V110 H1195 V90 H1215 V110 H1230 V170 H1270 V145 H1300 V125 H1320 V145 H1350 V160 H1390 V130 H1440 V230 Z"/>
-  <g fill="#f3dc9a" opacity=".55"><rect x="150" y="80" width="3" height="5"/><rect x="157" y="80" width="3" height="5"/><rect x="150" y="100" width="3" height="5"/><rect x="164" y="110" width="3" height="5"/><rect x="392" y="90" width="3" height="5"/><rect x="402" y="110" width="3" height="5"/><rect x="595" y="80" width="3" height="5"/><rect x="605" y="80" width="3" height="5"/><rect x="615" y="100" width="3" height="5"/><rect x="605" y="125" width="3" height="5"/><rect x="595" y="140" width="3" height="5"/><rect x="812" y="100" width="3" height="5"/><rect x="980" y="75" width="3" height="5"/><rect x="990" y="95" width="3" height="5"/><rect x="980" y="120" width="3" height="5"/><rect x="1200" y="120" width="3" height="5"/><rect x="1208" y="140" width="3" height="5"/></g>
+  <g class="win" fill="#f3dc9a" opacity=".55"><rect x="150" y="80" width="3" height="5"/><rect x="157" y="80" width="3" height="5"/><rect x="150" y="100" width="3" height="5"/><rect x="164" y="110" width="3" height="5"/><rect x="392" y="90" width="3" height="5"/><rect x="402" y="110" width="3" height="5"/><rect x="595" y="80" width="3" height="5"/><rect x="605" y="80" width="3" height="5"/><rect x="615" y="100" width="3" height="5"/><rect x="605" y="125" width="3" height="5"/><rect x="595" y="140" width="3" height="5"/><rect x="812" y="100" width="3" height="5"/><rect x="980" y="75" width="3" height="5"/><rect x="990" y="95" width="3" height="5"/><rect x="980" y="120" width="3" height="5"/><rect x="1200" y="120" width="3" height="5"/><rect x="1208" y="140" width="3" height="5"/></g>
  </svg>
  <div class="wrap">
   <div class="medal">
@@ -282,7 +381,7 @@ footer strong{color:var(--ivory-2)}
   <div class="kicker">Est. Detroit Lakes · Minnesota</div>
   <h1 class="foil">The Grand Parlor<br>of Fine Cannabis</h1>
   <p class="sub">Minnesota-grown flower, live rosin and edibles, kept in a room that feels like an occasion.</p>
-  <div class="rule"><i></i><b></b><i></i></div>
+  <svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg>
   <div class="ctas"><a href="#menu" class="btn btn-gold">See the Bill of Fare</a><a href="#visit" class="btn btn-line">Plan a Visit</a></div>
   <div class="loc">1112 JACKSON AVE · OPEN MON – SAT 11 – 7</div>
  </div>
@@ -290,18 +389,19 @@ footer strong{color:var(--ivory-2)}
 
 <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 
-<section id="rooms" class="fans">
+<section id="rooms" class="fans"><svg class="side-orn l" aria-hidden="true"><use href="#side"/></svg><svg class="side-orn r" aria-hidden="true"><use href="#side"/></svg>
  <div class="wrap">
-  <div class="head"><span class="eyebrow">Step inside</span><h2 class="h2 foil">Choose Your Room</h2><p class="lede">Four doors, one counter. Pick a room and we'll take you straight to that part of the menu.</p></div>
+  <div class="head"><span class="eyebrow">Step inside</span><h2 class="h2 foil">Choose Your Room</h2><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg><p class="lede">Four doors, one counter. Pick a room and we'll take you straight to that part of the menu.</p></div>
   <div class="doors">
-   <a class="door d1" href="#menu" data-go="flower"><span class="glow"></span><span class="ph" style="background-image:url(../assets/photos/black-haze.webp)"></span><span class="lbl"><h3 class="foil">Flower</h3><small id="n-flower"></small></span></a>
-   <a class="door d2" href="#menu" data-go="rosin"><span class="glow"></span><span class="ph logo" style="background-image:url(../assets/logos/northern-cultivators-logo.webp)"></span><span class="lbl"><h3 class="foil">Live Rosin</h3><small id="n-rosin"></small></span></a>
-   <a class="door d3" href="#menu" data-go="edible"><span class="glow"></span><span class="ph" style="background-image:url(../assets/photos/nc-781db11e.webp)"></span><span class="lbl"><h3 class="foil">Edibles</h3><small id="n-edible"></small></span></a>
-   <a class="door d4" href="#menu" data-go="gear"><span class="glow"></span><span class="ph" style="background-image:url(../assets/photos/lookah-dragon-egg-blue.webp)"></span><span class="lbl"><h3 class="foil">The Bar Cart</h3><small id="n-gear"></small></span></a>
+   <a class="reveal door d1" href="#menu" data-go="flower"><span class="glow"></span><svg class="crown" aria-hidden="true"><use href="#crown"/></svg><span class="ph" style="background-image:url(../assets/photos/black-haze.webp)"></span><span class="lbl"><h3 class="foil">Flower</h3><small id="n-flower"></small><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg></span></a>
+   <a class="reveal door d2" href="#menu" data-go="rosin"><span class="glow"></span><svg class="crown" aria-hidden="true"><use href="#crown"/></svg><span class="ph logo" style="background-image:url(../assets/logos/northern-cultivators-logo.webp)"></span><span class="lbl"><h3 class="foil">Live Rosin</h3><small id="n-rosin"></small><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg></span></a>
+   <a class="reveal door d3" href="#menu" data-go="edible"><span class="glow"></span><svg class="crown" aria-hidden="true"><use href="#crown"/></svg><span class="ph" style="background-image:url(../assets/photos/nc-781db11e.webp)"></span><span class="lbl"><h3 class="foil">Edibles</h3><small id="n-edible"></small><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg></span></a>
+   <a class="reveal door d4" href="#menu" data-go="gear"><span class="glow"></span><svg class="crown" aria-hidden="true"><use href="#crown"/></svg><span class="ph" style="background-image:url(../assets/photos/lookah-dragon-egg-blue.webp)"></span><span class="lbl"><h3 class="foil">The Bar Cart</h3><small id="n-gear"></small><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg></span></a>
   </div>
  </div>
 </section>
 
+<div class="divider" aria-hidden="true"><div class="medallion"><svg class="flourish" viewBox="0 0 400 42"><use href="#fl"/></svg></div></div>
 <div class="info">
  <div class="wrap">
   <div><span class="k">HOURS</span><span class="v">Mon – Sat, 11am – 7pm · Closed Sunday</span></div>
@@ -314,58 +414,62 @@ footer strong{color:var(--ivory-2)}
 
 <section id="menu" class="chev">
  <div class="wrap">
-  <div class="head"><span class="eyebrow">This week's</span><h2 class="h2 foil">Bill of Fare</h2><p class="lede">A real menu snapshot from <span id="pulled"></span>. Prices include tax. Stock changes daily, so check the live menu before you head over.</p></div>
+  <div class="head"><span class="eyebrow">This week's</span><h2 class="h2 foil">Bill of Fare</h2><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg><p class="lede">A real menu snapshot from <span id="pulled"></span>. Prices include tax. Stock changes daily, so check the live menu before you head over.</p></div>
   <div class="tabs" id="tabs">
    <button class="tab on" data-f="all">All Cannabis</button><button class="tab" data-f="flower">Flower</button><button class="tab" data-f="rosin">Live Rosin</button><button class="tab" data-f="preroll">Pre-Rolls</button><button class="tab" data-f="vape">Vapes</button><button class="tab" data-f="edible">Edibles</button><button class="tab" data-f="hemp">Hemp</button><button class="tab" data-f="gear">Accessories</button>
   </div>
   <div class="grid" id="grid"></div>
   <button class="btn btn-line more" id="more" type="button" hidden>Show more</button>
-  <div class="order frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div><h3 class="foil">Reserve ahead, collect at the counter.</h3><p>Place your order on the live menu, then show your 21+ ID and pay when you arrive.</p></div><a class="btn btn-gold" id="shopBottom" target="_blank" rel="noopener">Open the Live Menu ↗</a></div>
+  <div class="reveal order frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div><h3 class="foil">Reserve ahead, collect at the counter.</h3><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg><p>Place your order on the live menu, then show your 21+ ID and pay when you arrive.</p></div><a class="btn btn-gold" id="shopBottom" target="_blank" rel="noopener">Open the Live Menu ↗</a></div>
  </div>
 </section>
 
-<section id="growers" class="fans">
+<div class="divider" aria-hidden="true"><div class="medallion"><svg class="flourish" viewBox="0 0 400 42"><use href="#fl"/></svg></div></div>
+<section id="growers" class="fans"><svg class="side-orn l" aria-hidden="true"><use href="#side"/></svg><svg class="side-orn r" aria-hidden="true"><use href="#side"/></svg>
  <div class="wrap">
-  <div class="head"><span class="eyebrow">The company we keep</span><h2 class="h2 foil">Our Growers</h2><p class="lede">Everything on our shelves comes from licensed Minnesota cultivators, several within an easy drive of Detroit Lakes. Ask at the counter and we'll tell you who grew what.</p></div>
+  <div class="head"><span class="eyebrow">The company we keep</span><h2 class="h2 foil">Our Growers</h2><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg><p class="lede">Everything on our shelves comes from licensed Minnesota cultivators, several within an easy drive of Detroit Lakes. Ask at the counter and we'll tell you who grew what.</p></div>
   <div class="gcards">
-   <div class="g frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="logo"><img src="../assets/logos/northern-cultivators-logo.webp" alt="Northern Cultivators"></div><span class="where">Otter Tail County, MN</span><h3 class="foil">Northern Cultivators</h3><p>A craft grower and hash maker right next door. On our shelves: live rosin, live rosin disposables and gummies.</p></div>
-   <div class="g frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="logo"><img src="../assets/logos/trailhead-logo.webp" alt="Trailhead Cannabis Company"></div><span class="where">Brainerd, MN</span><h3 class="foil">Trailhead</h3><p>Family-owned, grown and made under one roof. On our shelves: jarred flower, Trail Joints and solventless vapes.</p></div>
-   <div class="g frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="logo dark"><img src="../assets/logos/nativecare-logo.webp" alt="NativeCare"></div><span class="where">Red Lake Nation</span><h3 class="foil">NativeCare</h3><p>Grown on Red Lake Nation sovereign land. On our shelves: Black Haze, Cap Junky, Hella Jelly and the Flower IX line.</p></div>
+   <div class="reveal g frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="logo"><img src="../assets/logos/northern-cultivators-logo.webp" alt="Northern Cultivators"></div><span class="where">Otter Tail County, MN</span><h3 class="foil">Northern Cultivators</h3><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg><p>A craft grower and hash maker right next door. On our shelves: live rosin, live rosin disposables and gummies.</p></div>
+   <div class="reveal g frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="logo"><img src="../assets/logos/trailhead-logo.webp" alt="Trailhead Cannabis Company"></div><span class="where">Brainerd, MN</span><h3 class="foil">Trailhead</h3><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg><p>Family-owned, grown and made under one roof. On our shelves: jarred flower, Trail Joints and solventless vapes.</p></div>
+   <div class="reveal g frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="logo dark"><img src="../assets/logos/nativecare-logo.webp" alt="NativeCare"></div><span class="where">Red Lake Nation</span><h3 class="foil">NativeCare</h3><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg><p>Grown on Red Lake Nation sovereign land. On our shelves: Black Haze, Cap Junky, Hella Jelly and the Flower IX line.</p></div>
   </div>
  </div>
 </section>
 
-<section id="visit">
+<div class="divider" aria-hidden="true"><div class="medallion"><svg class="flourish" viewBox="0 0 400 42"><use href="#fl"/></svg></div></div>
+<section id="visit"><div class="sun a" aria-hidden="true"></div><div class="sun b" aria-hidden="true"></div>
  <div class="wrap">
-  <div class="sign frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+  <div class="reveal sign frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
    <span class="eyebrow">Visit us</span>
-   <h3 class="foil" style="margin-top:10px">Parlor Hours</h3>
+   <h3 class="foil" style="margin-top:10px">Parlor Hours</h3><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg>
    <table><tr><td>Monday – Saturday</td><td>11am – 7pm</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table>
    <div class="addr">1112 Jackson Ave, Detroit Lakes, MN 56501<br><a href="tel:+12189979859">(218) 997-9859</a> · <a href="mailto:blueoxthc@gmail.com">blueoxthc@gmail.com</a></div>
    <p class="note">Attached to Sun Dog Hydroponics. Bring a valid government photo ID showing you're 21+. Prices include tax.</p>
    <div class="ctas"><a class="btn btn-gold" id="dir" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-line" href="tel:+12189979859">Call Us</a></div>
   </div>
-  <div class="map frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><iframe src="https://www.google.com/maps?q=1112+Jackson+Ave,+Detroit+Lakes,+MN+56501&amp;output=embed" loading="lazy" title="Map: Blue Ox Cannabis Company, 1112 Jackson Ave, Detroit Lakes" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  <div class="reveal map frame"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><iframe src="https://www.google.com/maps?q=1112+Jackson+Ave,+Detroit+Lakes,+MN+56501&amp;output=embed" loading="lazy" title="Map: Blue Ox Cannabis Company, 1112 Jackson Ave, Detroit Lakes" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
  </div>
 </section>
 
-<section id="faq" class="chev">
+<div class="divider" aria-hidden="true"><div class="medallion"><svg class="flourish" viewBox="0 0 400 42"><use href="#fl"/></svg></div></div>
+<section id="faq" class="chev"><svg class="side-orn l" aria-hidden="true"><use href="#side"/></svg><svg class="side-orn r" aria-hidden="true"><use href="#side"/></svg>
  <div class="wrap">
-  <div class="head"><span class="eyebrow">House rules</span><h2 class="h2 foil">Before You Stop In</h2></div>
+  <div class="head"><span class="eyebrow">House rules</span><h2 class="h2 foil">Before You Stop In</h2><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg></div>
   <div class="faqs">
-   <div class="faq"><span class="n">I</span><h3>What do I need?</h3><p>A valid, unexpired government photo ID showing you're 21 or older. We check every guest, every visit.</p></div>
-   <div class="faq"><span class="n">II</span><h3>How much can I buy?</h3><p>Minnesota's daily limits are 2 oz of flower, 8 g of concentrate and 800 mg of THC in edibles. We'll keep you within them.</p></div>
-   <div class="faq"><span class="n">III</span><h3>Can I order ahead?</h3><p>Yes. Reserve on our live menu, then pay and show your ID when you pick up.</p></div>
-   <div class="faq"><span class="n">IV</span><h3>New to cannabis?</h3><p>Start low and go slow. Tell us what you're after and we'll point you to lower-dose options.</p></div>
-   <div class="faq"><span class="n">V</span><h3>Grow your own?</h3><p>Minnesota allows home growing for adults 21+. Sun Dog Hydroponics, attached to our shop, has the lights, tents and nutrients.</p></div>
-   <div class="faq"><span class="n">VI</span><h3>Where can I consume?</h3><p>Private residences or licensed venues only. Not in vehicles, public spaces or on the water.</p></div>
+   <div class="reveal faq"><span class="n">I</span><h3>What do I need?</h3><p>A valid, unexpired government photo ID showing you're 21 or older. We check every guest, every visit.</p></div>
+   <div class="reveal faq"><span class="n">II</span><h3>How much can I buy?</h3><p>Minnesota's daily limits are 2 oz of flower, 8 g of concentrate and 800 mg of THC in edibles. We'll keep you within them.</p></div>
+   <div class="reveal faq"><span class="n">III</span><h3>Can I order ahead?</h3><p>Yes. Reserve on our live menu, then pay and show your ID when you pick up.</p></div>
+   <div class="reveal faq"><span class="n">IV</span><h3>New to cannabis?</h3><p>Start low and go slow. Tell us what you're after and we'll point you to lower-dose options.</p></div>
+   <div class="reveal faq"><span class="n">V</span><h3>Grow your own?</h3><p>Minnesota allows home growing for adults 21+. Sun Dog Hydroponics, attached to our shop, has the lights, tents and nutrients.</p></div>
+   <div class="reveal faq"><span class="n">VI</span><h3>Where can I consume?</h3><p>Private residences or licensed venues only. Not in vehicles, public spaces or on the water.</p></div>
   </div>
  </div>
 </section>
 
+<div class="divider" aria-hidden="true"><div class="medallion"><svg class="flourish" viewBox="0 0 400 42"><use href="#fl"/></svg></div></div>
 <footer>
  <div class="wrap">
-  <div class="crest"><b class="foil">BLUE OX</b><span>CANNABIS COMPANY · DETROIT LAKES</span></div>
+  <div class="crest"><b class="foil">BLUE OX</b><span>CANNABIS COMPANY · DETROIT LAKES</span><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg></div>
   <div class="cols">
    <div><h4>Visit</h4>1112 Jackson Ave<br>Detroit Lakes, MN 56501</div>
    <div><h4>Hours</h4>Mon – Sat 11am – 7pm<br>Closed Sunday</div>
@@ -397,7 +501,7 @@ footer strong{color:var(--ivory-2)}
   const ph=i.img?`<img loading="lazy" src="../${i.img}" alt="${(i.b?i.b+' ':'')+i.n}">`:`<span class="none">Blue Ox</span>`;
   const cls=i.kind==='logo'?'logo'+(DARK.test(i.img||'')?' dark':''):'';
   const meta=[i.size,i.thc].filter(Boolean).join(' · ');
-  return `<article class="prod frame"><div class="ph ${cls}">${ph}${i.s?`<span class="strain">${i.s}</span>`:''}</div><div class="body"><div class="br">${i.b||'&nbsp;'}</div><h3>${i.n}</h3>${meta?`<div class="meta">${meta}</div>`:''}<div class="row"><span class="price">${money(i.p)}${i.size?`<small> /${i.size}</small>`:''}</span><a class="go" href="${S.shop}" target="_blank" rel="noopener">Reserve</a></div></div></article>`;
+  return `<article class="prod frame reveal"><span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span><div class="ph ${cls}">${ph}${i.s?`<span class="strain">${i.s}</span>`:''}</div><div class="body"><div class="br">${i.b||'&nbsp;'}</div><h3>${i.n}</h3>${meta?`<div class="meta">${meta}</div>`:''}<div class="row"><span class="price">${money(i.p)}${i.size?`<small> /${i.size}</small>`:''}</span><a class="go" href="${S.shop}" target="_blank" rel="noopener">Reserve</a></div></div></article>`;
  }
  function render(){
   const list=M.filter(i=>filter==='all'?CANN.includes(i.c):i.c===filter).slice().sort((a,b)=>(a.kind!=='photo')-(b.kind!=='photo'));
@@ -411,6 +515,27 @@ footer strong{color:var(--ivory-2)}
  render();
  $('toggle').onclick=()=>{const o=$('links').classList.toggle('open');$('toggle').setAttribute('aria-expanded',o)};
  document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('links').classList.remove('open'));
+
+ /* scroll reveal + flourish draw-in */
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15}):null;
+ const watch=()=>document.querySelectorAll('.reveal:not(.in),.flourish:not(.in)').forEach((el,i)=>{if(io){el.style.transitionDelay=el.classList.contains('prod')?(i%4)*80+'ms':'';io.observe(el)}else el.classList.add('in')});
+ watch();
+ new MutationObserver(watch).observe($('grid'),{childList:true});
+ /* rising gold dust */
+ const cv=$('dust'),cx=cv.getContext('2d');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let W,H,P=[];const N=innerWidth<700?28:60;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+  size();addEventListener('resize',size);
+  const mk=y=>({x:Math.random()*W,y:y??Math.random()*H,r:Math.random()*1.8+.4,v:Math.random()*.35+.12,s:Math.random()*Math.PI*2,a:Math.random()*.5+.2,sp:Math.random()<.12});
+  for(let i=0;i<N;i++)P.push(mk());
+  (function f(t){cx.clearRect(0,0,W,H);
+   for(const p of P){p.y-=p.v;p.x+=Math.sin(t/1800+p.s)*.25;if(p.y<-10)Object.assign(p,mk(H+10));
+    const tw=.55+.45*Math.sin(t/600+p.s*3),al=p.a*tw;
+    cx.fillStyle=`rgba(243,220,154,${al})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
+    if(p.sp){cx.strokeStyle=`rgba(255,242,196,${al*.8})`;cx.lineWidth=.6;const l=p.r*4*tw;cx.beginPath();cx.moveTo(p.x-l,p.y);cx.lineTo(p.x+l,p.y);cx.moveTo(p.x,p.y-l);cx.lineTo(p.x,p.y+l);cx.stroke()}}
+   requestAnimationFrame(f)})(0);
+ }
  const gate=$('gate');
  try{if(localStorage.getItem('bo_age_ok')==='1')gate.classList.add('hidden')}catch(e){}
  $('yes').onclick=()=>{try{localStorage.setItem('bo_age_ok','1')}catch(e){}gate.classList.add('hidden')};
