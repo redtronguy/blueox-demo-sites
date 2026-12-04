@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storefront · Blue Ox Cannabis Company · Detroit Lakes, MN</title>
+<meta name="description" content="Blue Ox Cannabis Company, a craft dispensary at 1112 Jackson Ave in Detroit Lakes, Minnesota. Minnesota-grown flower, live rosin, edibles and accessories. Open Mon–Sat 11am–7pm. Adults 21+.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logos/blueox-store-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Poiret+One&family=Josefin+Sans:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deco.css">
+</head>
+<body data-page="shop">
+
+<section class="phero">
+ <div class="rays" aria-hidden="true"></div>
+ <div class="wrap">
+  <div class="crumbs"><a href="index.html">The Parlor</a> · Storefront</div>
+  <h1 class="foil">The Storefront</h1>
+  <svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg>
+  <p class="sub">Every item on the shelf, ready to reserve. Order ahead, then pay and pick up at the counter.</p>
+ </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<div class="toolbar">
+ <div class="wrap">
+  <div class="tb-row">
+   <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search strains, growers, gear…" aria-label="Search the menu"></label>
+   <div class="chips" id="chips"><button class="chip" data-s="Indica">Indica</button><button class="chip" data-s="Sativa">Sativa</button><button class="chip" data-s="Hybrid">Hybrid</button></div>
+   <label class="tb-sel">Sort<select id="sort"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="thc">Potency</option><option value="az">Name A–Z</option></select></label>
+  </div>
+  <div class="tabs" id="tabs">
+   <button class="tab on" data-f="all">Everything</button><button class="tab" data-f="flower">Flower</button><button class="tab" data-f="preroll">Pre-Rolls</button><button class="tab" data-f="rosin">Live Rosin</button><button class="tab" data-f="vape">Vapes</button><button class="tab" data-f="edible">Edibles</button><button class="tab" data-f="hemp">Hemp</button><button class="tab" data-f="gear">Accessories</button>
+  </div>
+ </div>
+</div>
+
+<section class="shop-main chev">
+ <div class="wrap">
+  <div class="shop-head"><h2 class="foil" id="title">Everything</h2><span id="count"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="noresults" id="none" hidden><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg><p>Nothing on the shelf matches that. Try another search or category.</p></div>
+ </div>
+</section>
+
+<div class="divider" aria-hidden="true"><div class="medallion"><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg></div></div>
+<section class="fans">
+ <div class="wrap">
+  <div class="head"><span class="eyebrow">How pickup works</span><h2 class="h2 foil">Reserve, Then Collect</h2><svg class="flourish" viewBox="0 0 400 42" aria-hidden="true"><use href="#fl"/></svg></div>
+  <div class="perks reveal">
+   <div class="perk"><span class="n">I</span><h3>Pick your items</h3><p>Add anything from the shelf to your order. The cart keeps you within Minnesota's daily limits.</p></div>
+   <div class="perk"><span class="n">II</span><h3>Choose a time</h3><p>Pick a pickup window during open hours, Monday through Saturday.</p></div>
+   <div class="perk"><span class="n">III</span><h3>Bring your ID</h3><p>A valid government photo ID showing you're 21 or older. We check every guest.</p></div>
+   <div class="perk"><span class="n">IV</span><h3>Pay at the counter</h3><p>Nothing is charged online. Pay in store when you collect your order.</p></div>
+  </div>
+ </div>
+</section>
+
+<script src="../assets/menu.js"></script>
+<script src="deco.js"></script>
+<script>
+(function(){
+ const {M,card}=window.DECO,$=id=>document.getElementById(id);
+ const NAMES={all:'Everything',flower:'Flower',preroll:'Pre-Rolls',rosin:'Live Rosin',vape:'Vapes',edible:'Edibles',hemp:'Hemp-Derived',gear:'Accessories'};
+ const p=new URLSearchParams(location.search);
+ let f=NAMES[p.get('c')]?p.get('c'):'all',q='',strain='',sort='feat';
+ const thc=i=>parseFloat(i.thc)||0;
+ function render(){
+  let list=M.filter(i=>(f==='all'||i.c===f)&&(!strain||i.s===strain)&&(!q||(i.n+' '+i.b+' '+i.c).toLowerCase().includes(q)));
+  if(sort==='feat')list.sort((a,b)=>(a.kind!=='photo')-(b.kind!=='photo'));
+  if(sort==='lo')list.sort((a,b)=>a.p-b.p);if(sort==='hi')list.sort((a,b)=>b.p-a.p);
+  if(sort==='thc')list.sort((a,b)=>thc(b)-thc(a));if(sort==='az')list.sort((a,b)=>a.n.localeCompare(b.n));
+  $('grid').innerHTML=list.map(card).join('');
+  $('none').hidden=list.length>0;
+  $('title').textContent=strain?strain+' '+NAMES[f]:NAMES[f];
+  $('count').textContent=list.length+' item'+(list.length===1?'':'s');
+  document.querySelectorAll('#tabs .tab').forEach(t=>t.classList.toggle('on',t.dataset.f===f));
+  document.querySelectorAll('#chips .chip').forEach(t=>t.classList.toggle('on',t.dataset.s===strain));
+  history.replaceState(null,'',f==='all'?'shop.html':'shop.html?c='+f);
+ }
+ $('tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){f=t.dataset.f;render()}};
+ $('chips').onclick=e=>{const t=e.target.closest('.chip');if(t){strain=strain===t.dataset.s?'':t.dataset.s;render()}};
+ $('q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+ $('sort').onchange=e=>{sort=e.target.value;render()};
+ render();
+ const items=['Reserve online','Pay at pickup','Guests 21+','Mon – Sat 11 – 7','Minnesota-grown','1112 Jackson Ave'];
+ const run=items.map(t=>`<span>${t}</span><em></em>`).join('');$('tick').innerHTML=run+run+run+run;
+})();
+</script>
+</body>
+</html>

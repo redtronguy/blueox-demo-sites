@@ -7,7 +7,7 @@ Four static demo sites for Blue Ox Cannabis Co. (Detroit Lakes, MN), hosted on G
 | 1. Lake Country Retro | `/lakeside/` | 1970s Minnesota lake-resort poster, postcard categories |
 | 2. Northwoods Lodge | `/northwoods/` | Navy, gold and pine; snowy lodge storefront hero |
 | 3. Modern Apothecary | `/modern/` | Cream and cobalt, botanical line art, education-first |
-| 4. The Grand Parlor | `/deco/` | 1920s Art Deco: black, gold foil, sunbursts, skyline; all ornament is CSS/SVG |
+| 4. The Grand Parlor | `/deco/` | 1920s Art Deco: black, gold foil, sunbursts, skyline; all ornament is CSS/SVG. Three pages: home, `shop.html` storefront and `about.html` |
 
 The root `index.html` is a picker page that links to all four.
 
@@ -17,6 +17,9 @@ The root `index.html` is a picker page that links to all four.
 - Category filtering on a sample menu (concept 3 adds search and a cart drawer)
 - Hours, visit, FAQ (MN purchase-limit and consumption notes) and an email signup (demo only)
 - Cannabis compliance footer
+
+## Concept 4 storefront (demo)
+`deco/shop.html` has search, category tabs, strain filters and sorting over the full menu, a product detail view, a cart that persists per browser and tracks Minnesota daily limits (2 oz flower, 8 g concentrate, 800 mg edible THC), and a reserve-for-pickup checkout (details, review, confirmation). No payment is collected and nothing is sent anywhere. Shared header, footer, cart and checkout live in `deco/deco.js`; styles in `deco/deco.css`.
 
 ## Stack
 Plain HTML, CSS and JS. One self-contained `index.html` per concept, no build step. Fonts come from Google Fonts.
