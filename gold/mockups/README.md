@@ -1,5 +1,9 @@
 # Concept 5 mockups for review
 
+## Selected image build
+
+[Engraved Bank Note image build](engraved-bank-note-image-build/index.html) · [Desktop preview](renders/engraved-bank-note-image-build-desktop.png) · [Phone preview](renders/engraved-bank-note-image-build-mobile.png)
+
 ## Engraved Bank Note
 
 A symmetrical intaglio composition centers the wordmark between an original hatch-engraved ox and a 21+ rosette. Baskerville and tabular monospace lettering sit on banknote cream with orange-gold linework and oxblood serials. Next, proof the finest line weights at actual mobile size against the physical sign. [Mockup](engraved-bank-note/index.html) · [Desktop](renders/engraved-bank-note-desktop.png) · [Mobile](renders/engraved-bank-note-mobile.png) · [Desktop age gate](renders/engraved-bank-note-age-gate-desktop.png) · [Mobile age gate](renders/engraved-bank-note-age-gate-mobile.png)
