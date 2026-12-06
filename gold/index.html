@@ -7,221 +7,206 @@
 <meta name="description" content="Blue Ox Cannabis Company, 1112 Jackson Ave, Detroit Lakes, Minnesota. Minnesota-grown flower, live rosin, edibles and accessories. Open Mon–Sat 11am–7pm. Adults 21+.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/logos/blueox-store-logo.png">
-<link rel="preload" as="image" href="art/hero.webp" media="(min-width:721px)">
-<link rel="preload" as="image" href="art/hero-mobile.webp" media="(max-width:720px)">
+<link rel="preload" as="image" href="art/hero.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="art/hero-mobile.webp" media="(max-width:760px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@700;900&family=Zilla+Slab:wght@600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <style>
+/* Everything is built from the engraved plate: the hero is the plate itself,
+   and every other section is framed with slices cut from that same artwork. */
 :root{
- --wall:#86c0d5;--wall2:#78b5cc;
- --paper:#f8ecd2;--paper2:#f3e2bf;--card:#fcf5e4;
+ --fs:.97;                                /* frame scale, synced to the hero plate's rendered width */
+ --wall:#8ac6da;
  --ink:#1f1a14;--ink2:#4a3c2c;--muted:#6f5d46;
- --ox:#6e1e1a;--ox2:#8a2620;--ox3:#4e1411;
- --gold:#c9a24a;--goldink:#d98c1f;--brass:#7a5a1e;--orn:#9a6a22;
+ --ox:#7a1f1c;--ox2:#8e2622;--ox3:#5a1613;
+ --orange:#d98c1f;--brass:#7a5a1e;--line:#5b3d22;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font:17px/1.6 "Libre Caslon Text",Georgia,serif;color:var(--ink);background:var(--paper)}
+body{font:17px/1.6 "Libre Caslon Text",Georgia,serif;color:var(--ink);
+ background:var(--wall)}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.2em}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid #1d6f8a;outline-offset:3px}
+:focus-visible{outline:3px solid #155e78;outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
-.slab{font-family:"Zilla Slab",Georgia,serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
-.sc{font-family:"Playfair Display SC",Georgia,serif}
 
-/* engraved, line-filled lettering to match the plate */
-.engr{font-family:"Playfair Display SC",Georgia,serif;font-weight:900;line-height:1;letter-spacing:.01em;
- background:repeating-linear-gradient(180deg,#5a1613 0 1.4px,#8e2a22 1.4px 2.8px);-webkit-background-clip:text;background-clip:text;color:transparent;
- filter:drop-shadow(1px 1px 0 #fbf0d4) drop-shadow(1.6px 1.6px 0 #b8913a)}
-
-/* guilloché paper (generated in JS, crisp and regular) */
-.paper{background-color:var(--paper);background-image:var(--g-field);background-size:340px 120px;position:relative}
-
-/* ===== demo bar ===== */
-.demo-bar{background:var(--ink);color:#f3e2bf;text-align:center;font-size:13px;padding:7px 12px}
+/* ===== demo bar + sticky header ===== */
+.demo-bar{background:#1f1a14;color:#f3e2bf;text-align:center;font-size:13px;padding:7px 12px}
 .demo-bar a{color:#f3cf7a}
-
-/* ===== sticky header (appears after the plate) ===== */
-.sticky{position:fixed;inset:0 0 auto;z-index:50;background:rgba(248,236,210,.97);border-bottom:1px solid var(--brass);box-shadow:0 1px 0 #fff8,0 6px 20px -12px rgba(30,20,10,.5);transform:translateY(-110%);transition:transform .3s ease}
+.sticky{position:fixed;inset:0 0 auto;z-index:50;background:#f6e7cb;border-bottom:3px double var(--brass);box-shadow:0 6px 18px -12px rgba(30,20,10,.55);transform:translateY(-110%);transition:transform .3s ease}
 .sticky.on{transform:none}
-.sticky .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:20px}
+.sticky .in{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 28px;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 0 0 3px var(--brass)}
-.brand b{font:900 20px "Playfair Display SC",serif;color:var(--ox)}
-.sticky nav{display:flex;gap:26px;align-items:center}
-.sticky nav a{text-decoration:none;font:700 14px "Zilla Slab",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ox3)}
-.sticky nav a:hover{color:var(--ox2);text-decoration:underline;text-decoration-color:var(--goldink);text-underline-offset:6px}
-.badge21{border:1px solid var(--brass);padding:4px 12px;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px var(--goldink);background:var(--card)}
+.brand img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #e0a64a,0 0 0 3px var(--brass)}
+.brand b{font:700 19px "Libre Caslon Text",serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ox)}
+.sticky nav{display:flex;gap:28px;align-items:center}
+.sticky nav a{text-decoration:none;font:700 14px "Libre Caslon Text",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ox3);padding:6px 0}
+.sticky nav a:hover{box-shadow:inset 0 -2px 0 var(--ox2)}
+.sticky nav a.pill{padding:4px 14px;border:1px solid var(--orange);box-shadow:inset 0 0 0 2px #f6e7cb,inset 0 0 0 3px var(--brass)}
 
-/* ===== the plate (desktop) ===== */
-.plate-wrap{background:var(--wall)}
+/* ===== the hero plate (desktop) ===== */
+.stage{padding:0 calc(12px * var(--fs))}
 .plate{position:relative;max-width:1487px;margin:0 auto}
-.plate img{width:100%;height:auto}
-.hot{position:absolute;display:block;border-radius:3px;transition:background-color .15s,box-shadow .15s}
-.hot:hover{background:rgba(110,30,26,.08);box-shadow:inset 0 0 0 1.5px rgba(122,90,30,.55)}
-.hot:focus-visible{outline:3px solid #1d6f8a;outline-offset:2px}
-.hot.btn:hover{background:rgba(255,240,200,.12);box-shadow:0 0 0 2px rgba(201,162,74,.8)}
+.plate>img{width:100%}
+.hot{position:absolute;display:block;border-radius:5px;transition:background-color .15s,box-shadow .15s}
+.hot:hover{background:rgba(122,31,28,.07);box-shadow:inset 0 0 0 1.5px rgba(122,90,30,.6)}
+.hot.btn{clip-path:polygon(3.5% 0,96.5% 0,100% 50%,96.5% 100%,3.5% 100%,0 50%);border-radius:0}
+.hot.btn:hover{background:rgba(255,236,190,.14);box-shadow:inset 0 0 0 2px rgba(240,200,120,.85)}
+.hot.panel:hover{background:rgba(122,31,28,.04)}
+.artcats{position:absolute;display:flex;align-items:center;justify-content:space-evenly}
+.artcats .cat{font-size:var(--catfs,calc(16px * var(--fs)));padding:.5em .6em;letter-spacing:.07em}
+.cat{position:relative;background:none;border:0;padding:.5em .7em;font:700 15px "Libre Caslon Text",serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ox);white-space:nowrap}
+.artcats .cat+.cat::before{content:"";position:absolute;left:0;top:20%;height:60%;border-left:1.5px solid #4b2d19}
+.cat:hover{color:var(--ox2)}
+.cat[aria-pressed="true"]::after{content:"";position:absolute;left:.7em;right:.7em;bottom:.12em;height:.16em;background:var(--ox2)}
 .plate-m{display:none}
-.plate-foot{max-width:1487px;margin:0 auto;height:26px;position:relative;background:#f6e7c8;
- box-shadow:inset 0 -1px 0 #7a5a1e,inset 0 -4px 0 #f6e7c8,inset 0 -5px 0 #d98c1f,inset 0 -9px 0 #f6e7c8,inset 0 -10px 0 #7a5a1e}
-.plate-foot::before,.plate-foot::after{content:"";position:absolute;top:0;bottom:0;width:3.2%;background:linear-gradient(90deg,#86c0d5 0 38%,#c9842a 38% 46%,#f3d79a 46% 52%,#a8641c 52% 60%,#f6e7c8 60%)}
-.plate-foot::before{left:0}.plate-foot::after{right:0;transform:scaleX(-1)}
-@media (min-width:1500px){.plate img,.plate-foot{-webkit-mask:linear-gradient(90deg,transparent,#000 1.4%,#000 98.6%,transparent);mask:linear-gradient(90deg,transparent,#000 1.4%,#000 98.6%,transparent)}}
-#menu{padding-top:34px}
 
-/* ===== mobile top (HTML version of the plate) ===== */
-.mnav{display:flex;justify-content:space-around;align-items:center;background:var(--paper);border-bottom:3px double var(--brass);min-height:52px;padding:0 6px}
-.mnav a{font:700 14px "Zilla Slab",serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ox3);padding:12px 6px}
-.plate-m .art{background:var(--paper)}
-.plate-m .art img{width:100%}
-.mctas{display:flex;justify-content:center;gap:10px;padding:14px 12px 20px;background:var(--paper)}
+/* ===== framed plates for every other section (9-slice of the artwork's own frame) ===== */
+.eplate{position:relative;max-width:1487px;margin:calc(14px * var(--fs)) auto 0;
+ border-style:solid;border-width:calc(64px * var(--fs));border-color:transparent;
+ border-image:url("art/frame.png") 128 / calc(128px * var(--fs)) / 0 stretch;
+ background:radial-gradient(ellipse at 50% 38%,#fbf1dd 0%,#f5e4c6 58%,#ebcfa6 100%) padding-box;
+ padding:calc(56px * var(--fs) + 18px) calc(64px * var(--fs) + 22px)}
+.eplate::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--g-field);background-size:360px 130px}
+.eplate>*{position:relative}
+.eplate{container-type:inline-size}
+.inner{max-width:1180px;margin:0 auto}
 
-/* engraved oxblood buttons with angled ends, like the plate */
-.ebtn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;text-decoration:none;border:0;
- font:700 15px "Zilla Slab",serif;letter-spacing:.12em;text-transform:uppercase;color:#fbecc9;
- background:repeating-linear-gradient(135deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px),linear-gradient(#7d2420,#5e1714);
- clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);
- text-shadow:0 1px 0 #3a0d0b;transition:filter .15s}
-.ebtn::before{content:"";position:absolute;inset:3px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);box-shadow:inset 0 0 0 1.5px #e0b96a;pointer-events:none}
-.ebtn:hover{filter:brightness(1.12)}
-.ebtn{isolation:isolate}
-.ebtn.ghost{color:var(--ox3);background:var(--brass);text-shadow:none}
-.ebtn.ghost::before{inset:1.5px;z-index:-1;background:repeating-linear-gradient(135deg,rgba(122,90,30,.07) 0 1px,transparent 1px 3px),var(--card);clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,11px 100%,0 50%);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px rgba(217,140,31,.6)}
+/* plaque headings, built from the plate's own "Our Menu" plaque */
+.plaque{--ph:min(calc(70px * var(--ps,1)),8.4cqw);display:flex;justify-content:center;align-items:stretch;height:var(--ph);margin:0 auto 10px;max-width:100%}
+.plaque .l,.plaque .r{flex:none;background:center/100% 100% no-repeat}
+.plaque .l{width:calc(var(--ph) * 2.357);background-image:url("art/plaque-l.png")}
+.plaque .r{width:calc(var(--ph) * 2.257);background-image:url("art/plaque-r.png")}
+.plaque h2{background:url("art/plaque-m.png") center/auto 100% repeat-x;display:flex;align-items:center;padding:0 6px 1px;
+ font:700 calc(var(--ph) * .43) "Libre Caslon Text",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ox);white-space:nowrap;
+ text-shadow:0 1px 0 rgba(255,250,235,.8)}
+.sub{text-align:center;color:var(--ink2);max-width:42em;margin:6px auto 0;font-style:italic}
+.rule{display:block;width:min(560px,86%);height:14px;margin:18px auto 30px;color:#9a6a22}
 
-.mbell{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:16px 18px;border-block:3px double var(--brass);background:var(--paper2)}
-.mbell img{width:52px;mix-blend-mode:multiply}
-.mbell h2{font-size:22px}
-.mbell p{font-size:14px;font-style:italic;color:var(--ink2)}
+/* engraved buttons (shape and colour of the plate's own buttons) */
+.ebtn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 30px;text-decoration:none;border:0;
+ font:700 15px "Libre Caslon Text",serif;letter-spacing:.12em;text-transform:uppercase;color:#fbecc9;
+ background:linear-gradient(#d18a33,#a8641c);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);text-shadow:0 1px 0 #3a0d0b}
+.ebtn::before{content:"";position:absolute;inset:2.5px;z-index:-1;clip-path:polygon(12.5px 0,calc(100% - 12.5px) 0,100% 50%,calc(100% - 12.5px) 100%,12.5px 100%,0 50%);
+ background:repeating-linear-gradient(115deg,rgba(0,0,0,.12) 0 1px,transparent 1px 2.6px),linear-gradient(#9c2c26,#6e1b18)}
+.ebtn:hover::before{background:repeating-linear-gradient(115deg,rgba(0,0,0,.12) 0 1px,transparent 1px 2.6px),linear-gradient(#b0332c,#7e201c)}
+.ebtn.light{color:var(--ox3);text-shadow:none}
+.ebtn.light::before{background:repeating-linear-gradient(115deg,rgba(122,90,30,.09) 0 1px,transparent 1px 2.6px),linear-gradient(#fdf6e6,#f1e1c0)}
 
-/* ===== ornaments ===== */
-.flour{display:block;width:min(420px,80%);height:30px;margin:10px auto 0;color:var(--orn)}
-.cn{position:absolute;width:54px;height:54px;color:var(--orn);pointer-events:none}
-.cn.tl{top:12px;left:12px}.cn.tr{top:12px;right:12px;transform:scaleX(-1)}.cn.bl{bottom:12px;left:12px;transform:scaleY(-1)}.cn.br{bottom:12px;right:12px;transform:scale(-1)}
-
-/* the certificate panel: precise double rule + fine gold rule + guilloché band */
-.cert{position:relative;background:var(--card);
- box-shadow:inset 0 0 0 1px var(--brass),inset 0 0 0 5px var(--card),inset 0 0 0 6px var(--goldink),inset 0 0 0 18px transparent,0 16px 30px -22px rgba(40,25,10,.55)}
-.cert::before{content:"";position:absolute;inset:6px;pointer-events:none;background-image:var(--g-band);background-size:120px 12px;
- -webkit-mask:linear-gradient(#000 0 0) top/100% 12px no-repeat,linear-gradient(#000 0 0) bottom/100% 12px no-repeat,linear-gradient(#000 0 0) left/12px 100% no-repeat,linear-gradient(#000 0 0) right/12px 100% no-repeat;
- mask:linear-gradient(#000 0 0) top/100% 12px no-repeat,linear-gradient(#000 0 0) bottom/100% 12px no-repeat,linear-gradient(#000 0 0) left/12px 100% no-repeat,linear-gradient(#000 0 0) right/12px 100% no-repeat}
-.cert::after{content:"";position:absolute;inset:18px;border:1px solid var(--brass);box-shadow:0 0 0 3px var(--card),0 0 0 4px rgba(122,90,30,.45);pointer-events:none}
-.cert.plain::before,.cert.plain::after{display:none}
-
-/* ===== section heads ===== */
-section{padding:86px 0}
-.head{text-align:center;margin-bottom:40px}
-.kicker{font:700 13px "Zilla Slab",serif;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
-.head h2{font-size:clamp(40px,5vw,62px);margin-top:6px}
-.lede{max-width:40em;margin:14px auto 0;color:var(--ink2)}
+/* inner boxes: double rule like the plate's bell panel and category bar */
+.box{position:relative;background:rgba(253,248,236,.88);box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 4px rgba(253,248,236,.9),inset 0 0 0 5px #e1a04a,inset 0 0 0 7px rgba(253,248,236,.9),inset 0 0 0 8px rgba(91,61,34,.55)}
 
 /* ===== menu ===== */
-#menu{background-color:var(--paper)}
-#menu .wrap{position:relative}
-.catbar{display:flex;flex-wrap:wrap;justify-content:center;background:var(--card);margin:0 auto 38px;width:min(1240px,calc(100% - 48px));
- box-shadow:inset 0 0 0 1px var(--brass),inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--goldink);padding:10px 14px}
-.cat{background:none;border:0;padding:12px 20px;font:700 15px "Zilla Slab",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ox3);position:relative}
-.cat+.cat::before{content:"";position:absolute;left:0;top:28%;height:44%;border-left:1px solid var(--brass)}
-.cat:hover{color:var(--ox2)}
-.cat[aria-pressed="true"]{color:var(--ox2)}
-.cat[aria-pressed="true"]::after{content:"";position:absolute;left:18px;right:18px;bottom:6px;height:2px;background:var(--ox2);box-shadow:0 3px 0 -1px var(--goldink)}
+.catbar{display:none}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.prod{display:flex;flex-direction:column;padding:26px 26px 22px}
-.prod .ph{aspect-ratio:1;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 1px #d9c08a,0 0 0 4px var(--card),0 0 0 5px rgba(122,90,30,.35)}
+.prod{display:flex;flex-direction:column;padding:22px 22px 18px}
+.prod .ph{aspect-ratio:1;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 1px #c9a46a}
 .prod .ph img{width:100%;height:100%;object-fit:cover}
 .prod .ph.logo img{object-fit:contain;padding:22%}
 .prod .ph.logo.dark{background:var(--ink)}
-.prod .ph .none{font:900 26px "Playfair Display SC",serif;color:var(--goldink)}
-.prod .br{margin-top:16px;font:700 11.5px "Zilla Slab",serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ox)}
+.prod .ph .none{font:700 22px "Libre Caslon Text",serif;color:#c27a17;text-transform:uppercase}
+.prod .br{margin-top:14px;font:700 11.5px "Libre Caslon Text",serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ox)}
 .prod h3{font:700 17px/1.3 "Libre Caslon Text",serif;margin:3px 0 4px}
 .prod .s{font-size:14px;color:var(--muted);font-style:italic}
-.prod .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid rgba(122,90,30,.3)}
-.prod .price{font:700 22px "Zilla Slab",serif;color:var(--ink)}
-.prod .price small{font:400 12px "Libre Caslon Text",serif;color:var(--muted)}
-.prod .go{font:700 12.5px "Zilla Slab",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ox);text-decoration:none;border-bottom:1px solid var(--goldink);white-space:nowrap}
-.more{display:flex;justify-content:center;margin-top:34px}
-.menu-note{text-align:center;margin-top:22px;color:var(--ink2);font-style:italic;font-size:15px}
-.menu-note a{color:var(--ox)}
+.prod .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid rgba(91,61,34,.3)}
+.prod .price{font:700 21px "Libre Caslon Text",serif;color:var(--ink)}
+.prod .go{font:700 12.5px "Libre Caslon Text",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ox);text-decoration:none;border-bottom:1px solid var(--orange);white-space:nowrap}
+.more{display:flex;justify-content:center;margin-top:32px}
+.note{text-align:center;margin-top:20px;color:var(--ink2);font-style:italic;font-size:15px}
+.note a{color:var(--ox)}
 
-/* ===== about + growers ===== */
-#about{background:var(--paper2);border-block:1px solid var(--brass)}
-.gs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.g{text-align:center;padding:50px 40px 42px}
-.roundel{width:112px;height:112px;margin:0 auto 18px;position:relative;display:grid;place-items:center}
+/* ===== growers ===== */
+.gs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.g{text-align:center;padding:40px 32px 34px}
+.roundel{width:112px;height:112px;margin:0 auto 16px;position:relative;display:grid;place-items:center}
 .roundel svg{position:absolute;inset:0;width:100%;height:100%}
-.roundel .logo{position:relative;width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px var(--goldink),0 0 0 4px var(--card),0 0 0 5px var(--brass)}
+.roundel .logo{position:relative;width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 2px #d98c1f,0 0 0 4px #fdf8ec,0 0 0 5px var(--line)}
 .roundel .logo.dark{background:var(--ink)}
 .roundel .logo img{width:80%;height:80%;object-fit:contain}
-.g .where{font:700 12px "Zilla Slab",serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ox)}
-.g h3{font:900 25px "Playfair Display SC",serif;margin:4px 0 10px;color:var(--ink)}
+.g .where{font:700 12px "Libre Caslon Text",serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ox)}
+.g h3{font:700 22px "Libre Caslon Text",serif;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 10px}
 .g p{font-size:15.5px;color:var(--ink2)}
 
 /* ===== rules + visit ===== */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
-.panel{padding:60px 58px 52px}
-.panel h2{font-size:clamp(34px,3.6vw,46px);text-align:center}
-.panel .flour{margin-bottom:22px}
-.rules{list-style:none;counter-reset:r}
-.rules li{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;padding:13px 0;border-bottom:1px solid rgba(122,90,30,.28)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 calc(14px * var(--fs));max-width:1487px;margin:0 auto;padding:0 calc(12px * var(--fs))}
+.pair .eplate{margin:calc(14px * var(--fs)) 0 0;display:flex;flex-direction:column;--ps:.86;max-width:none}
+.rules{list-style:none}
+.rules li{display:grid;grid-template-columns:42px 1fr;gap:2px 12px;padding:13px 0;border-bottom:1px solid rgba(91,61,34,.25)}
 .rules li:last-child{border-bottom:0}
-.panel{display:flex;flex-direction:column}
-.rulebell{width:64px;margin:auto auto 0;padding-top:18px;mix-blend-mode:multiply;opacity:.9}
-.rules em{grid-row:span 2;font:900 22px "Playfair Display SC",serif;font-style:normal;color:var(--ox);text-align:center;line-height:1.2}
-.rules b{font:700 15px "Zilla Slab",serif;letter-spacing:.1em;text-transform:uppercase}
+.rules em{grid-row:span 2;font:700 22px "Libre Caslon Text",serif;font-style:normal;color:var(--ox);text-align:center;line-height:1.25}
+.rules b{font:700 14.5px "Libre Caslon Text",serif;letter-spacing:.1em;text-transform:uppercase}
 .rules span{font-size:15.5px;color:var(--ink2)}
-.hours{width:100%;border-collapse:collapse;margin-bottom:18px}
-.hours td{padding:9px 0;border-bottom:1px dotted var(--brass)}
-.hours td:last-child{text-align:right;font:700 16px "Zilla Slab",serif;letter-spacing:.06em}
-.addr{line-height:1.75;margin-bottom:8px}
+.bellmark{width:70px;margin:auto auto 0;padding-top:16px}
+.hours{width:100%;border-collapse:collapse;margin-bottom:16px}
+.hours td{padding:9px 0;border-bottom:1px dotted var(--line)}
+.hours td:last-child{text-align:right;font-weight:700;letter-spacing:.04em}
+.addr{line-height:1.75;margin-bottom:6px}
 .addr a{color:var(--ox)}
 .sm{font-size:14px;color:var(--muted);font-style:italic;margin-bottom:20px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.map{margin-top:24px;padding:6px;background:var(--card);box-shadow:0 0 0 1px var(--brass)}
-.map iframe{display:block;width:100%;height:230px;border:0;filter:sepia(.3) saturate(.85)}
+.map{margin-top:24px;padding:10px}
+.map iframe{display:block;width:100%;height:220px;border:0;filter:sepia(.3) saturate(.85)}
 
-/* ===== footer ===== */
-.bar{background:var(--ox);color:#f6e3bd;border-top:3px double var(--gold)}
-.bar .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 0;font:700 13px "Zilla Slab",serif;letter-spacing:.14em;text-transform:uppercase}
-.bar b{font:900 17px "Playfair Display SC",serif;letter-spacing:.02em;text-transform:none}
-.legal{background:#18130e;color:#bfb29b;font-size:12.5px;line-height:1.7;padding:22px 0 30px}
-.legal strong{color:#f3e2bf}
+/* stack the framed plates at the same width as the hero */
+main>section.eplate,footer.eplate{margin-left:max(calc(12px * var(--fs)),calc((100% - 1487px) / 2));margin-right:max(calc(12px * var(--fs)),calc((100% - 1487px) / 2))}
+
+/* ===== footer plate ===== */
+.foot{--ps:.7;text-align:center;margin-bottom:calc(16px * var(--fs))}
+.foot .line{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;font:700 13.5px "Libre Caslon Text",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ox3);margin-bottom:16px}
+.legal{font-size:12.5px;line-height:1.7;color:var(--ink2);max-width:980px;margin:0 auto;text-align:left}
+.legal strong{color:var(--ox)}
 
 /* ===== age gate ===== */
-.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(20,26,34,.82);backdrop-filter:blur(4px)}
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(18,24,32,.8);backdrop-filter:blur(4px);overflow:auto}
 .gate.hidden{display:none}
-.gate .cert{width:min(560px,100%);text-align:center;padding:64px 50px 50px}
-.gate .badge{width:88px;height:88px;margin:0 auto 6px;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 0 0 4px var(--card),0 0 0 5px var(--brass)}
-.gate h2{font-size:clamp(46px,9vw,70px);margin-top:12px}
-.gate .under{font:700 clamp(18px,3.2vw,22px)/1.35 "Zilla Slab",serif;letter-spacing:.1em;text-transform:uppercase;margin:10px 0 26px;color:var(--ink2)}
-.gate .under b{color:var(--ox2);font-size:1.35em}
+.gate .eplate{width:min(600px,100%);margin:0;text-align:center;--ps:.8}
+.gate .badge{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;box-shadow:0 0 0 2px #e0a64a,0 0 0 4px #fbf1dd,0 0 0 5px var(--line)}
+.gate .under{font:700 clamp(17px,3vw,21px)/1.4 "Libre Caslon Text",serif;letter-spacing:.1em;text-transform:uppercase;margin:4px 0 24px;color:var(--ink2)}
+.gate .under b{color:var(--ox2);font-size:1.3em}
 .gate .fine{font-size:13px;font-style:italic;color:var(--muted);margin-top:18px}
 
-@media (max-width:1040px){
+/* ===== responsive ===== */
+@media (max-width:1060px){
  .grid{grid-template-columns:repeat(3,1fr)}
  .gs{grid-template-columns:1fr;max-width:560px;margin:0 auto}
- .two{grid-template-columns:1fr;max-width:640px;margin:0 auto}
+ .pair{grid-template-columns:1fr}
 }
-@media (max-width:720px){
+@media (max-width:760px){
+ :root{--fs:.5}
  body{font-size:16px}
- .plate-wrap{display:none}
- .plate-m{display:block}
- .sticky nav a:not(.badge21){display:none}
- .wrap{width:calc(100% - 28px)}
- section{padding:62px 0}
- .catbar{width:calc(100% - 28px);padding:6px;display:grid;grid-template-columns:1fr 1fr}
- .cat{padding:11px 8px;font-size:13.5px}
- .cat+.cat::before{display:none}
- .grid{grid-template-columns:1fr 1fr;gap:12px}
- .prod{padding:20px 18px 16px}
+ .stage{display:none}
+ .plate-m{display:block;padding:0 6px}
+ .sticky nav a:not(.pill){display:none}
+ .sticky .in{padding:0 14px}
+ .mnav{display:flex;justify-content:space-around;margin:0 0 4px;border-bottom:3px double var(--brass);padding-bottom:4px}
+ .mnav a{font:700 13.5px "Libre Caslon Text",serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ox3);padding:10px 4px}
+ .eplate{padding:26px 10px 24px}
+ .plate-m .eplate{padding:22px 8px 18px;margin-top:8px}
+ .plaque{--ph:min(calc(70px * var(--ps,1)),10.5cqw)}
+ .plaque .l{width:calc(var(--ph) * 1.9)}.plaque .r{width:calc(var(--ph) * 1.82)}
+ .plaque h2{letter-spacing:.07em}
+ .mctas{display:flex;justify-content:center;gap:8px;padding:14px 0 16px}
+ .mctas .ebtn{padding:10px 16px;font-size:12.5px;letter-spacing:.07em;white-space:nowrap}
+ .mbell{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;padding:14px 14px 14px 10px;margin-bottom:16px}
+ .mbell h3{font:700 17px "Zilla Slab",serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ox)}
+ .mbell p{font-size:13.5px;font-style:italic;color:var(--ink2)}
+ .catbar{display:grid;grid-template-columns:1fr 1fr;padding:8px 6px;margin-top:4px}
+ .catbar .cat{font-size:12.5px;letter-spacing:.05em;padding:11px 2px}
+ .catbar .cat[aria-pressed="true"]::after{left:18%;right:18%}
+ main>section.eplate,footer.eplate{margin-left:6px;margin-right:6px}
+ .pair{padding:0 6px}
+ .eplate{--ps:.62}
+ .pair .eplate{--ps:.62}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .sub{font-size:15px}
+ .prod{padding:16px 14px 14px}
  .prod .row{flex-direction:column;align-items:flex-start;gap:6px}
- .prod .price{font-size:19px}
- .g{padding:46px 30px 38px}
- .panel{padding:52px 32px 42px}
- .cn{width:40px;height:40px}
- .gate .cert{padding:58px 30px 40px}
- .ebtn{padding:10px 18px;font-size:13.5px}
+ .prod .price{font-size:18px}
+ .g{padding:34px 22px 28px}
+ .rules li{grid-template-columns:32px 1fr}
+ .gate .eplate{--ps:.6}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky{transition:none}}
 </style>
@@ -230,39 +215,23 @@ section{padding:86px 0}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
-  <symbol id="flour" viewBox="0 0 420 30">
+  <symbol id="rule" viewBox="0 0 560 14">
    <g fill="none" stroke="currentColor" stroke-linecap="round">
-    <path d="M14 15 H160" stroke-width="1.2"/><path d="M260 15 H406" stroke-width="1.2"/>
-    <path d="M14 19 H140" stroke-width=".6"/><path d="M280 19 H406" stroke-width=".6"/>
-    <path d="M160 15 C170 15 174 6 184 6 C194 6 196 15 189 17.5 C183 19.5 180 12 186 10" stroke-width="1.3"/>
-    <path d="M260 15 C250 15 246 6 236 6 C226 6 224 15 231 17.5 C237 19.5 240 12 234 10" stroke-width="1.3"/>
-    <path d="M189 17.5 C195 25 204 26 210 21 C216 26 225 25 231 17.5" stroke-width="1.3"/>
+    <path d="M10 7 H244" stroke-width="1.1"/><path d="M316 7 H550" stroke-width="1.1"/>
+    <path d="M244 7 C252 7 255 2 262 2 C269 2 270 8 265 9.5 C261 11 259 6 263 5" stroke-width="1.2"/>
+    <path d="M316 7 C308 7 305 2 298 2 C291 2 290 8 295 9.5 C299 11 301 6 297 5" stroke-width="1.2"/>
    </g>
-   <path d="M210 4 L216 13 L210 22 L204 13 Z" fill="currentColor"/>
-   <circle cx="8" cy="15" r="2.2" fill="currentColor"/><circle cx="412" cy="15" r="2.2" fill="currentColor"/>
-  </symbol>
-  <symbol id="corner" viewBox="0 0 60 60">
-   <g fill="none" stroke="currentColor" stroke-linecap="round">
-    <path d="M4 56 V20 C4 10 10 4 20 4 H56" stroke-width="1.4"/>
-    <path d="M10 48 V24 C10 15 15 10 24 10 H48" stroke-width=".7"/>
-    <path d="M18 18 C28 18 32 25 29 31 C27 35 21 34 22 29 C22.5 26 26.5 26 26.5 28.5" stroke-width="1.3"/>
-    <path d="M32 10 C38 13 41 19 38 23" stroke-width="1"/>
-    <path d="M10 32 C13 38 19 41 23 38" stroke-width="1"/>
-   </g>
-   <circle cx="18" cy="18" r="2.4" fill="currentColor"/>
-   <path d="M38 23 L41 27 L37 27 Z M23 38 L27 41 L27 37 Z" fill="currentColor"/>
+   <path d="M280 1 L285.5 7 L280 13 L274.5 7 Z" fill="currentColor"/><circle cx="5" cy="7" r="2" fill="currentColor"/><circle cx="555" cy="7" r="2" fill="currentColor"/>
   </symbol>
  </defs>
 </svg>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
- <div class="cert paper">
-  <svg class="cn tl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn tr" aria-hidden="true"><use href="#corner"/></svg><svg class="cn bl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn br" aria-hidden="true"><use href="#corner"/></svg>
+ <div class="eplate">
   <img class="badge" src="../assets/logos/blueox-store-logo.webp" alt="Blue Ox Cannabis Company">
-  <h2 class="engr" id="gate-title">Adults Only</h2>
-  <svg class="flour" aria-hidden="true"><use href="#flour"/></svg>
+  <div class="plaque"><span class="l"></span><h2 id="gate-title">Adults Only</h2><span class="r"></span></div>
   <p class="under">No persons under <b>21</b> allowed</p>
-  <div class="ctas"><button class="ebtn" id="yes" type="button">I'm 21 or older · Enter</button><a class="ebtn ghost" href="https://www.google.com">Leave</a></div>
+  <div class="ctas"><button class="ebtn" id="yes" type="button">I'm 21 or older · Enter</button><a class="ebtn light" href="https://www.google.com">Leave</a></div>
   <p class="fine">Valid photo ID is checked at the counter.</p>
  </div>
 </div>
@@ -270,135 +239,155 @@ section{padding:86px 0}
 <div class="demo-bar">Design concept · The Gold Certificate · <a href="../index.html">see all concepts</a></div>
 
 <header class="sticky" id="sticky" aria-label="Site">
- <div class="wrap">
+ <div class="in">
   <a class="brand" href="#top"><img src="../assets/logos/blueox-store-logo.webp" alt=""><b>Blue Ox</b></a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#rules">House Rules</a><a href="#visit">Visit</a><a class="badge21" href="#rules">Adults 21+</a></nav>
+  <nav><a href="#top">Home</a><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#about">About</a><a class="pill" href="#rules">Adults 21+</a></nav>
  </div>
 </header>
 
 <main id="top">
- <!-- desktop: the engraved plate, with real links laid over its lettering -->
- <div class="plate-wrap">
+ <!-- desktop: the engraved plate. Each link sits over the lettering it belongs to; boxes were measured from the artwork in source pixels -->
+ <div class="stage">
   <div class="plate" id="plate">
-   <img src="art/hero.webp" width="1487" height="958" alt="Engraved bank-note style artwork: a red-ink ox in an oval vignette above the words Blue Ox Cannabis Company, framed in orange-gold scrollwork, with a Please Ring the Bell notice and an Our Menu plaque.">
+   <img src="art/hero.webp" width="1487" height="1058" alt="Engraved bank-note style plate: a red-ink ox in an oval vignette above the words Blue Ox Cannabis Company, framed in orange-gold scrollwork, with View the Menu and Plan a Visit buttons, a Please Ring the Bell notice and an Our Menu plaque.">
    <nav aria-label="Primary">
-    <a class="hot" href="#top" style="left:12.2%;top:5.3%;width:6%;height:5.2%"><span class="sr">Home</span></a>
-    <a class="hot" href="#menu" style="left:22%;top:5.3%;width:5.8%;height:5.2%"><span class="sr">Menu</span></a>
-    <a class="hot" href="#visit" style="left:30.4%;top:5.3%;width:5.8%;height:5.2%"><span class="sr">Visit</span></a>
-    <a class="hot" href="#about" style="left:63.9%;top:5.3%;width:5.4%;height:5.2%"><span class="sr">About</span></a>
-    <a class="hot" href="#rules" style="left:75.2%;top:5.6%;width:12.4%;height:4.6%"><span class="sr">Adults 21+ · House rules</span></a>
+    <a class="hot" data-box="171,58,291,110" href="#top"><span class="sr">Home</span></a>
+    <a class="hot" data-box="323,58,427,110" href="#menu"><span class="sr">Menu</span></a>
+    <a class="hot" data-box="456,58,556,110" href="#visit"><span class="sr">Visit</span></a>
+    <a class="hot" data-box="949,58,1063,110" href="#about"><span class="sr">About</span></a>
+    <a class="hot" data-box="1106,62,1307,107" href="#rules"><span class="sr">Adults 21+ · House rules</span></a>
    </nav>
-   <a class="hot btn" href="#menu" style="left:20.6%;top:69.3%;width:25.4%;height:5.9%"><span class="sr">View the menu</span></a>
-   <a class="hot btn" href="#visit" style="left:54.2%;top:69.3%;width:24.6%;height:5.9%"><span class="sr">Plan a visit</span></a>
-   <a class="hot" href="tel:+12189979859" style="left:26%;top:77.5%;width:48%;height:15.5%"><span class="sr">Please ring the bell. Someone will be with you shortly. Call (218) 997-9859</span></a>
-   <a class="hot" href="#menu" style="left:39%;top:94%;width:22%;height:5.6%"><span class="sr">Our menu</span></a>
+   <a class="hot btn" data-box="311,656,678,722" href="#menu"><span class="sr">View the menu</span></a>
+   <a class="hot btn" data-box="807,656,1173,722" href="#visit"><span class="sr">Plan a visit</span></a>
+   <a class="hot panel" data-box="64,741,1423,897" href="tel:+12189979859"><span class="sr">Please ring the bell. Someone will be with you shortly. Call (218) 997-9859</span></a>
+   <a class="hot" data-box="583,908,908,968" href="#menu"><span class="sr">Our menu</span></a>
+   <div class="artcats" id="artcats" data-box="200,976,1296,1024" role="group" aria-label="Filter the menu"></div>
   </div>
-  <div class="plate-foot" aria-hidden="true"></div>
  </div>
 
- <!-- mobile: same artwork, real HTML for everything you tap or read -->
+ <!-- mobile: the same artwork inside the same frame, with real controls -->
  <div class="plate-m">
-  <nav class="mnav" aria-label="Primary"><a href="#menu">Menu</a><a href="#about">About</a><a href="#visit">Visit</a><a href="#rules">21+</a></nav>
-  <div class="art"><img src="art/hero-mobile.webp" width="1348" height="510" alt="Engraved red-ink ox in an oval vignette above the words Blue Ox Cannabis Company, framed in orange-gold scrollwork."></div>
-  <div class="mctas"><a class="ebtn" href="#menu">View the Menu</a><a class="ebtn" href="#visit">Plan a Visit</a></div>
-  <div class="mbell"><img src="art/bell.webp" alt=""><div><h2 class="engr">Please Ring the Bell</h2><p>Someone will be with you shortly. Your patience is kindly appreciated.</p></div></div>
+  <div class="eplate">
+   <nav class="mnav" aria-label="Primary"><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#about">About</a><a href="#rules">21+</a></nav>
+   <div class="art"><img src="art/hero-mobile.webp" width="1348" height="510" alt="Engraved red-ink ox in an oval vignette above the words Blue Ox Cannabis Company, framed in orange-gold scrollwork."></div>
+   <div class="mctas"><a class="ebtn" href="#menu">View the Menu</a><a class="ebtn" href="#visit">Plan a Visit</a></div>
+   <a class="box mbell" href="tel:+12189979859" style="text-decoration:none"><img src="art/bell.png" alt=""><div><h3>Please Ring the Bell</h3><p>Someone will be with you shortly. Your patience is kindly appreciated.</p></div></a>
+   <div class="plaque" style="--ps:.62"><span class="l"></span><h2>Our Menu</h2><span class="r"></span></div>
+   <div class="box catbar" id="mcats" role="group" aria-label="Filter the menu"></div>
+  </div>
  </div>
 
- <section id="menu" class="paper" aria-labelledby="menu-title">
-  <h2 class="sr" id="menu-title">Our Menu</h2>
-  <div class="plate-m" style="padding-top:44px"><div class="head" style="margin-bottom:22px"><div class="kicker">Current issue</div><h2 class="engr" style="font-size:42px;margin-top:6px">Our Menu</h2><svg class="flour" aria-hidden="true"><use href="#flour"/></svg></div></div>
-  <div class="catbar" id="cats" role="group" aria-label="Filter the menu"></div>
-  <div class="wrap">
+ <section class="eplate" id="menu" aria-labelledby="shelf-title">
+  <div class="inner">
+   <div class="plaque"><span class="l"></span><h2 id="shelf-title">All Cannabis</h2><span class="r"></span></div>
+   <p class="sub" id="shelf-sub"></p>
+   <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
    <div class="grid" id="grid"></div>
-   <div class="more"><button class="ebtn ghost" id="more" type="button" hidden>Show more</button></div>
-   <p class="menu-note">Real menu snapshot from <span id="pulled"></span>. Prices include tax. <a id="shopLink" target="_blank" rel="noopener">Reserve on our live menu ↗</a>, then pay and show ID at pickup.</p>
+   <div class="more"><button class="ebtn light" id="more" type="button" hidden>Show more</button></div>
+   <p class="note">Real menu snapshot from <span id="pulled"></span>. Prices include tax. <a id="shopLink" target="_blank" rel="noopener">Reserve on our live menu ↗</a>, then pay and show ID at pickup.</p>
   </div>
  </section>
 
- <section id="about" aria-labelledby="about-title">
-  <div class="wrap">
-   <div class="head"><div class="kicker">About the counter</div><h2 class="engr" id="about-title">Certified Growers</h2><svg class="flour" aria-hidden="true"><use href="#flour"/></svg>
-    <p class="lede">Blue Ox is a craft cannabis counter on Jackson Avenue in Detroit Lakes, next door to Sun Dog Hydroponics. Our shelves carry Minnesota growers we know by name.</p></div>
+ <section class="eplate" id="about" aria-labelledby="about-title">
+  <div class="inner">
+   <div class="plaque"><span class="l"></span><h2 id="about-title">Certified Growers</h2><span class="r"></span></div>
+   <p class="sub">Blue Ox is a craft cannabis counter on Jackson Avenue in Detroit Lakes, next door to Sun Dog Hydroponics. Our shelves carry Minnesota growers we know by name.</p>
+   <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
    <div class="gs">
-    <article class="cert g paper"><svg class="cn tl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn tr" aria-hidden="true"><use href="#corner"/></svg><svg class="cn bl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn br" aria-hidden="true"><use href="#corner"/></svg>
-     <div class="roundel" data-ros><div class="logo"><img src="../assets/logos/northern-cultivators-logo.webp" alt="Northern Cultivators logo"></div></div>
+    <article class="box g"><div class="roundel" data-ros><div class="logo"><img src="../assets/logos/northern-cultivators-logo.webp" alt="Northern Cultivators logo"></div></div>
      <div class="where">Otter Tail County, MN</div><h3>Northern Cultivators</h3><p>A craft grower and hash maker right next door. On our shelves: live rosin, live rosin disposables and gummies.</p></article>
-    <article class="cert g paper"><svg class="cn tl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn tr" aria-hidden="true"><use href="#corner"/></svg><svg class="cn bl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn br" aria-hidden="true"><use href="#corner"/></svg>
-     <div class="roundel" data-ros><div class="logo"><img src="../assets/logos/trailhead-logo.webp" alt="Trailhead Cannabis Company logo"></div></div>
+    <article class="box g"><div class="roundel" data-ros><div class="logo"><img src="../assets/logos/trailhead-logo.webp" alt="Trailhead Cannabis Company logo"></div></div>
      <div class="where">Brainerd, MN</div><h3>Trailhead</h3><p>Family-owned, grown and made under one roof. On our shelves: jarred flower, Trail Joints and solventless vapes.</p></article>
-    <article class="cert g paper"><svg class="cn tl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn tr" aria-hidden="true"><use href="#corner"/></svg><svg class="cn bl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn br" aria-hidden="true"><use href="#corner"/></svg>
-     <div class="roundel" data-ros><div class="logo dark"><img src="../assets/logos/nativecare-logo.webp" alt="NativeCare logo"></div></div>
+    <article class="box g"><div class="roundel" data-ros><div class="logo dark"><img src="../assets/logos/nativecare-logo.webp" alt="NativeCare logo"></div></div>
      <div class="where">Red Lake Nation</div><h3>NativeCare</h3><p>Grown on Red Lake Nation sovereign land. On our shelves: Black Haze, Cap Junky, Hella Jelly and the Flower IX line.</p></article>
    </div>
   </div>
  </section>
 
- <section class="paper" aria-label="House rules and visiting">
-  <div class="wrap two">
-   <article class="cert panel" id="rules"><svg class="cn tl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn tr" aria-hidden="true"><use href="#corner"/></svg><svg class="cn bl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn br" aria-hidden="true"><use href="#corner"/></svg>
-    <div class="kicker" style="text-align:center">Posted by order of the proprietor</div>
-    <h2 class="engr" style="margin-top:6px">House Rules</h2><svg class="flour" aria-hidden="true"><use href="#flour"/></svg>
-    <ol class="rules">
-     <li><em>I</em><b>Twenty-one &amp; over</b><span>Bring a valid government photo ID. We check every guest, every visit.</span></li>
-     <li><em>II</em><b>Mind the daily limits</b><span>Minnesota allows 2 oz of flower, 8 g of concentrate and 800 mg of edible THC per day.</span></li>
-     <li><em>III</em><b>Ring for service</b><span>Ring the bell at the door and someone will be right with you.</span></li>
-     <li><em>IV</em><b>Consume at home</b><span>Private residences or licensed venues only. Not in vehicles, public spaces or on the water.</span></li>
-     <li><em>V</em><b>Prices include tax</b><span>What's on the tag is what you pay. Reserve online or shop the counter.</span></li>
-    </ol>
-    <img class="rulebell" src="art/bell.webp" alt="">
-   </article>
-   <article class="cert panel" id="visit"><svg class="cn tl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn tr" aria-hidden="true"><use href="#corner"/></svg><svg class="cn bl" aria-hidden="true"><use href="#corner"/></svg><svg class="cn br" aria-hidden="true"><use href="#corner"/></svg>
-    <div class="kicker" style="text-align:center">Pay us a call</div>
-    <h2 class="engr" style="margin-top:6px">Visit the Counter</h2><svg class="flour" aria-hidden="true"><use href="#flour"/></svg>
-    <table class="hours"><tr><td>Monday – Saturday</td><td>11 AM – 7 PM</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table>
-    <div class="addr">1112 Jackson Ave, Detroit Lakes, MN 56501<br><a href="tel:+12189979859">(218) 997-9859</a> · <a href="mailto:blueoxthc@gmail.com">blueoxthc@gmail.com</a></div>
-    <p class="sm">Next door to Sun Dog Hydroponics. Valid 21+ photo ID required.</p>
-    <div class="ctas"><a class="ebtn" id="dir" target="_blank" rel="noopener">Get Directions</a><a class="ebtn ghost" href="tel:+12189979859">Call</a></div>
-    <div class="map"><iframe src="https://www.google.com/maps?q=1112+Jackson+Ave,+Detroit+Lakes,+MN+56501&amp;output=embed" loading="lazy" title="Map: Blue Ox Cannabis Company, 1112 Jackson Ave, Detroit Lakes" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-   </article>
-  </div>
- </section>
+ <div class="pair">
+  <section class="eplate" id="rules" aria-labelledby="rules-title">
+   <div class="plaque"><span class="l"></span><h2 id="rules-title">House Rules</h2><span class="r"></span></div>
+   <p class="sub">Posted by order of the proprietor</p>
+   <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
+   <ol class="rules">
+    <li><em>I</em><b>Twenty-one &amp; over</b><span>Bring a valid government photo ID. We check every guest, every visit.</span></li>
+    <li><em>II</em><b>Mind the daily limits</b><span>Minnesota allows 2 oz of flower, 8 g of concentrate and 800 mg of edible THC per day.</span></li>
+    <li><em>III</em><b>Ring for service</b><span>Ring the bell at the door and someone will be right with you.</span></li>
+    <li><em>IV</em><b>Consume at home</b><span>Private residences or licensed venues only. Not in vehicles, public spaces or on the water.</span></li>
+    <li><em>V</em><b>Prices include tax</b><span>What's on the tag is what you pay. Reserve online or shop the counter.</span></li>
+   </ol>
+   <img class="bellmark" src="art/bell.png" alt="">
+  </section>
+  <section class="eplate" id="visit" aria-labelledby="visit-title">
+   <div class="plaque"><span class="l"></span><h2 id="visit-title">Visit the Counter</h2><span class="r"></span></div>
+   <p class="sub">Pay us a call</p>
+   <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
+   <table class="hours"><tr><td>Monday – Saturday</td><td>11 AM – 7 PM</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table>
+   <div class="addr">1112 Jackson Ave, Detroit Lakes, MN 56501<br><a href="tel:+12189979859">(218) 997-9859</a> · <a href="mailto:blueoxthc@gmail.com">blueoxthc@gmail.com</a></div>
+   <p class="sm">Next door to Sun Dog Hydroponics. Valid 21+ photo ID required.</p>
+   <div class="ctas"><a class="ebtn" id="dir" target="_blank" rel="noopener">Get Directions</a><a class="ebtn light" href="tel:+12189979859">Call</a></div>
+   <div class="box map"><iframe src="https://www.google.com/maps?q=1112+Jackson+Ave,+Detroit+Lakes,+MN+56501&amp;output=embed" loading="lazy" title="Map: Blue Ox Cannabis Company, 1112 Jackson Ave, Detroit Lakes" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </section>
+ </div>
 </main>
 
-<div class="bar"><div class="wrap"><b>Blue Ox Cannabis Company</b><span>Mon – Sat 11 AM – 7 PM · Sun Closed</span><span>Adults 21+ Only</span></div></div>
-<div class="legal"><div class="wrap">
- <strong>Warning:</strong> Cannabis products are not for use by anyone under the age of 21. Cannabis use may cause drowsiness, affect focus, reaction time, and decision-making. These products are not evaluated or approved by the FDA. Pregnant people should avoid cannabis due to the risk of low birth weight, premature birth, stillbirth, and harm to fetal brain development.<br>
- Keep out of reach of children and pets. Do not drive under the influence. Do not transport across state lines.<br>
- 1112 Jackson Ave, Detroit Lakes, MN 56501 · Minnesota OCM license MICRO-L24-000333-01-AUR · Demo concept. The certificate artwork is an original design, not currency. Product and grower photos belong to their brands.
-</div></div>
+<footer class="eplate foot">
+ <div class="plaque"><span class="l"></span><h2>Blue Ox Cannabis Co.</h2><span class="r"></span></div>
+ <div class="line"><span>1112 Jackson Ave · Detroit Lakes</span><span>Mon – Sat 11 AM – 7 PM · Sun Closed</span><span>Adults 21+ Only</span></div>
+ <p class="legal"><strong>Warning:</strong> Cannabis products are not for use by anyone under the age of 21. Cannabis use may cause drowsiness, affect focus, reaction time, and decision-making. These products are not evaluated or approved by the FDA. Pregnant people should avoid cannabis due to the risk of low birth weight, premature birth, stillbirth, and harm to fetal brain development. Keep out of reach of children and pets. Do not drive under the influence. Do not transport across state lines.<br>
+ Minnesota OCM license MICRO-L24-000333-01-AUR · Demo concept. The certificate artwork is an original design, not currency. Product and grower photos belong to their brands.</p>
+</footer>
 
 <script src="../assets/menu.js"></script>
 <script>
 (function(){
  const S=window.BLUEOX_STORE,M=window.BLUEOX_MENU,$=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+ const PW=1487,PH=1058;   // source size of the plate artwork
 
- /* crisp, regular guilloché for the paper and panel bands */
- function waves(w,h,lines,amp,color,sw,period){let p='';for(let j=0;j<lines;j++){const off=j/lines*Math.PI*2;let d='';for(let x=0;x<=w;x+=2){const y=h/2+Math.sin(x/w*Math.PI*2*period+off)*amp*Math.cos(j*.9)+Math.sin(x/w*Math.PI*4*period-off)*amp*.35;d+=(x?'L':'M')+x+' '+y.toFixed(2)}p+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}"/>`}
+ /* place every hotspot from its measured source box */
+ document.querySelectorAll('#plate [data-box]').forEach(el=>{
+  const [x0,y0,x1,y1]=el.dataset.box.split(',').map(Number);
+  Object.assign(el.style,{left:x0/PW*100+'%',top:y0/PH*100+'%',width:(x1-x0)/PW*100+'%',height:(y1-y0)/PH*100+'%'});
+ });
+
+ /* keep frames, plaques and hero lettering at the same scale as the plate */
+ const plate=$('plate'),root=document.documentElement.style;
+ function sync(){if(matchMedia('(max-width:760px)').matches){root.removeProperty('--fs');return}
+  root.setProperty('--fs',(Math.min(plate.clientWidth,PW)/PW).toFixed(4))}
+ /* fit the real category names inside the painted bar */
+ function fitCats(){const bar=$('artcats');if(!bar.offsetWidth)return;let f=16*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')||1);
+  bar.style.setProperty('--catfs',f+'px');let n=0;while(bar.scrollWidth>bar.clientWidth+1&&n++<40){f-=.25;bar.style.setProperty('--catfs',f+'px')}}
+ sync();addEventListener('resize',()=>{sync();fitCats()});
+
+ /* fine guilloché inside every framed plate */
+ function waves(w,h,lines,amp,color,sw){let p='';for(let j=0;j<lines;j++){const off=j/lines*Math.PI*2;let d='';for(let x=0;x<=w;x+=2){const y=h/2+Math.sin(x/w*Math.PI*2+off)*amp*Math.cos(j*.9)+Math.sin(x/w*Math.PI*4-off)*amp*.35;d+=(x?'L':'M')+x+' '+y.toFixed(2)}p+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}"/>`}
   return 'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="${NS}" width="${w}" height="${h}">${p}</svg>`)+'")'}
- const R=document.documentElement.style;
- R.setProperty('--g-field',waves(340,120,12,40,'rgba(201,130,40,.13)',.6,1));
- R.setProperty('--g-band',waves(120,12,5,4.2,'#d98c1f',.55,2));
+ root.setProperty('--g-field',waves(360,130,12,44,'rgba(196,120,40,.12)',.6));
  function rosette(size,color){const c=size/2;let s='';[[18,.2,.75],[24,.17,.82]].forEach(([k,rr,dd],li)=>{const R0=c*(li?0.82:0.97),amp=R0*rr,base=R0-amp;for(let pass=0;pass<2;pass++){let d='';const ph=pass*Math.PI/k;for(let i=0;i<=k*40;i++){const t=i/(k*40)*Math.PI*2,r=base+amp*Math.cos(k*t+ph)*dd+amp*(1-dd)*Math.cos(2*k*t);d+=(i?'L':'M')+(c+r*Math.cos(t)).toFixed(2)+' '+(c+r*Math.sin(t)).toFixed(2)}s+=`<path d="${d}Z" fill="none" stroke="${color}" stroke-width=".6"/>`}});
   return `<svg xmlns="${NS}" viewBox="0 0 ${size} ${size}" aria-hidden="true">${s}<circle cx="${c}" cy="${c}" r="${c*.99}" fill="none" stroke="${color}" stroke-width="1"/></svg>`}
  document.querySelectorAll('[data-ros]').forEach(el=>el.insertAdjacentHTML('afterbegin',rosette(200,'#c27a17')));
 
- /* sticky header after the plate */
- const top=document.querySelector(window.matchMedia('(max-width:720px)').matches?'.plate-m':'.plate-wrap');
- if('IntersectionObserver' in window&&top)new IntersectionObserver(([e])=>$('sticky').classList.toggle('on',!e.isIntersecting),{threshold:0}).observe(top);
+ /* sticky header once the plate scrolls away */
+ const tops=[document.querySelector('.stage'),document.querySelector('.plate-m')];
+ if('IntersectionObserver' in window){const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));$('sticky').classList.toggle('on',!vis.size)},{threshold:0});tops.forEach(t=>t&&io.observe(t))}
 
  /* menu */
  $('shopLink').href=S.shop;$('dir').href=S.maps;
  $('pulled').textContent=new Date(S.pulled+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
  const CATS=[['all','All Cannabis'],['flower','Flower'],['rosin','Live Rosin'],['preroll','Pre-Rolls'],['vape','Vapes'],['edible','Edibles'],['hemp','Hemp Drinks'],['gear','Accessories']];
- $('cats').innerHTML=CATS.map(([k,l])=>`<button class="cat" type="button" data-f="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+ const SUB={all:'Flower, rosin, pre-rolls, vapes and edibles from Minnesota growers.',flower:'Jarred and pre-packed eighths, labeled with strain type and THC.',rosin:'Solventless live rosin from Northern Cultivators, next door.',preroll:'Ready-rolled one-gram joints.',vape:'Live rosin and solventless vapes, plus the hardware to run them.',edible:'Gummies. Start low and give them time.',hemp:'Hemp-derived THC drinks.',gear:'Papers, glass, torches and the rest of the bar cart.'};
+ const catHTML=CATS.map(([k,l])=>`<button class="cat" type="button" data-f="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+ $('artcats').innerHTML=catHTML;$('mcats').innerHTML=catHTML;fitCats();document.fonts&&document.fonts.ready.then(fitCats);
  const money=p=>'$'+(p%1?p.toFixed(2):p),DARK=/nativecare-logo|classified/,CANN=['flower','rosin','preroll','vape','edible'];
  let filter='all',limit=8;
  function card(i){const ph=i.img?`<img loading="lazy" src="../${i.img}" alt="${(i.b?i.b+' ':'')+i.n}">`:`<span class="none">Blue Ox</span>`;const cls=i.kind==='logo'?'logo'+(DARK.test(i.img||'')?' dark':''):'';const s=[i.s,i.size,i.thc].filter(Boolean).join(' · ');
-  return `<article class="cert plain prod"><div class="ph ${cls}">${ph}</div><div class="br">${i.b||'Blue Ox'}</div><h3>${i.n}</h3>${s?`<div class="s">${s}</div>`:''}<div class="row"><span class="price">${money(i.p)}</span><a class="go" href="${S.shop}" target="_blank" rel="noopener">Reserve ↗</a></div></article>`}
+  return `<article class="box prod"><div class="ph ${cls}">${ph}</div><div class="br">${i.b||'Blue Ox'}</div><h3>${i.n}</h3>${s?`<div class="s">${s}</div>`:''}<div class="row"><span class="price">${money(i.p)}</span><a class="go" href="${S.shop}" target="_blank" rel="noopener">Reserve ↗</a></div></article>`}
  function render(){const list=M.filter(i=>filter==='all'?CANN.includes(i.c):i.c===filter).slice().sort((a,b)=>(a.kind!=='photo')-(b.kind!=='photo'));
   $('grid').innerHTML=list.slice(0,limit).map(card).join('');$('more').hidden=list.length<=limit;$('more').textContent=`Show all ${list.length}`;
+  $('shelf-title').textContent=CATS.find(c=>c[0]===filter)[1];$('shelf-sub').textContent=SUB[filter];
   document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter))}
- $('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;filter=b.dataset.f;limit=8;render()});
+ document.addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;filter=b.dataset.f;limit=8;render();
+  if(b.closest('#artcats,#mcats'))$('menu').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
  $('more').addEventListener('click',()=>{limit=999;render()});
  render();
 
