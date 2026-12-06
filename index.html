@@ -29,18 +29,22 @@ a.card:hover{transform:translateY(-4px);border-color:#5b8fd6}
 .facts div{background:#17222d;border:1px solid #243342;border-radius:12px;padding:14px 16px;font-size:14px;color:#9fb0bd}
 .facts b{display:block;color:#e9eef2;font-size:15px;margin-bottom:2px}
 .note{margin-top:30px;color:#6f8291;font-size:13px;line-height:1.6;border-top:1px solid #243342;padding-top:20px}
-@media (max-width:900px){.grid,.facts{grid-template-columns:1fr}}
+a.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr}
+a.card.wide .prev{aspect-ratio:auto;min-height:100%}
+a.card.wide .info{display:flex;flex-direction:column;justify-content:center;padding:28px 32px}
+@media (max-width:900px){.grid,.facts{grid-template-columns:1fr}a.card.wide{grid-template-columns:1fr}a.card.wide .prev{aspect-ratio:16/9}}
 </style>
 </head>
 <body>
 <div class="wrap">
  <div class="top"><img src="assets/logos/blueox-store-logo.webp" alt=""><h1>Blue Ox Cannabis Company</h1></div>
- <p class="lede">Four website directions for Blue Ox. Each one is a working demo built on the shop's real details and live menu. Click around, try the menu filters and open it on your phone. Pick the one that feels most like the shop, or mix and match, and it becomes the real site.</p>
+ <p class="lede">Five website directions for Blue Ox. Each one is a working demo built on the shop's real details and live menu. Click around, try the menu filters and open it on your phone. Pick the one that feels most like the shop, or mix and match, and it becomes the real site.</p>
  <div class="grid">
   <a class="card" href="lakeside/index.html"><div class="prev"><img src="assets/preview-lakeside.webp" alt="Lake Country Retro preview"></div><div class="info"><small>Concept 1</small><h2>Lake Country Retro</h2><p>A 1970s Minnesota lake-resort poster: sunset dock, postcard categories and warm vintage colors. Friendly and very local.</p><span class="go">Open concept →</span></div></a>
   <a class="card" href="northwoods/index.html"><div class="prev"><img src="assets/preview-northwoods.webp" alt="Northwoods Lodge preview"></div><div class="info"><small>Concept 2</small><h2>Northwoods Lodge</h2><p>Navy, gold and pine. A snowy lodge storefront with rich wood-toned category cards. Premium and rugged.</p><span class="go">Open concept →</span></div></a>
   <a class="card" href="modern/index.html"><div class="prev"><img src="assets/preview-modern.webp" alt="Modern Apothecary preview"></div><div class="info"><small>Concept 3</small><h2>Modern Apothecary</h2><p>Clean cream and cobalt with botanical line art. Built around education: First Visit, Product Types and Minnesota Law.</p><span class="go">Open concept →</span></div></a>
   <a class="card" href="deco/index.html"><div class="prev"><img src="assets/preview-deco.webp" alt="The Grand Parlor preview"></div><div class="info"><small>Concept 4</small><h2>The Grand Parlor</h2><p>1920s Art Deco: black lacquer, gold foil, sunbursts and a lit skyline. The most complete demo: a full storefront with cart and reserve-for-pickup checkout, plus an About page.</p><span class="go">Open concept →</span></div></a>
+  <a class="card wide" href="gold/index.html"><div class="prev"><img src="assets/preview-gold.webp" alt="The Gold Certificate preview"></div><div class="info"><small>Concept 5 · New</small><h2>The Gold Certificate</h2><p>Old West saloon signage meets a 1920s gold certificate: engraved guilloché rosettes, serial numbers and seals on the shop's own robin's-egg blue. The age gate and "Ring the Bell" band are taken from the real signs in the store.</p><span class="go">Open concept →</span></div></a>
  </div>
  <div class="facts">
   <div><b>1112 Jackson Ave</b>Detroit Lakes, MN 56501</div>
@@ -48,7 +52,7 @@ a.card:hover{transform:translateY(-4px);border-color:#5b8fd6}
   <div><b>(218) 997-9859</b>blueoxthc@gmail.com</div>
   <div><b>Live menu</b><a href="https://blueox.dispensary.shop/rec/menu" style="color:#8fb6ee" target="_blank" rel="noopener">blueox.dispensary.shop</a></div>
  </div>
- <p class="note">Demo concepts. All four use the real address, hours, phone, Flowhub menu (snapshot pulled November 30, 2026, prices include tax), grower info and the shop's own logo. Hero and category artwork comes from the concept mockups. Product and grower photos belong to their brands and are shown for preview only. A final compliance review against Minnesota OCM advertising rules happens before launch.</p>
+ <p class="note">Demo concepts. All five use the real address, hours, phone, Flowhub menu (snapshot pulled November 30, 2026, prices include tax), grower info and the shop's own logo. Hero and category artwork comes from the concept mockups. Product and grower photos belong to their brands and are shown for preview only. A final compliance review against Minnesota OCM advertising rules happens before launch.</p>
 </div>
 </body>
 </html>

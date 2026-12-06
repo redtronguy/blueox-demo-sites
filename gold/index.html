@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Ox Cannabis Company · The Gold Certificate · Detroit Lakes, MN</title>
+<meta name="description" content="Blue Ox Cannabis Company, 1112 Jackson Ave, Detroit Lakes, Minnesota. Minnesota-grown flower, live rosin, edibles and accessories. Open Mon–Sat 11am–7pm. Adults 21+.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logos/blueox-store-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sancreek&family=Rye&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+ --sky:#a9cde6;--sky2:#93bddc;--sky3:#7fb0d4;
+ --paper:#f5eedb;--paper2:#ecdfbf;--parch:#e8c99a;
+ --ink:#1f1a14;--ink2:#4a3f31;--muted:#6b5c47;
+ --ox:#6e1e1a;--ox2:#8c2a22;
+ --gold:#c8962e;--goldink:#d98c1f;--brass:#7a5a1e;--cream:#f2e6c8;
+ --gilt:linear-gradient(135deg,#6f5019 0%,#c9a24a 22%,#f3dc8c 38%,#b8913a 55%,#e9c46a 72%,#7a5a1e 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Old Standard TT",Georgia,serif;color:var(--ink);background:var(--sky);line-height:1.55;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sc{font-family:"IM Fell English SC",serif;letter-spacing:.14em}
+.western{font-family:Rye,serif;font-weight:400}
+.tuscan{font-family:Sancreek,serif;font-weight:400}
+.gilt-text{background:var(--gilt);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* wall texture */
+.wall{background:
+ radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.35),transparent 60%),
+ linear-gradient(180deg,var(--sky),var(--sky2));position:relative}
+.wall::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:var(--wave-wall);background-size:520px 60px}
+
+/* demo bar + header */
+.demo-bar{background:var(--ink);color:var(--cream);text-align:center;font-size:13px;padding:7px 12px;font-family:"IM Fell English",serif}
+.demo-bar a{color:#f3dc8c}
+header.top{position:sticky;top:0;z-index:40;background:rgba(245,238,219,.96);border-bottom:3px double var(--brass);backdrop-filter:blur(6px)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 0 0 4px var(--paper),0 0 0 5px var(--brass)}
+.brand b{font-family:Rye,serif;font-weight:400;font-size:19px;letter-spacing:.02em}
+.brand small{display:block;font-family:"IM Fell English SC",serif;font-size:11px;letter-spacing:.24em;color:var(--ox)}
+nav.links{display:flex;gap:28px}
+nav.links a{text-decoration:none;font-family:"IM Fell English SC",serif;letter-spacing:.18em;font-size:14px;color:var(--ink2);padding:6px 0;border-bottom:1px solid transparent}
+nav.links a:hover{color:var(--ox);border-color:var(--gold)}
+.menu-toggle{display:none;background:none;border:1px solid var(--brass);font-size:20px;padding:4px 10px;cursor:pointer;color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:Rye,serif;font-size:15px;letter-spacing:.06em;padding:14px 26px;cursor:pointer;border:0;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-ox{background:var(--ox);color:var(--cream);box-shadow:inset 0 0 0 2px var(--ox),inset 0 0 0 3px #d9b56a,0 4px 0 #3e100d}
+.btn-gold{background:var(--gilt);color:var(--ink);box-shadow:inset 0 0 0 1px #5a4214,0 4px 0 var(--brass)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+/* ===== the certificate ===== */
+.hero{padding:56px 0 70px}
+.cert{position:relative;background:var(--paper);padding:14px;box-shadow:0 30px 60px -25px rgba(20,30,50,.55),0 0 0 1px #b99a5a}
+.cert::before{content:"";position:absolute;inset:0;background-image:var(--wave-band);background-size:180px 14px;opacity:.9;pointer-events:none;
+ -webkit-mask:linear-gradient(#000,#000) top/100% 14px no-repeat,linear-gradient(#000,#000) bottom/100% 14px no-repeat,linear-gradient(#000,#000) left/14px 100% no-repeat,linear-gradient(#000,#000) right/14px 100% no-repeat;
+ mask:linear-gradient(#000,#000) top/100% 14px no-repeat,linear-gradient(#000,#000) bottom/100% 14px no-repeat,linear-gradient(#000,#000) left/14px 100% no-repeat,linear-gradient(#000,#000) right/14px 100% no-repeat}
+.cert-in{position:relative;border:2px solid var(--goldink);outline:1px solid var(--goldink);outline-offset:4px;padding:30px 34px 26px;overflow:hidden;
+ background:radial-gradient(ellipse at center,rgba(255,255,255,.55),transparent 70%),var(--paper)}
+.cert-in::after{content:"";position:absolute;inset:0;background-image:var(--wave-field);background-size:300px 90px;opacity:.16;pointer-events:none}
+.micro{font-family:"IM Fell English SC",serif;font-size:10.5px;letter-spacing:.32em;color:var(--goldink);white-space:nowrap;overflow:hidden;text-align:center;position:relative;z-index:1}
+.cert-grid{position:relative;z-index:1;display:grid;grid-template-columns:230px 1fr 230px;gap:26px;align-items:center;margin:18px 0 10px}
+.rosette{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.rosette svg{position:absolute;inset:0;width:100%;height:100%}
+.rosette img{width:46%;border-radius:50%;position:relative;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--goldink)}
+.rosette .num{position:relative;font-family:Sancreek,serif;font-size:62px;line-height:1;color:var(--ox);text-shadow:2px 2px 0 var(--paper),3px 3px 0 var(--goldink);background:var(--paper);border-radius:50%;width:48%;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--goldink)}
+.rosette .num small{display:block;font-family:"IM Fell English SC",serif;font-size:11px;letter-spacing:.2em;color:var(--ink2);text-shadow:none;margin-top:-6px}
+.cert-c{text-align:center}
+.kick{font-family:"IM Fell English SC",serif;letter-spacing:.42em;font-size:15px;color:var(--goldink)}
+.cert-c h1{font-family:Sancreek,serif;font-weight:400;font-size:clamp(56px,8vw,104px);line-height:.95;color:var(--ink);text-shadow:3px 3px 0 var(--ox),4px 4px 0 var(--ox);margin:8px 0 2px;letter-spacing:.01em}
+.cert-c h1 span{display:block;font-family:Rye,serif;font-size:.36em;letter-spacing:.08em;text-shadow:2px 2px 0 var(--goldink);margin-top:6px}
+.ribbon{display:inline-block;margin:14px 0 12px;background:var(--ox);color:var(--cream);font-family:"IM Fell English SC",serif;letter-spacing:.32em;font-size:13px;padding:7px 28px;position:relative}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:5px;width:22px;height:100%;background:#4e1411;z-index:-1}
+.ribbon::before{left:-14px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}
+.ribbon::after{right:-14px;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
+.certifies{font-family:"IM Fell English",serif;font-style:italic;font-size:17.5px;line-height:1.55;color:var(--ink2);max-width:34em;margin:0 auto}
+.certifies b{font-style:normal;font-family:"IM Fell English SC",serif;letter-spacing:.06em;color:var(--ink)}
+.cert-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.cert-foot{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:end;margin-top:22px}
+.serial{font-family:"Old Standard TT",serif;font-weight:700;color:var(--ox2);letter-spacing:.18em;font-size:18px}
+.serial.r{text-align:right}
+.sigs{display:flex;gap:40px}
+.sig{text-align:center;min-width:150px}
+.sig i{display:block;font-family:"IM Fell English",serif;font-size:22px;color:var(--ink2);transform:rotate(-3deg);height:28px}
+.sig span{display:block;border-top:1px solid var(--ink2);font-family:"IM Fell English SC",serif;font-size:11px;letter-spacing:.2em;padding-top:4px;color:var(--muted)}
+
+/* ===== ring the bell band ===== */
+.bell{background:var(--parch);background-image:radial-gradient(ellipse at 20% 30%,rgba(255,255,255,.35),transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(140,80,20,.18),transparent 55%);border-top:3px double var(--brass);border-bottom:3px double var(--brass)}
+.bell .wrap{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:34px;align-items:center;padding-top:22px;padding-bottom:22px}
+.bell svg{width:46px;height:52px}
+.bell h3{font-family:Rye,serif;font-weight:400;font-size:22px;line-height:1.15}
+.bell p{font-family:"IM Fell English",serif;font-style:italic;color:var(--ink2);font-size:15px}
+.bell .k{font-family:"IM Fell English SC",serif;letter-spacing:.2em;font-size:12px;color:var(--ox)}
+.bell .v{font-family:Rye,serif;font-size:16px}
+
+/* ===== section heads ===== */
+section{padding:84px 0}
+.head{text-align:center;margin-bottom:44px}
+.eyebrow{font-family:"IM Fell English SC",serif;letter-spacing:.36em;font-size:13px;color:var(--ox)}
+.h2{font-family:Sancreek,serif;font-weight:400;font-size:clamp(40px,5.4vw,64px);line-height:1;margin:6px 0 4px;text-shadow:2px 2px 0 var(--ox)}
+.flour{width:300px;height:26px;margin:8px auto 0;display:block;color:var(--ink2)}
+.lede{max-width:40em;margin:12px auto 0;color:var(--ink2);font-size:17px}
+
+/* ===== denominations ===== */
+.notes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.note{position:relative;display:block;text-decoration:none;background:var(--paper);padding:8px;cursor:pointer;border:0;text-align:center;transition:transform .2s,box-shadow .2s;box-shadow:0 14px 28px -18px rgba(20,30,50,.6),0 0 0 1px #c3a66a;font:inherit;color:inherit}
+.note:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 22px 36px -18px rgba(20,30,50,.7),0 0 0 1px var(--goldink)}
+.note .in{position:relative;border:1px solid var(--goldink);outline:1px solid var(--goldink);outline-offset:3px;padding:18px 12px 16px;overflow:hidden;min-height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.note .in::before{content:"";position:absolute;inset:0;background-image:var(--wave-field);background-size:240px 70px;opacity:.14}
+.note .c{position:absolute;font-family:Sancreek,serif;font-size:24px;color:var(--goldink);line-height:1}
+.note .c.tl{top:8px;left:10px}.note .c.tr{top:8px;right:10px}.note .c.bl{bottom:8px;left:10px}.note .c.br{bottom:8px;right:10px}
+.note .mini{width:72px;height:72px;position:relative;margin-bottom:8px}
+.note .mini svg{width:100%;height:100%}
+.note h3{position:relative;font-family:Rye,serif;font-weight:400;font-size:21px;line-height:1.1}
+.note small{position:relative;display:block;font-family:"IM Fell English SC",serif;letter-spacing:.18em;font-size:11px;color:var(--muted);margin-top:6px}
+.note.blue{background:#dde9f1}
+.note.ox .in{background:var(--ox);border-color:#d9b56a;outline-color:#d9b56a}
+.note.ox h3,.note.ox small{color:var(--cream)}
+.note.ox .c{color:#e9c46a}
+
+/* ===== menu ===== */
+#menu{background:var(--paper);border-top:3px double var(--brass);border-bottom:3px double var(--brass);position:relative}
+#menu::before{content:"";position:absolute;inset:0;background-image:var(--wave-field);background-size:300px 90px;opacity:.07;pointer-events:none}
+#menu .wrap{position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px}
+.chip{font-family:"IM Fell English SC",serif;letter-spacing:.14em;font-size:14px;padding:9px 18px;background:transparent;border:1px solid var(--ink2);color:var(--ink2);cursor:pointer;position:relative}
+.chip.on{background:var(--ox);color:var(--cream);border-color:var(--ox);box-shadow:inset 0 0 0 2px var(--ox),inset 0 0 0 3px #d9b56a}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.prod{background:#fbf7ec;position:relative;display:flex;flex-direction:column;
+ --p:radial-gradient(circle at 50% 50%,transparent 4px,#000 4.5px);
+ -webkit-mask:radial-gradient(circle 6px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
+ mask:radial-gradient(circle 6px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
+ box-shadow:inset 0 0 0 1px #cdb27a}
+.prod .ph{aspect-ratio:1;margin:10px 10px 0;background:#fff;border:1px solid #e3d2a8;display:grid;place-items:center;overflow:hidden}
+.prod .ph img{width:100%;height:100%;object-fit:cover;filter:sepia(.08) saturate(1.02)}
+.prod .ph.logo img{object-fit:contain;padding:22%}
+.prod .ph.logo.dark{background:#1f1a14}
+.prod .ph .none{font-family:Sancreek,serif;font-size:28px;color:var(--goldink)}
+.prod .body{padding:12px 16px 16px;border-top:1px dashed #c9ad73;margin-top:10px;display:flex;flex-direction:column;flex:1}
+.prod .br{font-family:"IM Fell English SC",serif;letter-spacing:.16em;font-size:11px;color:var(--ox)}
+.prod h3{font-family:"Old Standard TT",serif;font-weight:700;font-size:16.5px;line-height:1.25;margin:3px 0 4px}
+.prod .s{font-size:13.5px;color:var(--muted);font-style:italic}
+.prod .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:10px}
+.prod .price{font-family:Rye,serif;font-size:21px;color:var(--ink)}
+.prod .price small{font-family:"Old Standard TT",serif;font-size:12px;color:var(--muted)}
+.prod .go{font-family:"IM Fell English SC",serif;letter-spacing:.12em;font-size:13px;color:var(--ox);text-decoration:none;border-bottom:1px solid var(--gold)}
+.more{display:block;margin:34px auto 0}
+.menu-note{text-align:center;margin-top:30px;color:var(--ink2);font-style:italic;font-size:15px}
+
+/* ===== growers ===== */
+.gs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.g{background:var(--paper);padding:10px;box-shadow:0 14px 28px -18px rgba(20,30,50,.6),0 0 0 1px #c3a66a}
+.g .in{border:1px solid var(--goldink);outline:1px solid var(--goldink);outline-offset:3px;padding:26px 22px 22px;text-align:center;height:100%}
+.seal{width:124px;height:124px;margin:0 auto 14px;position:relative;display:grid;place-items:center}
+.seal svg{position:absolute;inset:0;width:100%;height:100%}
+.seal .logo{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;position:relative;box-shadow:0 0 0 2px var(--goldink)}
+.seal .logo.dark{background:var(--ink)}
+.seal .logo img{width:78%;height:78%;object-fit:contain}
+.g .where{font-family:"IM Fell English SC",serif;letter-spacing:.2em;font-size:12px;color:var(--ox)}
+.g h3{font-family:Rye,serif;font-weight:400;font-size:24px;margin:4px 0 8px}
+.g p{font-size:15.5px;color:var(--ink2)}
+
+/* ===== house rules (the saloon sign) ===== */
+.sign{position:relative;max-width:900px;margin:0 auto;background:var(--sky);padding:58px 64px 50px;
+ box-shadow:inset 0 0 0 10px var(--sky),inset 0 0 0 12px var(--ox),inset 0 0 0 15px var(--sky),inset 0 0 0 22px #b8913a,inset 0 0 0 23px var(--brass),0 30px 50px -28px rgba(20,30,50,.6);
+ background-image:linear-gradient(180deg,#b9d7ec,#a3c8e3)}
+.sign .corner{position:absolute;width:86px;height:86px;color:#9a7426}
+.sign .corner.tl{top:12px;left:12px}.sign .corner.tr{top:12px;right:12px;transform:scaleX(-1)}
+.sign .corner.bl{bottom:12px;left:12px;transform:scaleY(-1)}.sign .corner.br{bottom:12px;right:12px;transform:scale(-1)}
+.sign .crest{position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:120px;height:52px;color:#9a7426}
+.sign h2{text-align:center;font-family:Sancreek,serif;font-weight:400;font-size:clamp(42px,6vw,72px);line-height:1;color:var(--ink);text-shadow:3px 3px 0 var(--ox)}
+.sign .sub{text-align:center;font-family:Rye,serif;font-size:19px;margin:8px 0 26px}
+.sign .sub b{color:var(--ox);font-weight:400}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:6px 34px}
+.rule{padding:14px 0;border-bottom:1px solid rgba(74,63,49,.35)}
+.rule h4{font-family:Rye,serif;font-weight:400;font-size:17px;display:flex;gap:10px;align-items:baseline}
+.rule h4 em{font-family:Sancreek,serif;font-style:normal;color:var(--ox);font-size:20px;min-width:26px}
+.rule p{font-size:15px;color:var(--ink2);margin-left:36px}
+
+/* ===== visit ===== */
+.visit{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:stretch}
+.ledger{background:var(--paper);padding:10px;box-shadow:0 14px 28px -18px rgba(20,30,50,.6),0 0 0 1px #c3a66a}
+.ledger .in{border:1px solid var(--goldink);outline:1px solid var(--goldink);outline-offset:3px;padding:30px 30px 26px;height:100%}
+.ledger h3{font-family:Rye,serif;font-weight:400;font-size:28px;margin-bottom:12px}
+.ledger table{width:100%;border-collapse:collapse;margin-bottom:18px}
+.ledger td{padding:9px 0;border-bottom:1px dotted var(--ink2);font-size:16px}
+.ledger td:last-child{text-align:right;font-family:"Old Standard TT",serif;font-weight:700}
+.ledger .addr{font-size:16px;line-height:1.7;margin-bottom:14px}
+.ledger .addr a{color:var(--ox)}
+.ledger .sm{font-size:14px;color:var(--muted);font-style:italic;margin-bottom:18px}
+.ledger .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.map{background:var(--paper);padding:10px;box-shadow:0 14px 28px -18px rgba(20,30,50,.6),0 0 0 1px #c3a66a;min-height:360px}
+.map iframe{width:100%;height:100%;border:1px solid var(--goldink);filter:sepia(.35) saturate(.8) hue-rotate(-8deg);min-height:340px}
+
+/* ===== signup ===== */
+.club{background:var(--ox);color:var(--cream);text-align:center;position:relative;overflow:hidden}
+.club::before{content:"";position:absolute;inset:0;background-image:var(--wave-ox);background-size:300px 90px;opacity:.25}
+.club .wrap{position:relative}
+.club .h2{text-shadow:2px 2px 0 #3e100d;color:var(--cream)}
+.club p{color:#ead9c0;max-width:34em;margin:10px auto 26px}
+.club form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.club input{font:inherit;padding:13px 18px;min-width:300px;border:0;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--brass)}
+.club .ok{margin-top:16px;font-family:Rye,serif;color:#f3dc8c;min-height:1.5em}
+
+/* ===== footer ===== */
+.bar{background:var(--ink);color:var(--cream)}
+.bar .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px;font-family:"IM Fell English SC",serif;letter-spacing:.16em;font-size:13px}
+.bar b{font-family:Rye,serif;font-weight:400;letter-spacing:.04em;font-size:16px}
+.legal{background:#15110c;color:#b9ad97;font-size:12.5px;line-height:1.7;padding:22px 0 30px}
+.legal strong{color:var(--cream)}
+
+/* ===== age gate: the real door sign ===== */
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(18,24,34,.78);backdrop-filter:blur(3px)}
+.gate.hidden{display:none}
+.gate .sign{max-width:520px;width:100%;padding:56px 40px 40px;text-align:center}
+.gate .sign h2{font-size:clamp(46px,9vw,74px)}
+.gate .sign .sub{margin-bottom:6px}
+.gate .under{font-family:Rye,serif;font-size:22px;line-height:1.25;margin:16px 0 24px}
+.gate .under b{color:var(--ox);font-family:Sancreek,serif;font-weight:400;font-size:30px}
+.gate .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.gate .fine{font-size:13px;color:var(--ink2);font-style:italic;margin-top:18px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in-view{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:1000px){
+ .cert-grid{grid-template-columns:150px 1fr 150px;gap:16px}
+ .rosette .num{font-size:42px}
+ .notes,.grid{grid-template-columns:repeat(3,1fr)}
+ .bell .wrap{grid-template-columns:auto 1fr;gap:16px 24px}
+ .bell .info{grid-column:span 1}
+}
+@media (max-width:760px){
+ nav.links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;border-bottom:3px double var(--brass)}
+ nav.links.open{display:flex}
+ nav.links a{padding:14px 24px;border-bottom:1px solid #e0d1ac}
+ .menu-toggle{display:block}
+ .hero{padding:30px 0 50px}
+ .cert-in{padding:22px 16px}
+ .cert-grid{grid-template-columns:1fr;margin-top:8px}
+ .cert-grid .rosette{width:150px;margin:0 auto}
+ .cert-grid .rosette.r{display:none}
+ .cert-foot{grid-template-columns:1fr 1fr}
+ .cert-foot .sigs{grid-column:1/-1;order:3;justify-content:center;gap:20px}
+ .sig{min-width:120px}
+ .notes,.grid{grid-template-columns:repeat(2,1fr);gap:14px}
+ .gs,.visit,.rules{grid-template-columns:1fr}
+ .sign{padding:52px 28px 36px}
+ .sign .corner{width:56px;height:56px}
+ .bell .wrap{grid-template-columns:repeat(3,1fr);gap:14px 12px}
+ .bell svg{grid-column:1;justify-self:center}
+ .bell .wrap>div:nth-child(2){grid-column:2/4}
+ .bell h3{font-size:19px}
+ .bell .v{font-size:13px;white-space:nowrap}
+ .serial{font-size:13px;letter-spacing:.1em;white-space:nowrap}
+ .club input{min-width:0;width:100%}
+ section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- reusable ornaments -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="flour" viewBox="0 0 300 26">
+   <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+    <path d="M10 13 H112"/><path d="M188 13 H290"/>
+    <path d="M112 13 C120 13 124 5 132 5 C140 5 142 13 136 15 C131 17 128 11 133 9"/>
+    <path d="M188 13 C180 13 176 5 168 5 C160 5 158 13 164 15 C169 17 172 11 167 9"/>
+    <path d="M136 15 C140 21 146 22 150 18 C154 22 160 21 164 15"/>
+   </g>
+   <path d="M150 6 L155 13 L150 20 L145 13 Z" fill="currentColor"/>
+   <path d="M4 13 L10 10 L10 16 Z M296 13 L290 10 L290 16 Z" fill="currentColor"/>
+  </symbol>
+  <symbol id="corner" viewBox="0 0 86 86">
+   <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <path d="M6 80 V30 C6 14 14 6 30 6 H80"/>
+    <path d="M14 70 V36 C14 22 22 14 36 14 H70" stroke-width="1"/>
+    <path d="M30 6 C30 20 20 30 6 30"/>
+    <path d="M22 22 C34 22 40 30 36 38 C33 44 25 42 27 35 C28 31 33 31 33 34"/>
+    <path d="M44 14 C52 18 56 26 52 30" stroke-width="1.4"/>
+    <path d="M14 44 C18 52 26 56 30 52" stroke-width="1.4"/>
+   </g>
+   <circle cx="22" cy="22" r="3" fill="currentColor"/>
+  </symbol>
+  <symbol id="crest" viewBox="0 0 120 52">
+   <g fill="currentColor">
+    <path d="M60 2 C64 12 70 16 70 26 C70 34 64 40 60 50 C56 40 50 34 50 26 C50 16 56 12 60 2 Z"/>
+   </g>
+   <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <path d="M48 30 C38 18 22 20 20 30 C18 40 32 42 32 34 C32 29 26 29 26 33"/>
+    <path d="M72 30 C82 18 98 20 100 30 C102 40 88 42 88 34 C88 29 94 29 94 33"/>
+    <path d="M20 30 C12 32 6 38 2 44"/><path d="M100 30 C108 32 114 38 118 44"/>
+   </g>
+  </symbol>
+  <symbol id="bellicon" viewBox="0 0 46 52">
+   <g fill="#2a2219">
+    <rect x="20" y="0" width="6" height="12" rx="3"/>
+    <path d="M23 10 C12 10 9 22 9 30 C9 38 6 40 3 43 H43 C40 40 37 38 37 30 C37 22 34 10 23 10 Z"/>
+    <rect x="1" y="42" width="44" height="4" rx="2"/>
+    <circle cx="23" cy="49" r="3"/>
+   </g>
+   <path d="M16 18 C14 22 13 28 13 34" stroke="#e8c99a" stroke-width="1.5" fill="none" opacity=".6"/>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+ <div class="sign">
+  <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+  <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
+  <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
+  <h2 id="gate-title">Adults Only</h2>
+  <svg class="flour" aria-hidden="true"><use href="#flour"/></svg>
+  <p class="under">No persons<br>under <b>21</b><br>allowed</p>
+  <div class="btns"><button class="btn btn-ox" id="yes" type="button">I'm 21 or older · Enter</button><a class="btn btn-line" href="https://www.google.com">Leave</a></div>
+  <p class="fine">Valid photo ID is checked at the counter.</p>
+ </div>
+</div>
+
+<div class="demo-bar">Design concept · The Gold Certificate · <a href="../index.html">see all concepts</a></div>
+
+<header class="top">
+ <div class="wrap">
+  <a href="#" class="brand" aria-label="Blue Ox Cannabis Company home"><img src="../assets/logos/blueox-store-logo.webp" alt=""><span><b>Blue Ox</b><small>Cannabis Company</small></span></a>
+  <nav class="links" id="links"><a href="#notes">The Goods</a><a href="#menu">Menu</a><a href="#growers">Growers</a><a href="#rules">House Rules</a><a href="#visit">Visit</a></nav>
+  <button class="menu-toggle" id="toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero wall">
+ <div class="wrap">
+  <div class="cert">
+   <div class="cert-in">
+    <div class="micro" id="micro"></div>
+    <div class="cert-grid">
+     <div class="rosette" id="ros-l"><img src="../assets/logos/blueox-store-logo.webp" alt="Blue Ox Cannabis Company badge"></div>
+     <div class="cert-c">
+      <div class="kick">Gold Certificate</div>
+      <h1>Blue Ox<span>Cannabis Company</span></h1>
+      <div class="ribbon">Certified Minnesota Grown</div>
+      <p class="certifies">This certifies that there is on deposit at <b>1112 Jackson Avenue, Detroit Lakes</b> a fine supply of Minnesota-grown flower, live rosin &amp; edibles, payable to the bearer of a valid I.D., age twenty-one &amp; over, <b>Monday through Saturday, eleven till seven.</b></p>
+      <div class="cert-ctas"><a href="#menu" class="btn btn-ox">View the Menu</a><a href="#visit" class="btn btn-line">Plan a Visit</a></div>
+     </div>
+     <div class="rosette r" id="ros-r"><div class="num">21<small>&amp; OVER</small></div></div>
+    </div>
+    <div class="cert-foot">
+     <div class="serial">Nº BO 001112 MN</div>
+     <div class="sigs"><div class="sig"><i>Blue Ox Co.</i><span>Proprietor</span></div><div class="sig"><i>The Counter</i><span>Keeper of the Goods</span></div></div>
+     <div class="serial r">Nº BO 001112 MN</div>
+    </div>
+    <div class="micro" id="micro2"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="bell">
+ <div class="wrap">
+  <svg aria-hidden="true"><use href="#bellicon"/></svg>
+  <div><h3>Please Ring the Bell</h3><p>Someone will be with you shortly. Your patience is kindly appreciated.</p></div>
+  <div class="info"><div class="k">Hours</div><div class="v">Mon – Sat · 11 – 7</div></div>
+  <div class="info"><div class="k">Sunday</div><div class="v">Closed</div></div>
+  <div class="info"><div class="k">Telephone</div><div class="v"><a href="tel:+12189979859" style="text-decoration:none">(218) 997-9859</a></div></div>
+ </div>
+</div>
+
+<section id="notes" class="wall">
+ <div class="wrap">
+  <div class="head"><span class="eyebrow">Choose your denomination</span><h2 class="h2">The Goods</h2><svg class="flour" aria-hidden="true"><use href="#flour"/></svg><p class="lede">Every note is redeemable at our counter. Pick one and we'll take you to that shelf of the menu.</p></div>
+  <div class="notes" id="noteGrid"></div>
+ </div>
+</section>
+
+<section id="menu">
+ <div class="wrap">
+  <div class="head"><span class="eyebrow">Current issue</span><h2 class="h2">The Menu</h2><svg class="flour" aria-hidden="true"><use href="#flour"/></svg></div>
+  <div class="chips" id="chips">
+   <button class="chip on" data-f="all">All Cannabis</button><button class="chip" data-f="flower">Flower</button><button class="chip" data-f="rosin">Live Rosin</button><button class="chip" data-f="preroll">Pre-Rolls</button><button class="chip" data-f="vape">Vapes</button><button class="chip" data-f="edible">Edibles</button><button class="chip" data-f="hemp">Hemp Drinks</button><button class="chip" data-f="gear">Accessories</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button class="btn btn-line more" id="more" type="button" hidden>Show more</button>
+  <p class="menu-note">Real menu snapshot from <span id="pulled"></span>. Prices include tax. <a id="shopLink" target="_blank" rel="noopener" style="color:var(--ox)">Reserve on our live menu ↗</a>, then pay and show ID at pickup.</p>
+ </div>
+</section>
+
+<section id="growers" class="wall">
+ <div class="wrap">
+  <div class="head"><span class="eyebrow">Under seal</span><h2 class="h2">Certified Growers</h2><svg class="flour" aria-hidden="true"><use href="#flour"/></svg><p class="lede">Every grower on our shelf is a Minnesota outfit we know by name.</p></div>
+  <div class="gs">
+   <div class="g reveal"><div class="in"><div class="seal" data-seal><div class="logo"><img src="../assets/logos/northern-cultivators-logo.webp" alt="Northern Cultivators"></div></div><span class="where">Otter Tail County, MN</span><h3>Northern Cultivators</h3><p>A craft grower and hash maker right next door. On our shelves: live rosin, live rosin disposables and gummies.</p></div></div>
+   <div class="g reveal"><div class="in"><div class="seal" data-seal><div class="logo"><img src="../assets/logos/trailhead-logo.webp" alt="Trailhead Cannabis Company"></div></div><span class="where">Brainerd, MN</span><h3>Trailhead</h3><p>Family-owned, grown and made under one roof. On our shelves: jarred flower, Trail Joints and solventless vapes.</p></div></div>
+   <div class="g reveal"><div class="in"><div class="seal" data-seal><div class="logo dark"><img src="../assets/logos/nativecare-logo.webp" alt="NativeCare"></div></div><span class="where">Red Lake Nation</span><h3>NativeCare</h3><p>Grown on Red Lake Nation sovereign land. On our shelves: Black Haze, Cap Junky, Hella Jelly and the Flower IX line.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="rules">
+ <div class="wrap">
+  <div class="sign reveal">
+   <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+   <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
+   <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
+   <h2>House Rules</h2>
+   <p class="sub">Posted by order of the <b>proprietor</b></p>
+   <div class="rules">
+    <div class="rule"><h4><em>I</em>Twenty-one &amp; over</h4><p>Bring a valid government photo ID. We check every guest, every visit.</p></div>
+    <div class="rule"><h4><em>II</em>Mind the daily limits</h4><p>Minnesota allows 2 oz of flower, 8 g of concentrate and 800 mg of edible THC per day. We'll keep you within them.</p></div>
+    <div class="rule"><h4><em>III</em>Ring for service</h4><p>Ring the bell at the door and someone will be right with you. First visit? Just ask, that's what we're here for.</p></div>
+    <div class="rule"><h4><em>IV</em>Prices include tax</h4><p>What's on the tag is what you pay. Reserve online or shop the counter.</p></div>
+    <div class="rule"><h4><em>V</em>Consume at home</h4><p>Private residences or licensed venues only. Not in vehicles, public spaces or on the water.</p></div>
+    <div class="rule"><h4><em>VI</em>Growing your own?</h4><p>Adults 21+ may grow at home. Sun Dog Hydroponics, attached to our shop, has lights, tents and nutrients.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="visit" class="wall">
+ <div class="wrap">
+  <div class="head"><span class="eyebrow">Pay us a call</span><h2 class="h2">Visit the Counter</h2><svg class="flour" aria-hidden="true"><use href="#flour"/></svg></div>
+  <div class="visit">
+   <div class="ledger reveal"><div class="in">
+    <h3>Hours of Business</h3>
+    <table><tr><td>Monday – Saturday</td><td>11 AM – 7 PM</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table>
+    <div class="addr">1112 Jackson Ave<br>Detroit Lakes, MN 56501<br><a href="tel:+12189979859">(218) 997-9859</a> · <a href="mailto:blueoxthc@gmail.com">blueoxthc@gmail.com</a></div>
+    <p class="sm">Attached to Sun Dog Hydroponics. Valid 21+ photo ID required.</p>
+    <div class="ctas"><a class="btn btn-ox" id="dir" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-line" href="tel:+12189979859">Call</a></div>
+   </div></div>
+   <div class="map reveal"><iframe src="https://www.google.com/maps?q=1112+Jackson+Ave,+Detroit+Lakes,+MN+56501&amp;output=embed" loading="lazy" title="Map: Blue Ox Cannabis Company, 1112 Jackson Ave, Detroit Lakes" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+ </div>
+</section>
+
+<section class="club">
+ <div class="wrap">
+  <span class="eyebrow" style="color:#e9c46a">Members of record</span>
+  <h2 class="h2">Sign the Ledger</h2>
+  <p>New arrivals, grower drops and the occasional deal, sent now and then. Never more than we'd want to read ourselves.</p>
+  <form id="club"><input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn btn-gold" type="submit">Sign Me Up</button></form>
+  <div class="ok" id="clubOk" aria-live="polite"></div>
+ </div>
+</section>
+</main>
+
+<div class="bar"><div class="wrap"><b>Blue Ox Cannabis Company</b><span>Mon – Sat 11 AM – 7 PM · Sun Closed</span><span>Adults 21+ Only</span></div></div>
+<div class="legal"><div class="wrap">
+ <strong>Warning:</strong> Cannabis products are not for use by anyone under the age of 21. Cannabis use may cause drowsiness, affect focus, reaction time, and decision-making. These products are not evaluated or approved by the FDA. Pregnant people should avoid cannabis due to the risk of low birth weight, premature birth, stillbirth, and harm to fetal brain development.<br>
+ Keep out of reach of children and pets. Do not drive under the influence. Do not transport across state lines.<br>
+ 1112 Jackson Ave, Detroit Lakes, MN 56501 · Minnesota OCM license MICRO-L24-000333-01-AUR · Demo concept. The certificate is an original design, not currency. Product and grower photos belong to their brands.
+</div></div>
+
+<script src="../assets/menu.js"></script>
+<script>
+(function(){
+ const S=window.BLUEOX_STORE, M=window.BLUEOX_MENU, $=id=>document.getElementById(id);
+ const NS='http://www.w3.org/2000/svg';
+
+ /* ---------- guilloché generators ---------- */
+ // spirograph rosette: layered hypotrochoids
+ function rosetteSVG(size,opt){
+  opt=Object.assign({color:'#d98c1f',layers:[[96,0.29,0.62],[88,0.23,0.72],[80,0.17,0.78]],petals:[18,24,30],sw:.55},opt||{});
+  const c=size/2; let paths='';
+  opt.layers.forEach((L,li)=>{
+   const [Rpct,rr,dd]=L, R=c*Rpct/100, k=opt.petals[li%opt.petals.length];
+   // epitrochoid-like ring with k lobes
+   for(let pass=0;pass<2;pass++){
+    let d='';const steps=k*48, amp=R*rr, base=R-amp, ph=pass*Math.PI/k;
+    for(let i=0;i<=steps;i++){
+     const t=i/steps*Math.PI*2;
+     const rad=base+amp*Math.cos(k*t+ph)*dd+amp*(1-dd)*Math.cos(2*k*t);
+     d+=(i?'L':'M')+(c+rad*Math.cos(t)).toFixed(2)+' '+(c+rad*Math.sin(t)).toFixed(2);
+    }
+    paths+=`<path d="${d}Z" fill="none" stroke="${opt.color}" stroke-width="${opt.sw}" opacity="${pass?0.7:1}"/>`;
+   }
+  });
+  // fine spirograph core
+  let d='';const R=c*0.62,r=c*0.62*0.27,e=c*0.62*0.9;
+  for(let i=0;i<=2400;i++){const t=i/2400*Math.PI*2*10;
+   const x=(R-r)*Math.cos(t)+e*Math.cos((R-r)/r*t)*0.5, y=(R-r)*Math.sin(t)-e*Math.sin((R-r)/r*t)*0.5;
+   d+=(i?'L':'M')+(c+x*0.62).toFixed(2)+' '+(c+y*0.62).toFixed(2);}
+  paths+=`<path d="${d}" fill="none" stroke="${opt.color}" stroke-width="${opt.sw*0.8}" opacity=".75"/>`;
+  paths+=`<circle cx="${c}" cy="${c}" r="${c*0.985}" fill="none" stroke="${opt.color}" stroke-width="1.2"/><circle cx="${c}" cy="${c}" r="${c*0.94}" fill="none" stroke="${opt.color}" stroke-width=".6" stroke-dasharray="1 3"/>`;
+  return `<svg xmlns="${NS}" viewBox="0 0 ${size} ${size}">${paths}</svg>`;
+ }
+ // interlaced sine waves for bands and fields
+ function waveSVG(w,h,lines,amp,color,sw,period){
+  let p='';
+  for(let j=0;j<lines;j++){
+   const off=(j/lines)*Math.PI*2, y0=h/2;let d='';
+   for(let x=0;x<=w;x+=2){const y=y0+Math.sin(x/w*Math.PI*2*period+off)*amp*Math.cos(j*.9)+Math.sin(x/w*Math.PI*4*period-off)*amp*.35;
+    d+=(x?'L':'M')+x+' '+y.toFixed(2);}
+   p+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}"/>`;
+  }
+  return 'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="${NS}" width="${w}" height="${h}">${p}</svg>`)+'")';
+ }
+ const root=document.documentElement.style;
+ root.setProperty('--wave-band',waveSVG(180,14,6,5,'#d98c1f',.6,2));
+ root.setProperty('--wave-field',waveSVG(300,90,14,30,'#c27a17',.5,1));
+ root.setProperty('--wave-wall',waveSVG(520,60,5,18,'#ffffff',.6,1));
+ root.setProperty('--wave-ox',waveSVG(300,90,12,30,'#e9c46a',.5,1));
+
+ $('ros-l').insertAdjacentHTML('afterbegin',rosetteSVG(300));
+ $('ros-r').insertAdjacentHTML('afterbegin',rosetteSVG(300,{petals:[20,28,36],color:'#c27a17'}));
+ document.querySelectorAll('[data-seal]').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',rosetteSVG(200,{petals:[[14,20,26],[16,22,28],[18,24,30]][i%3],sw:.5,layers:[[98,.18,.7],[86,.16,.8]]})));
+
+ const microTxt=' BLUE OX CANNABIS COMPANY · DETROIT LAKES · MINNESOTA · CERTIFIED GROWN ·';
+ $('micro').textContent=microTxt.repeat(8);
+ $('micro2').textContent=(' TWENTY-ONE & OVER · VALID I.D. REQUIRED · 1112 JACKSON AVENUE ·').repeat(8);
+
+ /* ---------- links ---------- */
+ $('shopLink').href=S.shop; $('dir').href=S.maps;
+ $('pulled').textContent=new Date(S.pulled+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+
+ /* ---------- denominations ---------- */
+ const CATS=[['flower','Flower','',''],['rosin','Live Rosin','blue',''],['preroll','Pre-Rolls','',''],['vape','Vapes','blue',''],['edible','Edibles','',''],['hemp','Hemp Drinks','blue',''],['gear','The Bar Cart','ox','Pipes, papers & glass'],['all','All Cannabis','','Every note at once']];
+ const CN=['flower','rosin','preroll','vape','edible'];
+ const count=c=>c==='all'?M.filter(i=>CN.includes(i.c)).length:M.filter(i=>i.c===c).length;
+ $('noteGrid').innerHTML=CATS.map(([k,l,cls,sub])=>{const n=count(k);
+  return `<button class="note reveal ${cls}" data-f="${k}" type="button"><span class="in"><span class="c tl">${n}</span><span class="c tr">${n}</span><span class="c bl">${n}</span><span class="c br">${n}</span><span class="mini">${rosetteSVG(120,{petals:[10,14,18],sw:.6,layers:[[96,.24,.7],[78,.2,.8]],color:cls==='ox'?'#e9c46a':'#d98c1f'})}</span><h3>${l}</h3><small>${sub||(n+' on the shelf')}</small></span></button>`}).join('');
+
+ /* ---------- menu ---------- */
+ const money=p=>'$'+(p%1?p.toFixed(2):p);
+ const DARK=/nativecare-logo|classified/;
+ const CANN=['flower','rosin','preroll','vape','edible'];
+ let filter='all',limit=12;
+ function card(i){
+  const ph=i.img?`<img loading="lazy" src="../${i.img}" alt="${(i.b?i.b+' ':'')+i.n}">`:`<span class="none">Blue Ox</span>`;
+  const cls=i.kind==='logo'?'logo'+(DARK.test(i.img||'')?' dark':''):'';
+  const s=[i.s,i.thc].filter(Boolean).join(' · ');
+  return `<article class="prod"><div class="ph ${cls}">${ph}</div><div class="body"><div class="br">${i.b||'&nbsp;'}</div><h3>${i.n}</h3>${s?`<div class="s">${s}</div>`:''}<div class="row"><span class="price">${money(i.p)}${i.size?`<small> /${i.size}</small>`:''}</span><a class="go" href="${S.shop}" target="_blank" rel="noopener">Reserve ↗</a></div></div></article>`;
+ }
+ function render(){
+  const list=M.filter(i=>filter==='all'?CANN.includes(i.c):i.c===filter).slice().sort((a,b)=>(a.kind!=='photo')-(b.kind!=='photo'));
+  $('grid').innerHTML=list.slice(0,limit).map(card).join('');
+  $('more').hidden=list.length<=limit;$('more').textContent=`Show all ${list.length}`;
+  document.querySelectorAll('#chips .chip').forEach(t=>t.classList.toggle('on',t.dataset.f===filter));
+ }
+ $('chips').addEventListener('click',e=>{const t=e.target.closest('.chip');if(!t)return;filter=t.dataset.f;limit=12;render()});
+ $('more').addEventListener('click',()=>{limit=999;render()});
+ $('noteGrid').addEventListener('click',e=>{const t=e.target.closest('.note');if(!t)return;filter=t.dataset.f;limit=12;render();$('menu').scrollIntoView({behavior:'smooth'})});
+ render();
+
+ /* ---------- misc ---------- */
+ $('toggle').onclick=()=>{const o=$('links').classList.toggle('open');$('toggle').setAttribute('aria-expanded',o)};
+ document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('links').classList.remove('open'));
+ $('club').addEventListener('submit',e=>{e.preventDefault();$('clubOk').textContent='Entered in the ledger. (Demo only, nothing was sent.)';e.target.reset()});
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in-view');io.unobserve(en.target)}}),{threshold:.12}):null;
+ document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in-view'));
+ const gate=$('gate');
+ try{if(localStorage.getItem('bo_age_ok')==='1')gate.classList.add('hidden')}catch(e){}
+ $('yes').onclick=()=>{try{localStorage.setItem('bo_age_ok','1')}catch(e){}gate.classList.add('hidden')};
+})();
+</script>
+</body>
+</html>
