@@ -95,7 +95,7 @@ nav.links a:hover{color:var(--ox);border-color:var(--gold)}
 /* ===== ring the bell band ===== */
 .bell{background:var(--parch);background-image:radial-gradient(ellipse at 20% 30%,rgba(255,255,255,.35),transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(140,80,20,.18),transparent 55%);border-top:3px double var(--brass);border-bottom:3px double var(--brass)}
 .bell .wrap{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:34px;align-items:center;padding-top:22px;padding-bottom:22px}
-.bell svg{width:46px;height:52px}
+.bell svg{width:46px;height:52px;display:block}
 .bell h3{font-family:Rye,serif;font-weight:400;font-size:22px;line-height:1.15}
 .bell p{font-family:"IM Fell English",serif;font-style:italic;color:var(--ink2);font-size:15px}
 .bell .k{font-family:"IM Fell English SC",serif;letter-spacing:.2em;font-size:12px;color:var(--ox)}
@@ -107,6 +107,7 @@ section{padding:84px 0}
 .eyebrow{font-family:"IM Fell English SC",serif;letter-spacing:.36em;font-size:13px;color:var(--ox)}
 .h2{font-family:Sancreek,serif;font-weight:400;font-size:clamp(40px,5.4vw,64px);line-height:1;margin:6px 0 4px;text-shadow:2px 2px 0 var(--ox)}
 .flour{width:300px;height:26px;margin:8px auto 0;display:block;color:var(--ink2)}
+.divider .fl{margin:0}
 .lede{max-width:40em;margin:12px auto 0;color:var(--ink2);font-size:17px}
 
 /* ===== denominations ===== */
@@ -233,6 +234,165 @@ section{padding:84px 0}
 .reveal.in-view{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
+
+/* ===================== EMBELLISHMENTS ===================== */
+:root{
+ --gilt2:linear-gradient(90deg,#6f5019 0px,#b8913a 40px,#f6e2a0 70px,#fff6cf 82px,#d9b25a 100px,#8a6420 150px,#c9a24a 200px,#f3dc8c 240px,#b8913a 290px,#7a5a1e 340px,#6f5019 400px);
+ --grime:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .14 0 0 0 0 .04 0 0 0 -2.2 1.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ --cracks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='.018' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .13 0 0 0 0 .03 0 0 0 -9 1.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+}
+@keyframes shimmer{to{background-position:400px 0}}
+@keyframes sweep{0%,55%{background-position:160% 0}100%{background-position:-60% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes ring{0%,82%,100%{transform:rotate(0)}85%{transform:rotate(16deg)}88%{transform:rotate(-13deg)}91%{transform:rotate(9deg)}94%{transform:rotate(-5deg)}97%{transform:rotate(2deg)}}
+@keyframes ringnow{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}35%{transform:rotate(-15deg)}55%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}}
+@keyframes stamp{0%{opacity:0;transform:scale(1.35) rotate(-6deg)}65%{opacity:1;transform:scale(.96) rotate(.6deg)}100%{opacity:1;transform:none}}
+@keyframes press{0%{opacity:0;transform:scale(1.9) rotate(-25deg)}60%{opacity:1;transform:scale(.92) rotate(4deg)}80%{transform:scale(1.04) rotate(-2deg)}100%{opacity:1;transform:none}}
+@keyframes ding{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}25%{opacity:1;transform:translate(-50%,-14px) scale(1.05)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-30px)}}
+
+/* gilt text */
+.gild{background:var(--gilt2);background-size:400px 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.1px #3a2708;animation:shimmer 7s linear infinite}
+
+/* --- the gilt frame around the certificate --- */
+.hero{padding:70px 0 120px;overflow:hidden}
+.frame{isolation:isolate;position:relative;padding:22px;background:var(--gilt2);background-size:400px 100%;animation:shimmer 14s linear infinite;
+ box-shadow:inset 0 0 0 1px #4a3410,inset 3px 3px 0 rgba(255,244,200,.85),inset -3px -3px 0 rgba(60,38,8,.7),inset 0 0 0 9px rgba(0,0,0,.0),0 40px 70px -30px rgba(15,25,45,.65),0 0 0 1px #3a2708}
+.frame::before{content:"";position:absolute;inset:0;background-image:var(--grime),var(--cracks);background-size:220px,300px;mix-blend-mode:multiply;opacity:.75;pointer-events:none}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,250,225,.9) 50%,transparent 58%);background-size:260% 100%;animation:sweep 8s ease-in-out infinite;mix-blend-mode:overlay;pointer-events:none}
+.frame .bevel{position:absolute;inset:9px;border:1px solid rgba(60,38,8,.7);box-shadow:inset 1px 1px 0 rgba(255,244,200,.7),1px 1px 0 rgba(255,244,200,.6);pointer-events:none;z-index:1}
+.frame .cert{position:relative;z-index:2;box-shadow:0 0 0 1px #5a4214,0 2px 6px rgba(0,0,0,.35) inset}
+.acan{position:absolute;width:132px;height:132px;z-index:4;filter:drop-shadow(2px 3px 2px rgba(30,20,5,.45));pointer-events:none}
+.acan.tl{top:-30px;left:-30px}.acan.tr{top:-30px;right:-30px;transform:scaleX(-1)}
+.acan.bl{bottom:-30px;left:-30px;transform:scaleY(-1)}.acan.br{bottom:-30px;right:-30px;transform:scale(-1)}
+.cartouche{position:absolute;top:-46px;left:50%;transform:translateX(-50%);width:260px;height:84px;z-index:4;filter:drop-shadow(2px 3px 2px rgba(30,20,5,.45))}
+.cartouche.bot{top:auto;bottom:-40px;transform:translateX(-50%) scaleY(-1);width:200px;height:64px}
+.sideribbon{position:absolute;top:50%;width:64px;height:150px;z-index:3;transform:translateY(-50%);filter:drop-shadow(2px 3px 2px rgba(30,20,5,.4))}
+.sideribbon.l{left:-40px}.sideribbon.r{right:-40px;transform:translateY(-50%) scaleX(-1)}
+.wax{position:absolute;right:64px;bottom:-62px;width:132px;height:156px;z-index:5;animation:press .9s cubic-bezier(.2,.9,.3,1.2) .5s backwards;filter:drop-shadow(3px 5px 4px rgba(30,10,5,.5))}
+.wax svg{width:100%;height:100%}
+.cert-c h1{text-shadow:none}
+.cert-c h1 .big,.cert-c h1 .big .gild{font-size:1em;font-family:Sancreek,serif;letter-spacing:.01em;margin:0;text-shadow:none}
+.cert-c h1 .big .gild{display:inline}
+.cert-c h1 .big{display:block;filter:drop-shadow(3px 3px 0 var(--ox)) drop-shadow(1px 1px 0 #2a0b08)}
+.rosette>svg{animation:spin 120s linear infinite}
+.rosette.r>svg{animation-name:spinr}
+
+/* --- gilt rules on bell band --- */
+.bell{position:relative;border:0}
+.bell::before,.bell::after{content:"";position:absolute;left:0;right:0;height:7px;background:var(--gilt2);background-size:400px 100%;animation:shimmer 10s linear infinite;box-shadow:inset 0 1px 0 rgba(255,244,200,.8),inset 0 -1px 0 rgba(60,38,8,.7)}
+.bell::before{top:0}.bell::after{bottom:0}
+.bell .bellbox{position:relative;cursor:pointer;background:none;border:0;padding:0}
+.bell .bellbox svg{transform-origin:50% 6%;animation:ring 7s ease-in-out infinite}
+.bell .bellbox.now svg{animation:ringnow .9s ease-in-out}
+.bell .dingtxt{position:absolute;left:50%;top:-8px;font-family:Sancreek,serif;font-size:20px;color:var(--ox);pointer-events:none;opacity:0;white-space:nowrap}
+.bell .bellbox.now .dingtxt{animation:ding 1.1s ease-out}
+
+/* --- section heads: ribbon eyebrows --- */
+.head{position:relative;z-index:1}
+.head .eyebrow{display:inline-block;background:var(--ox);color:var(--cream);padding:7px 26px;position:relative;font-size:12px;letter-spacing:.32em;box-shadow:inset 0 0 0 1px #4e1411,inset 0 0 0 3px var(--ox),inset 0 0 0 4px rgba(233,196,106,.7)}
+.head .eyebrow::before,.head .eyebrow::after{content:"";position:absolute;top:6px;width:24px;height:100%;background:#4e1411;z-index:-1}
+.head .eyebrow::before{left:-16px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}
+.head .eyebrow::after{right:-16px;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
+.h2{filter:drop-shadow(0 0 0 transparent)}
+.flour{color:#9a7426}
+
+/* --- ornate dividers --- */
+.divider{position:relative;z-index:6;height:0;display:flex;align-items:center;max-width:1240px;margin:0 auto;padding:0 20px}
+.divider .ln{flex:1;height:8px;background:var(--gilt2);background-size:400px 100%;animation:shimmer 12s linear infinite;box-shadow:inset 0 1px 0 rgba(255,244,200,.85),inset 0 -1px 0 rgba(60,38,8,.7),0 3px 6px rgba(20,20,30,.25);position:relative}
+.divider .ln::after{content:"";position:absolute;top:50%;width:14px;height:14px;background:var(--ox);transform:translateY(-50%) rotate(45deg);box-shadow:0 0 0 2px #e9c46a}
+.divider .ln.a::after{left:-4px}.divider .ln.b::after{right:-4px}
+.divider .fl{width:120px;height:34px;flex:none;color:#7a5a1e}
+.divider .fl.b{transform:scaleX(-1)}
+.divider .med{flex:none;width:104px;height:104px;border-radius:50%;background:var(--paper);position:relative;display:grid;place-items:center;
+ box-shadow:0 0 0 3px #3a2708,0 0 0 9px #c9a24a,0 0 0 10px #3a2708,0 8px 18px rgba(20,20,30,.4)}
+.divider .med svg.r{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);animation:spin 80s linear infinite}
+.divider .med .gem{position:relative;width:26px;height:26px;background:radial-gradient(circle at 35% 30%,#c4483a,#6e1e1a 60%,#3e100d);transform:rotate(45deg);box-shadow:0 0 0 3px var(--paper),0 0 0 5px #b8913a}
+
+/* --- watermark rosettes on the blue wall --- */
+.wall{overflow:hidden}
+.wm{position:absolute;pointer-events:none;opacity:.22;animation:spin 200s linear infinite}
+.wm svg{width:100%;height:100%}
+
+/* --- corners on framed cards --- */
+.g .in,.ledger .in{position:relative}
+.cn{position:absolute;width:46px;height:46px;color:#b8913a;pointer-events:none}
+.cn.tl{top:4px;left:4px}.cn.tr{top:4px;right:4px;transform:scaleX(-1)}.cn.bl{bottom:4px;left:4px;transform:scaleY(-1)}.cn.br{bottom:4px;right:4px;transform:scale(-1)}
+.seal>svg{animation:spin 90s linear infinite}
+.g:hover .seal>svg{animation-duration:12s}
+.g .in{padding-top:34px}
+.g h3,.ledger h3{background:none}
+
+/* menu panel ornaments */
+#menu .acan{width:110px;height:110px;top:22px;filter:none;opacity:.9}
+#menu .acan.tl{left:22px}#menu .acan.tr{right:22px;left:auto}
+
+/* gold chips: a small diamond marker */
+.chip::before{content:"";display:inline-block;width:6px;height:6px;margin-right:9px;vertical-align:2px;background:currentColor;transform:rotate(45deg);opacity:.7}
+
+/* --- tilt + glare + stamp --- */
+.tilt{transition:transform .25s ease,box-shadow .25s ease;transform-style:preserve-3d;will-change:transform}
+.note::after,.g::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,250,225,.6),transparent 45%);mix-blend-mode:soft-light}
+.g{position:relative}
+.note:hover::after,.g:hover::after{opacity:1}
+.note:hover{transform:none}
+.note .mini svg{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.note:hover .mini svg{transform:rotate(120deg)}
+.note.reveal{transform:none;transition:none}
+.note.reveal.in-view{animation:stamp .55s cubic-bezier(.2,.9,.3,1.25) var(--d,0s) backwards}
+.note .in{box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px rgba(217,140,31,.45)}
+.note.ox .in{box-shadow:inset 0 0 0 4px var(--ox),inset 0 0 0 5px rgba(233,196,106,.5)}
+
+/* club gilt heading */
+.club .h2{color:transparent;text-shadow:none;filter:drop-shadow(2px 2px 0 #2a0b08)}
+.club .head .eyebrow{background:#e9c46a;color:var(--ox)}
+
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important}
+ .tilt{transition:none}
+}
+@media (max-width:760px){
+ .hero{padding:52px 0 100px}
+ .frame{padding:13px}
+ .frame .bevel{inset:5px}
+ .acan{width:76px;height:76px}
+ .acan.tl{top:-18px;left:-18px}.acan.tr{top:-18px;right:-18px}.acan.bl{bottom:-18px;left:-18px}.acan.br{bottom:-18px;right:-18px}
+ .cartouche{width:180px;height:58px;top:-32px}
+ .cartouche.bot{display:none}
+ .sideribbon{display:none}
+ .wax{width:92px;height:110px;right:22px;bottom:-50px}
+ .divider .fl{display:none}
+ .divider .med{width:76px;height:76px}
+ #menu .acan{display:none}
+}
+
+
+/* gilt-framed signs */
+.sframe .sign{position:relative;z-index:2;max-width:none;box-shadow:inset 0 0 0 8px var(--sky),inset 0 0 0 10px var(--ox),inset 0 0 0 13px var(--sky),inset 0 0 0 14px #9a7426;background-image:linear-gradient(180deg,#bfdbef,#a3c8e3)}
+.sframe .sign .corner{color:#9a7426}
+.sframe{box-shadow:inset 0 0 0 1px #4a3410,inset 3px 3px 0 rgba(255,244,200,.85),inset -3px -3px 0 rgba(60,38,8,.7),0 34px 60px -28px rgba(15,25,45,.6),0 0 0 1px #3a2708}
+.gatebox{max-width:540px;width:100%}
+.gate .sign{max-width:none;padding:56px 36px 36px}
+.gframe .sideribbon{display:none}
+.gframe .acan{width:96px;height:96px}
+.gframe .acan.tl{top:-22px;left:-22px}.gframe .acan.tr{top:-22px;right:-22px}.gframe .acan.bl{bottom:-22px;left:-22px}.gframe .acan.br{bottom:-22px;right:-22px}
+.gframe .cartouche{width:200px;height:64px;top:-38px}
+#rules{padding-top:110px}
+
+
+.gframe::after{display:none}
+.gframe::before{mix-blend-mode:normal;opacity:.3}
+@media (max-width:760px){
+ .cert-foot{grid-template-columns:1fr}
+ .cert-foot .serial{text-align:center}
+ .cert-foot .serial.r{display:none}
+ .sig{min-width:0;flex:1}
+ .sig span{font-size:9.5px;letter-spacing:.12em}
+ .prod .row{flex-direction:column;align-items:flex-start;gap:6px}
+ .prod .price{font-size:19px}
+ .prod .go{font-size:12px}
+}
+
 /* responsive */
 @media (max-width:1000px){
  .cert-grid{grid-template-columns:150px 1fr 150px;gap:16px}
@@ -259,7 +419,7 @@ section{padding:84px 0}
  .sign{padding:52px 28px 36px}
  .sign .corner{width:56px;height:56px}
  .bell .wrap{grid-template-columns:repeat(3,1fr);gap:14px 12px}
- .bell svg{grid-column:1;justify-self:center}
+ .bell .bellbox{grid-column:1;justify-self:center}
  .bell .wrap>div:nth-child(2){grid-column:2/4}
  .bell h3{font-size:19px}
  .bell .v{font-size:13px;white-space:nowrap}
@@ -267,6 +427,7 @@ section{padding:84px 0}
  .club input{min-width:0;width:100%}
  section{padding:64px 0}
 }
+@media (max-width:760px){.cert-foot{grid-template-columns:1fr}.cert-foot .sigs{grid-column:auto;order:0}}
 </style>
 </head>
 <body>
@@ -274,6 +435,45 @@ section{padding:84px 0}
 <!-- reusable ornaments -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
+
+  <linearGradient id="giltg" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#6f5019"/><stop offset=".25" stop-color="#d4ad5b"/><stop offset=".42" stop-color="#fff1b8"/><stop offset=".6" stop-color="#b8913a"/><stop offset=".8" stop-color="#e9c46a"/><stop offset="1" stop-color="#6f5019"/>
+  </linearGradient>
+  <symbol id="acanthus" viewBox="0 0 150 150">
+   <g fill="url(#giltg)" stroke="#3a2708" stroke-width="1.3" stroke-linejoin="round">
+    <path d="M18 146 C10 100 12 62 32 38 C52 14 92 8 138 12 L138 21 C98 19 62 25 44 45 C26 65 24 100 27 146 Z"/>
+    <path d="M118 9 C140 2 152 20 144 33 C137 44 119 42 119 31 C119 24 128 22 131 28 C127 27 126 32 129 33 C135 34 139 25 133 19 C127 13 116 16 111 23 Z"/>
+    <path d="M9 118 C2 140 20 152 33 144 C44 137 42 119 31 119 C24 119 22 128 28 131 C27 127 32 126 33 129 C34 135 25 139 19 133 C13 127 16 116 23 111 Z"/>
+    <path d="M36 42 C40 20 64 12 82 22 C66 24 56 31 50 46 C46 42 40 40 36 42Z"/>
+    <path d="M42 36 C20 40 12 64 22 82 C24 66 31 56 46 50 C42 46 40 40 42 36Z"/>
+    <path d="M62 30 C74 36 88 32 100 22 C86 21 74 23 62 30Z"/>
+    <path d="M30 62 C36 74 32 88 22 100 C21 86 23 74 30 62Z"/>
+    <path d="M86 18 C94 26 106 26 116 20 C106 14 96 14 86 18Z"/>
+    <path d="M18 86 C26 94 26 106 20 116 C14 106 14 96 18 86Z"/>
+    <circle cx="46" cy="46" r="11"/>
+   </g>
+   <circle cx="46" cy="46" r="5.5" fill="#6e1e1a" stroke="#3a2708"/>
+   <circle cx="44.5" cy="44.5" r="1.8" fill="#e8907f"/>
+  </symbol>
+  <symbol id="cartouche" viewBox="0 0 260 84">
+   <g id="cartL" fill="url(#giltg)" stroke="#3a2708" stroke-width="1.3" stroke-linejoin="round">
+    <path d="M104 50 C88 24 54 16 40 34 C30 48 46 62 58 54 C66 48 58 38 50 44 C52 38 60 40 58 48 C54 56 40 52 42 42 C46 30 66 30 80 52 Z"/>
+    <path d="M42 36 C26 40 12 52 4 70 L12 72 C20 58 30 48 44 44Z"/>
+    <path d="M96 60 C80 62 66 70 58 82 C74 80 88 74 100 66Z"/>
+   </g>
+   <use href="#cartL" transform="translate(260 0) scale(-1 1)"/>
+   <g fill="url(#giltg)" stroke="#3a2708" stroke-width="1.3">
+    <path d="M130 2 C144 18 160 24 160 46 C160 62 146 74 130 82 C114 74 100 62 100 46 C100 24 116 18 130 2Z"/>
+   </g>
+   <path d="M130 22 L140 46 L130 70 L120 46Z" fill="#6e1e1a" stroke="#3a2708"/>
+   <circle cx="130" cy="46" r="3" fill="#f3dc8c"/>
+  </symbol>
+  <symbol id="sideribbon" viewBox="0 0 64 150">
+   <path d="M30 0 L64 10 L64 140 L30 150 Z" fill="#5a1611"/>
+   <path d="M0 18 L44 6 L44 144 L0 132 L12 75 Z" fill="#6e1e1a" stroke="#3e100d"/>
+   <path d="M4 26 L40 16 M4 124 L40 134" stroke="#e9c46a" stroke-width="1.2" opacity=".7"/>
+   <path d="M18 40 C26 60 26 90 18 110" stroke="#9c3a2e" stroke-width="3" fill="none" opacity=".6"/>
+  </symbol>
   <symbol id="flour" viewBox="0 0 300 26">
    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
     <path d="M10 13 H112"/><path d="M188 13 H290"/>
@@ -318,8 +518,13 @@ section{padding:84px 0}
 </svg>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
- <div class="sign">
-  <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+ <div class="gatebox"><div class="frame sframe gframe">
+   <span class="bevel" aria-hidden="true"></span>
+   <svg class="acan tl" aria-hidden="true"><use href="#acanthus"/></svg><svg class="acan tr" aria-hidden="true"><use href="#acanthus"/></svg>
+   <svg class="acan bl" aria-hidden="true"><use href="#acanthus"/></svg><svg class="acan br" aria-hidden="true"><use href="#acanthus"/></svg>
+   <svg class="cartouche" aria-hidden="true"><use href="#cartouche"/></svg>
+   <svg class="sideribbon l" aria-hidden="true"><use href="#sideribbon"/></svg><svg class="sideribbon r" aria-hidden="true"><use href="#sideribbon"/></svg>
+  <div class="sign">
   <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
   <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
   <h2 id="gate-title">Adults Only</h2>
@@ -327,7 +532,7 @@ section{padding:84px 0}
   <p class="under">No persons<br>under <b>21</b><br>allowed</p>
   <div class="btns"><button class="btn btn-ox" id="yes" type="button">I'm 21 or older · Enter</button><a class="btn btn-line" href="https://www.google.com">Leave</a></div>
   <p class="fine">Valid photo ID is checked at the counter.</p>
- </div>
+ </div></div></div>
 </div>
 
 <div class="demo-bar">Design concept · The Gold Certificate · <a href="../index.html">see all concepts</a></div>
@@ -343,6 +548,14 @@ section{padding:84px 0}
 <main>
 <section class="hero wall">
  <div class="wrap">
+  <div class="frame">
+   <span class="bevel" aria-hidden="true"></span>
+   <svg class="acan tl" aria-hidden="true"><use href="#acanthus"/></svg><svg class="acan tr" aria-hidden="true"><use href="#acanthus"/></svg>
+   <svg class="acan bl" aria-hidden="true"><use href="#acanthus"/></svg><svg class="acan br" aria-hidden="true"><use href="#acanthus"/></svg>
+   <svg class="cartouche" aria-hidden="true"><use href="#cartouche"/></svg>
+   <svg class="cartouche bot" aria-hidden="true"><use href="#cartouche"/></svg>
+   <svg class="sideribbon l" aria-hidden="true"><use href="#sideribbon"/></svg><svg class="sideribbon r" aria-hidden="true"><use href="#sideribbon"/></svg>
+   <div class="wax" id="wax" aria-hidden="true"></div>
   <div class="cert">
    <div class="cert-in">
     <div class="micro" id="micro"></div>
@@ -350,7 +563,7 @@ section{padding:84px 0}
      <div class="rosette" id="ros-l"><img src="../assets/logos/blueox-store-logo.webp" alt="Blue Ox Cannabis Company badge"></div>
      <div class="cert-c">
       <div class="kick">Gold Certificate</div>
-      <h1>Blue Ox<span>Cannabis Company</span></h1>
+      <h1><span class="big"><span class="gild">Blue Ox</span></span><span>Cannabis Company</span></h1>
       <div class="ribbon">Certified Minnesota Grown</div>
       <p class="certifies">This certifies that there is on deposit at <b>1112 Jackson Avenue, Detroit Lakes</b> a fine supply of Minnesota-grown flower, live rosin &amp; edibles, payable to the bearer of a valid I.D., age twenty-one &amp; over, <b>Monday through Saturday, eleven till seven.</b></p>
       <div class="cert-ctas"><a href="#menu" class="btn btn-ox">View the Menu</a><a href="#visit" class="btn btn-line">Plan a Visit</a></div>
@@ -365,12 +578,13 @@ section{padding:84px 0}
     <div class="micro" id="micro2"></div>
    </div>
   </div>
+  </div>
  </div>
 </section>
 
 <div class="bell">
  <div class="wrap">
-  <svg aria-hidden="true"><use href="#bellicon"/></svg>
+  <button class="bellbox" id="bellbtn" type="button" aria-label="Ring the bell"><svg aria-hidden="true" width="46" height="52"><use href="#bellicon"/></svg><span class="dingtxt">Ding!</span></button>
   <div><h3>Please Ring the Bell</h3><p>Someone will be with you shortly. Your patience is kindly appreciated.</p></div>
   <div class="info"><div class="k">Hours</div><div class="v">Mon – Sat · 11 – 7</div></div>
   <div class="info"><div class="k">Sunday</div><div class="v">Closed</div></div>
@@ -385,7 +599,9 @@ section{padding:84px 0}
  </div>
 </section>
 
+<div class="divider" aria-hidden="true"><i class="ln a"></i><span class="med" data-med><span class="gem"></span></span><i class="ln b"></i></div>
 <section id="menu">
+ <svg class="acan tl" aria-hidden="true"><use href="#acanthus"/></svg><svg class="acan tr" aria-hidden="true"><use href="#acanthus"/></svg>
  <div class="wrap">
   <div class="head"><span class="eyebrow">Current issue</span><h2 class="h2">The Menu</h2><svg class="flour" aria-hidden="true"><use href="#flour"/></svg></div>
   <div class="chips" id="chips">
@@ -397,6 +613,7 @@ section{padding:84px 0}
  </div>
 </section>
 
+<div class="divider" aria-hidden="true"><i class="ln a"></i><span class="med" data-med><span class="gem"></span></span><i class="ln b"></i></div>
 <section id="growers" class="wall">
  <div class="wrap">
   <div class="head"><span class="eyebrow">Under seal</span><h2 class="h2">Certified Growers</h2><svg class="flour" aria-hidden="true"><use href="#flour"/></svg><p class="lede">Every grower on our shelf is a Minnesota outfit we know by name.</p></div>
@@ -408,10 +625,16 @@ section{padding:84px 0}
  </div>
 </section>
 
+<div class="divider" aria-hidden="true"><i class="ln a"></i><span class="med" data-med><span class="gem"></span></span><i class="ln b"></i></div>
 <section id="rules">
  <div class="wrap">
-  <div class="sign reveal">
-   <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+  <div class="reveal" style="max-width:900px;margin:0 auto"><div class="frame sframe">
+   <span class="bevel" aria-hidden="true"></span>
+   <svg class="acan tl" aria-hidden="true"><use href="#acanthus"/></svg><svg class="acan tr" aria-hidden="true"><use href="#acanthus"/></svg>
+   <svg class="acan bl" aria-hidden="true"><use href="#acanthus"/></svg><svg class="acan br" aria-hidden="true"><use href="#acanthus"/></svg>
+   <svg class="cartouche" aria-hidden="true"><use href="#cartouche"/></svg>
+   <svg class="sideribbon l" aria-hidden="true"><use href="#sideribbon"/></svg><svg class="sideribbon r" aria-hidden="true"><use href="#sideribbon"/></svg>
+  <div class="sign">
    <svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg>
    <svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
    <h2>House Rules</h2>
@@ -425,9 +648,11 @@ section{padding:84px 0}
     <div class="rule"><h4><em>VI</em>Growing your own?</h4><p>Adults 21+ may grow at home. Sun Dog Hydroponics, attached to our shop, has lights, tents and nutrients.</p></div>
    </div>
   </div>
+  </div></div>
  </div>
 </section>
 
+<div class="divider" aria-hidden="true"><i class="ln a"></i><span class="med" data-med><span class="gem"></span></span><i class="ln b"></i></div>
 <section id="visit" class="wall">
  <div class="wrap">
   <div class="head"><span class="eyebrow">Pay us a call</span><h2 class="h2">Visit the Counter</h2><svg class="flour" aria-hidden="true"><use href="#flour"/></svg></div>
@@ -444,10 +669,11 @@ section{padding:84px 0}
  </div>
 </section>
 
+<div class="divider" aria-hidden="true"><i class="ln a"></i><span class="med" data-med><span class="gem"></span></span><i class="ln b"></i></div>
 <section class="club">
  <div class="wrap">
-  <span class="eyebrow" style="color:#e9c46a">Members of record</span>
-  <h2 class="h2">Sign the Ledger</h2>
+  <div class="head" style="margin-bottom:0"><span class="eyebrow">Members of record</span>
+  <h2 class="h2 gild" style="-webkit-text-stroke:1px #2a0b08">Sign the Ledger</h2></div>
   <p>New arrivals, grower drops and the occasional deal, sent now and then. Never more than we'd want to read ourselves.</p>
   <form id="club"><input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn btn-gold" type="submit">Sign Me Up</button></form>
   <div class="ok" id="clubOk" aria-live="polite"></div>
@@ -552,6 +778,51 @@ section{padding:84px 0}
  $('more').addEventListener('click',()=>{limit=999;render()});
  $('noteGrid').addEventListener('click',e=>{const t=e.target.closest('.note');if(!t)return;filter=t.dataset.f;limit=12;render();$('menu').scrollIntoView({behavior:'smooth'})});
  render();
+
+
+ /* ---------- embellishment ---------- */
+ // wax seal
+ (function(){
+  let d='';const cx=70,cy=60;
+  for(let i=0;i<=72;i++){const t=i/72*Math.PI*2;const r=50+3.2*Math.sin(7*t)+2.2*Math.sin(13*t+1)+1.4*Math.sin(23*t+2);d+=(i?'L':'M')+(cx+r*Math.cos(t)).toFixed(1)+' '+(cy+r*Math.sin(t)).toFixed(1)}
+  $('wax').innerHTML=`<svg viewBox="0 0 140 160" xmlns="${NS}"><defs><radialGradient id="waxg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#c24a3a"/><stop offset=".55" stop-color="#7d2018"/><stop offset="1" stop-color="#3e0e0a"/></radialGradient><path id="sealarc" d="M70 60 m-37 0 a37 37 0 1 1 74 0 a37 37 0 1 1 -74 0"/></defs>
+   <path d="M50 92 L30 156 L46 146 L56 159 L68 98Z" fill="#4e1411"/><path d="M90 92 L110 156 L94 146 L84 159 L72 98Z" fill="#6e1e1a"/>
+   <path d="M${d.slice(1)}Z" fill="url(#waxg)" stroke="#3e0e0a" stroke-width="1"/>
+   <circle cx="70" cy="60" r="41" fill="none" stroke="#4a100c" stroke-width="2" opacity=".75"/><circle cx="70" cy="60" r="30" fill="#8a2a20" stroke="#4a100c" stroke-width="1.5"/>
+   <text font-family="IM Fell English SC,serif" font-size="9.5" letter-spacing="2.2" fill="#f0b8a6" opacity=".85"><textPath href="#sealarc">BLUE OX · DETROIT LAKES · 21+ · CERTIFIED ·</textPath></text>
+   <text x="70" y="70" text-anchor="middle" font-family="Sancreek,serif" font-size="30" fill="#4a100c">BO</text><text x="69" y="68.5" text-anchor="middle" font-family="Sancreek,serif" font-size="30" fill="#d9705e" opacity=".9">BO</text>
+   <ellipse cx="54" cy="36" rx="14" ry="6" fill="#fff" opacity=".18" transform="rotate(-30 54 36)"/></svg>`;
+ })();
+ // divider medallions
+ document.querySelectorAll('[data-med]').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',rosetteSVG(200,{petals:[[12,18,24],[14,20,26]][i%2],sw:.7,layers:[[98,.2,.7],[80,.18,.8]],color:'#c27a17'}).replace('<svg ','<svg class="r" ')));
+ // watermark rosettes on wall sections
+ [['notes',-140,40,460],['growers',null,30,420],['visit',-120,null,380]].forEach(([id,l,t,sz],i)=>{
+  const sec=$(id);if(!sec)return;const w=document.createElement('div');w.className='wm';
+  w.style.cssText=`width:${sz}px;height:${sz}px;${l!==null?'left:'+l+'px':'right:-140px'};${t!==null?'top:'+t+'px':'bottom:-80px'}`;
+  w.innerHTML=rosetteSVG(400,{color:'#ffffff',sw:.7});sec.prepend(w);
+ });
+ // card corners
+ document.querySelectorAll('.g .in,.ledger .in').forEach(el=>['tl','tr','bl','br'].forEach(c=>el.insertAdjacentHTML('afterbegin',`<svg class="cn ${c}" aria-hidden="true"><use href="#corner"/></svg>`)));
+ // stagger stamp-in
+ document.querySelectorAll('.note').forEach((n,i)=>n.style.setProperty('--d',(i%4)*0.09+Math.floor(i/4)*0.12+'s'));
+ // bell
+ const bb=$('bellbtn');bb.addEventListener('click',()=>{bb.classList.remove('now');void bb.offsetWidth;bb.classList.add('now')});
+ document.querySelector('.bell').addEventListener('mouseenter',()=>{if(!bb.classList.contains('now')){bb.classList.add('now')}});
+ bb.addEventListener('animationend',e=>{if(e.animationName==='ringnow')bb.classList.remove('now')});
+ // tilt + glare
+ const fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function tiltify(sel,max){
+  if(!fine)return;
+  document.addEventListener('mousemove',e=>{
+   const el=e.target.closest(sel);
+   document.querySelectorAll(sel+'.tilting').forEach(o=>{if(o!==el){o.classList.remove('tilting');o.style.transform=''}});
+   if(!el)return;el.classList.add('tilt','tilting');
+   const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');
+   el.style.transform=`perspective(800px) rotateX(${(.5-y)*max}deg) rotateY(${(x-.5)*max}deg) translateY(-4px)`;
+  });
+ }
+ tiltify('.note',12);tiltify('.prod',8);tiltify('.g',6);
 
  /* ---------- misc ---------- */
  $('toggle').onclick=()=>{const o=$('links').classList.toggle('open');$('toggle').setAttribute('aria-expanded',o)};
