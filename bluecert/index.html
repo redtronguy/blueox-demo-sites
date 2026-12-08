@@ -175,7 +175,7 @@ main>.eplate,footer.eplate{margin-left:max(14px,calc((100% - 1240px) / 2));margi
 <div class="demo-bar">Design concept · The Blue Certificate · <a href="../index.html">see all concepts</a></div>
 
 <main>
- <!-- HERO: the artwork and the category links -->
+ <!-- HERO: the artwork and the tax-included ad -->
  <section class="eplate hero" aria-label="Blue Ox Cannabis Company">
   <div class="top">
    <span class="brand"><img src="img/emblem.webp" alt="">Blue Ox</span>
@@ -186,7 +186,24 @@ main>.eplate,footer.eplate{margin-left:max(14px,calc((100% - 1240px) / 2));margi
    <img class="wide" src="img/banner-blend.webp" width="1124" height="688" alt="Blue Ox Cannabis Company: a bearded farmer holding a purple cannabis bud beside a blue ox, framed by cannabis leaves. Handcrafted strains.">
    <img class="sq" src="img/emblem-blend.webp" width="1024" height="1024" alt="Blue Ox Cannabis Company emblem: a bearded farmer holding a purple cannabis bud beside a blue ox. Handcrafted strains.">
   </div>
-  <div class="plaque"><span class="l"></span><h2>Our Menu</h2><span class="r"></span></div>
+  <div class="ad" role="region" aria-labelledby="ad-title">
+  <div class="plaque"><span class="l"></span><h2 id="ad-title">Tax Included</h2><span class="r"></span></div>
+  <p class="sub">No surprises at the counter</p>
+  <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
+  <h3>The price on the tag is <em>the price you pay.</em></h3>
+  <p class="copy" style="margin-top:14px">Every price on our menu, our shelves and our ads already includes tax.</p>
+  <div class="seal">
+   <span class="ros" data-ros></span>
+   <a class="ebtn big" href="https://blueox.dispensary.shop/rec/menu">Shop Now</a>
+   <span class="ros" data-ros></span>
+  </div>
+  <p class="fine">Order ahead online and pick up at 1112 Jackson Ave · Monday – Saturday, 11 AM – 7 PM</p>
+  </div>
+ </section>
+
+ <!-- MENU: category links into Flowhub -->
+ <section class="eplate menu" aria-labelledby="menu-title">
+  <div class="plaque"><span class="l"></span><h2 id="menu-title">Our Menu</h2><span class="r"></span></div>
   <nav aria-label="Shop by category">
   <ul class="box cats">
    <li><a href="https://blueox.dispensary.shop/rec/search?&amp;title=All%20Products"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="13" height="13" rx="2"/><rect x="27" y="8" width="13" height="13" rx="2"/><rect x="8" y="27" width="13" height="13" rx="2"/><rect x="27" y="27" width="13" height="13" rx="2"/></svg><span>All Products</span></a></li>
@@ -201,21 +218,6 @@ main>.eplate,footer.eplate{margin-left:max(14px,calc((100% - 1240px) / 2));margi
    <li><a href="https://blueox.dispensary.shop/rec/search?category=Apparel&amp;title=Apparel"><svg viewBox="0 0 48 48"><path d="M18 8l-10 6 4 8 4-2v20h16V20l4 2 4-8-10-6c-1 3-3 5-6 5s-5-2-6-5z"/></svg><span>Apparel</span></a></li>
   </ul>
   </nav>
- </section>
-
- <!-- AD: tax included + Shop Now -->
- <section class="eplate ad" aria-labelledby="ad-title">
-  <div class="plaque"><span class="l"></span><h2 id="ad-title">Tax Included</h2><span class="r"></span></div>
-  <p class="sub">No surprises at the counter</p>
-  <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
-  <h3>The price on the tag is <em>the price you pay.</em></h3>
-  <p class="copy" style="margin-top:14px">Every price on our menu, our shelves and our ads already includes tax.</p>
-  <div class="seal">
-   <span class="ros" data-ros></span>
-   <a class="ebtn big" href="https://blueox.dispensary.shop/rec/menu">Shop Now</a>
-   <span class="ros" data-ros></span>
-  </div>
-  <p class="fine">Order ahead online and pick up at 1112 Jackson Ave · Monday – Saturday, 11 AM – 7 PM</p>
  </section>
 </main>
 
