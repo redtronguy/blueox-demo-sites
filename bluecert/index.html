@@ -454,8 +454,13 @@ main>.eplate,footer.eplate{margin-left:max(14px,calc((100% - 1240px) / 2));margi
  document.querySelectorAll('[data-ros]').forEach(el=>el.innerHTML=rosette(200,'#6998b5'));
 
  const gate=document.getElementById('gate');
- try{if(localStorage.getItem('bo_age_ok')==='1')gate.classList.add('hidden')}catch(e){}
- document.getElementById('yes').onclick=()=>{try{localStorage.setItem('bo_age_ok','1')}catch(e){}gate.classList.add('hidden')};
+ // Age gate: shown by default in the HTML. Confirming only lasts for this browser session,
+ // so it shows again on every new visit. Add ?agecheck to the URL to force it.
+ const K='bo_age_ok_v2';
+ try{localStorage.removeItem('bo_age_ok')}catch(e){}
+ try{if(/[?&]agecheck/.test(location.search))sessionStorage.removeItem(K);
+  if(sessionStorage.getItem(K)==='1')gate.classList.add('hidden')}catch(e){}
+ document.getElementById('yes').onclick=()=>{try{sessionStorage.setItem(K,'1')}catch(e){}gate.classList.add('hidden')};
  document.getElementById('no').onclick=()=>{document.getElementById('msg').style.display='block'};
 })();
 </script>
