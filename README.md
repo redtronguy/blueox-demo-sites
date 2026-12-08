@@ -9,7 +9,7 @@ Five static demo sites for Blue Ox Cannabis Co. (Detroit Lakes, MN), hosted on G
 | 3. Modern Apothecary | `/modern/` | Cream and cobalt, botanical line art, education-first |
 | 4. The Grand Parlor | `/deco/` | 1920s Art Deco: black, gold foil, sunbursts, skyline; all ornament is CSS/SVG. Three pages: home, `shop.html` storefront and `about.html` |
 | 5. The Gold Certificate | `/gold/` | Engraved bank-note certificate (direction picked from the Codex mockups in `gold/mockups/`, PR #2). The hero is the engraved plate artwork (`gold/art/`) with real links over its lettering; on phones it switches to a cropped plate plus HTML buttons. Everything below is HTML/CSS/SVG styled to match: guilloché paper, certificate panels, engraved oxblood buttons |
-| 6. Simple Launchpad | `/simple/` | Extremely simple single page: hero artwork (`simple/img/`), one shop button, and tiles linking to each Flowhub menu category (All Products, Deals, Flower, Preroll, Vapes, Edibles, Concentrates, CBD, Accessories, Apparel). Colors: #6998b5 steel blue, #011838 navy, #d4ded3 sage text |
+| 6. Simple Launchpad | `/simple/` | Extremely simple single page. Hero: artwork (`simple/img/`) with links to each Flowhub menu category (All Products, Deals, Flower, Preroll, Vapes, Edibles, Concentrates, CBD, Accessories, Apparel). Below it, an ad band: tax included in every advertised price, plus a big Shop Now button. Brand colors #6998b5 and #8ebcd7, with navy #011838 for text and contrast |
 
 The root `index.html` is a picker page that links to all five.
 
