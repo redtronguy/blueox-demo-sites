@@ -72,8 +72,10 @@ main>.eplate,footer.eplate{margin-left:max(14px,calc((100% - 1240px) / 2));margi
 .top .brand{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--ink);letter-spacing:.1em}
 .top .brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px var(--sky),0 0 0 3px var(--line)}
 .top .open{padding:3px 12px;border:1px solid var(--steel);box-shadow:inset 0 0 0 2px #fbf4e4,inset 0 0 0 3px var(--line)}
-.art{padding:12px}
-.art img{width:100%}
+/* the artwork is printed straight onto the plate: its parchment was turned white
+   (art/build/blend_hero.py), so multiply drops it and the plate's paper shows through */
+.art{margin:-6px -10px 0}
+.art img{width:100%;mix-blend-mode:multiply}
 .art .sq{display:none}
 .hero .plaque{margin-top:22px}
 .cats{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);padding:10px;margin-top:6px}
@@ -132,7 +134,7 @@ main>.eplate,footer.eplate{margin-left:max(14px,calc((100% - 1240px) / 2));margi
  .plaque{--ph:min(calc(64px * var(--ps,1)),10.5cqw)}
  .plaque .l{width:calc(var(--ph) * 1.9)}.plaque .r{width:calc(var(--ph) * 1.82)}
  .art .wide{display:none}.art .sq{display:block}
- .art{padding:8px}
+ .art{margin:-4px -6px 0}
  .top{justify-content:center;text-align:center}
  .top .addr{display:none}
  .cats{padding:8px}
@@ -180,9 +182,9 @@ main>.eplate,footer.eplate{margin-left:max(14px,calc((100% - 1240px) / 2));margi
    <span class="addr">1112 Jackson Ave · Detroit Lakes</span>
    <span class="open">Open Mon – Sat · 11 – 7</span>
   </div>
-  <div class="box art">
-   <img class="wide" src="img/banner.webp" width="1124" height="688" alt="Blue Ox Cannabis Company: a bearded farmer holding a purple cannabis bud beside a blue ox, framed by cannabis leaves. Handcrafted strains.">
-   <img class="sq" src="img/emblem.webp" width="1024" height="1024" alt="Blue Ox Cannabis Company emblem: a bearded farmer holding a purple cannabis bud beside a blue ox. Handcrafted strains.">
+  <div class="art">
+   <img class="wide" src="img/banner-blend.webp" width="1124" height="688" alt="Blue Ox Cannabis Company: a bearded farmer holding a purple cannabis bud beside a blue ox, framed by cannabis leaves. Handcrafted strains.">
+   <img class="sq" src="img/emblem-blend.webp" width="1024" height="1024" alt="Blue Ox Cannabis Company emblem: a bearded farmer holding a purple cannabis bud beside a blue ox. Handcrafted strains.">
   </div>
   <div class="plaque"><span class="l"></span><h2>Our Menu</h2><span class="r"></span></div>
   <nav aria-label="Shop by category">
