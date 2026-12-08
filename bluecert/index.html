@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Ox Cannabis Company · The Blue Certificate · Detroit Lakes, MN</title>
+<meta name="description" content="Blue Ox Cannabis Company, 1112 Jackson Ave, Detroit Lakes, MN. Handcrafted strains. All prices include tax. Adults 21+.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/logos/blueox-store-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout of the Simple Launchpad, dressed in the Gold Certificate's engraved plate.
+   The frame and plaques are the Gold Certificate's own artwork, re-inked in the brand blues. */
+:root{
+ --fs:1;
+ --sky:#8ebcd7;      /* brand light blue */
+ --steel:#6998b5;    /* brand blue */
+ --ink:#011838;      /* navy ink */
+ --ink2:#1d3a55;
+ --muted:#4a6680;
+ --line:#2f5574;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 "Libre Caslon Text",Georgia,serif;color:var(--ink);background:var(--sky)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.demo-bar{background:var(--ink);color:#dcebf4;text-align:center;font-size:13px;padding:7px 12px}
+.demo-bar a{color:var(--sky)}
+
+/* engraved plate (9-slice of the certificate frame) */
+.eplate{position:relative;max-width:1240px;margin:calc(16px * var(--fs)) auto 0;
+ border-style:solid;border-width:calc(64px * var(--fs));border-color:transparent;
+ border-image:url("art/frame.png") 128 / calc(128px * var(--fs)) / 0 stretch;
+ background:radial-gradient(ellipse at 50% 38%,#fbf4e4 0%,#f4e7cc 60%,#e9d6b2 100%) padding-box;
+ padding:calc(56px * var(--fs) + 14px) calc(64px * var(--fs) + 18px);container-type:inline-size}
+.eplate::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--g-field);background-size:360px 130px}
+.eplate>*{position:relative}
+main>.eplate,footer.eplate{margin-left:max(14px,calc((100% - 1240px) / 2));margin-right:max(14px,calc((100% - 1240px) / 2))}
+
+/* plaque headings */
+.plaque{--ph:min(calc(64px * var(--ps,1)),8.4cqw);display:flex;justify-content:center;align-items:stretch;height:var(--ph);margin:0 auto 10px;max-width:100%}
+.plaque .l,.plaque .r{flex:none;background:center/100% 100% no-repeat}
+.plaque .l{width:calc(var(--ph) * 2.357);background-image:url("art/plaque-l.png")}
+.plaque .r{width:calc(var(--ph) * 2.257);background-image:url("art/plaque-r.png")}
+.plaque h2{background:url("art/plaque-m.png") center/auto 100% repeat-x;display:flex;align-items:center;padding:0 6px 1px;
+ font:700 calc(var(--ph) * .42) "Libre Caslon Text",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);white-space:nowrap;text-shadow:0 1px 0 rgba(255,250,235,.8)}
+.sub{text-align:center;color:var(--ink2);max-width:42em;margin:4px auto 0;font-style:italic}
+.rule{display:block;width:min(560px,86%);height:14px;margin:16px auto 24px;color:var(--steel)}
+
+/* double-rule boxes */
+.box{position:relative;background:rgba(253,249,238,.9);box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 4px rgba(253,249,238,.9),inset 0 0 0 5px var(--steel),inset 0 0 0 7px rgba(253,249,238,.9),inset 0 0 0 8px rgba(47,85,116,.55)}
+
+/* engraved buttons, re-inked */
+.ebtn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 30px;text-decoration:none;border:0;
+ font:700 15px "Libre Caslon Text",serif;letter-spacing:.12em;text-transform:uppercase;color:#eef6fb;
+ background:linear-gradient(var(--sky),var(--steel));clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);text-shadow:0 1px 0 #000a1a}
+.ebtn::before{content:"";position:absolute;inset:2.5px;z-index:-1;clip-path:polygon(12.5px 0,calc(100% - 12.5px) 0,100% 50%,calc(100% - 12.5px) 100%,12.5px 100%,0 50%);
+ background:repeating-linear-gradient(115deg,rgba(0,0,0,.14) 0 1px,transparent 1px 2.6px),linear-gradient(#24496a,#0b2643)}
+.ebtn:hover::before{background:repeating-linear-gradient(115deg,rgba(0,0,0,.12) 0 1px,transparent 1px 2.6px),linear-gradient(#3a6789,#17395a)}
+.ebtn.light{color:var(--ink);text-shadow:none}
+.ebtn.light::before{background:repeating-linear-gradient(115deg,rgba(47,85,116,.09) 0 1px,transparent 1px 2.6px),linear-gradient(#fdf8ec,#efe2c4)}
+
+/* ===== HERO ===== */
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:16px;border-bottom:3px double var(--steel);
+ font:700 13.5px "Libre Caslon Text",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.top .brand{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--ink);letter-spacing:.1em}
+.top .brand img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px var(--sky),0 0 0 3px var(--line)}
+.top .open{padding:3px 12px;border:1px solid var(--steel);box-shadow:inset 0 0 0 2px #fbf4e4,inset 0 0 0 3px var(--line)}
+.art{padding:12px}
+.art img{width:100%}
+.art .sq{display:none}
+.hero .plaque{margin-top:22px}
+.cats{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);padding:10px;margin-top:6px}
+.cats li{position:relative}
+.cats li:not(:nth-child(5n+1))::before{content:"";position:absolute;left:0;top:22%;height:56%;border-left:1.5px solid var(--line);opacity:.6}
+.cats li:nth-child(n+6)::after{content:"";position:absolute;top:0;left:12%;right:12%;border-top:1px solid rgba(47,85,116,.35)}
+.cats a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px 14px;text-decoration:none;
+ font:700 14.5px "Libre Caslon Text",serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transition:background .15s,color .15s}
+.cats svg{width:30px;height:30px;stroke:var(--steel);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
+.cats a:hover,.cats a:focus-visible{background:rgba(142,188,215,.28);outline:none}
+.cats a:hover svg{stroke:var(--ink)}
+.cats a:hover span{box-shadow:inset 0 -2px 0 var(--steel)}
+
+/* ===== AD ===== */
+.ad{text-align:center}
+.ad h3{font:700 clamp(30px,5.2cqw,58px)/1.12 "Libre Caslon Text",serif;color:var(--ink);max-width:16em;margin:6px auto 0;letter-spacing:.01em}
+.ad h3 em{font-style:italic;color:var(--steel)}
+.ad .copy{font-size:clamp(16px,1.9cqw,19px);color:var(--ink2);max-width:36em;margin:0 auto}
+.seal{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px;max-width:760px;margin:30px auto 0}
+.seal .ros{width:96px;height:96px;opacity:.9}
+.seal .ros:last-child{justify-self:start}.seal .ros:first-child{justify-self:end}
+.ebtn.big{min-height:84px;padding:18px 74px;font-size:clamp(20px,2.6cqw,28px);letter-spacing:.16em;clip-path:polygon(24px 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,24px 100%,0 50%)}
+.ebtn.big::before{inset:3.5px;clip-path:polygon(21px 0,calc(100% - 21px) 0,100% 50%,calc(100% - 21px) 100%,21px 100%,0 50%)}
+.fine{font-size:14px;font-style:italic;color:var(--muted);margin-top:18px}
+
+/* ===== footer ===== */
+.foot{--ps:.7;text-align:center;margin-bottom:16px}
+.foot .line{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;font:700 13.5px "Libre Caslon Text",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:16px}
+.foot .line a{text-decoration:none;border-bottom:1px solid var(--steel)}
+.legal{font-size:12.5px;line-height:1.7;color:var(--ink2);max-width:980px;margin:0 auto;text-align:left}
+.legal strong{color:var(--ink)}
+
+/* ===== age gate ===== */
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(1,24,56,.82);backdrop-filter:blur(4px);overflow:auto}
+.gate.hidden{display:none}
+.gate .eplate{width:min(600px,100%);margin:0;text-align:center;--ps:.8}
+.gate .badge{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--sky),0 0 0 4px #fbf4e4,0 0 0 5px var(--line)}
+.gate .under{font:700 clamp(17px,3vw,21px)/1.4 "Libre Caslon Text",serif;letter-spacing:.1em;text-transform:uppercase;margin:4px 0 24px;color:var(--ink2)}
+.gate .under b{color:var(--steel);font-size:1.3em}
+.gate .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.gate .msg{display:none;margin-top:14px;font-style:italic}
+
+/* ===== responsive ===== */
+@media (max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}
+ .cats li::before,.cats li::after{display:none}
+ .cats li:nth-child(even)::before{display:block;content:"";position:absolute;left:0;top:22%;height:56%;border-left:1.5px solid var(--line);opacity:.6}
+ .cats li:nth-child(n+3)::after{display:block;content:"";position:absolute;top:0;left:12%;right:12%;border-top:1px solid rgba(47,85,116,.35)}
+ .cats a{flex-direction:row;justify-content:center;gap:10px;padding:14px 4px}
+ .cats svg{width:24px;height:24px}
+}
+@media (max-width:640px){
+ :root{--fs:.5}
+ body{font-size:16px}
+ main>.eplate,footer.eplate{margin-left:6px;margin-right:6px}
+ .eplate{padding:26px 12px 24px;--ps:.62}
+ .plaque{--ph:min(calc(64px * var(--ps,1)),10.5cqw)}
+ .plaque .l{width:calc(var(--ph) * 1.9)}.plaque .r{width:calc(var(--ph) * 1.82)}
+ .art .wide{display:none}.art .sq{display:block}
+ .art{padding:8px}
+ .top{justify-content:center;text-align:center}
+ .top .addr{display:none}
+ .cats{padding:8px}
+ .cats a{flex-direction:column;gap:5px;font-size:12px;letter-spacing:.05em;padding:12px 2px}
+ .seal{grid-template-columns:1fr;gap:0}
+ .seal .ros{display:none}
+ .ebtn.big{padding:16px 46px;min-height:72px}
+ .gate .eplate{--ps:.6}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="rule" viewBox="0 0 560 14">
+   <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M10 7 H244" stroke-width="1.1"/><path d="M316 7 H550" stroke-width="1.1"/>
+    <path d="M244 7 C252 7 255 2 262 2 C269 2 270 8 265 9.5 C261 11 259 6 263 5" stroke-width="1.2"/>
+    <path d="M316 7 C308 7 305 2 298 2 C291 2 290 8 295 9.5 C299 11 301 6 297 5" stroke-width="1.2"/>
+   </g>
+   <path d="M280 1 L285.5 7 L280 13 L274.5 7 Z" fill="currentColor"/><circle cx="5" cy="7" r="2" fill="currentColor"/><circle cx="555" cy="7" r="2" fill="currentColor"/>
+  </symbol>
+ </defs>
+</svg>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+ <div class="eplate">
+  <img class="badge" src="img/emblem.webp" alt="Blue Ox Cannabis Company">
+  <div class="plaque"><span class="l"></span><h2 id="gate-title">Adults Only</h2><span class="r"></span></div>
+  <p class="under">No persons under <b>21</b> allowed</p>
+  <div class="ctas"><button class="ebtn" id="yes" type="button">I'm 21 or older · Enter</button><button class="ebtn light" id="no" type="button">Not yet</button></div>
+  <p class="msg" id="msg">Come back and see us when you're 21.</p>
+ </div>
+</div>
+
+<div class="demo-bar">Design concept · The Blue Certificate · <a href="../index.html">see all concepts</a></div>
+
+<main>
+ <!-- HERO: the artwork and the category links -->
+ <section class="eplate hero" aria-label="Blue Ox Cannabis Company">
+  <div class="top">
+   <span class="brand"><img src="img/emblem.webp" alt="">Blue Ox</span>
+   <span class="addr">1112 Jackson Ave · Detroit Lakes</span>
+   <span class="open">Open Mon – Sat · 11 – 7</span>
+  </div>
+  <div class="box art">
+   <img class="wide" src="img/banner.webp" width="1124" height="688" alt="Blue Ox Cannabis Company: a bearded farmer holding a purple cannabis bud beside a blue ox, framed by cannabis leaves. Handcrafted strains.">
+   <img class="sq" src="img/emblem.webp" width="1024" height="1024" alt="Blue Ox Cannabis Company emblem: a bearded farmer holding a purple cannabis bud beside a blue ox. Handcrafted strains.">
+  </div>
+  <div class="plaque"><span class="l"></span><h2>Our Menu</h2><span class="r"></span></div>
+  <nav aria-label="Shop by category">
+  <ul class="box cats">
+   <li><a href="https://blueox.dispensary.shop/rec/search?&amp;title=All%20Products"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="13" height="13" rx="2"/><rect x="27" y="8" width="13" height="13" rx="2"/><rect x="8" y="27" width="13" height="13" rx="2"/><rect x="27" y="27" width="13" height="13" rx="2"/></svg><span>All Products</span></a></li>
+   <li><a href="https://blueox.dispensary.shop/rec/deals?&amp;title=Deals"><svg viewBox="0 0 48 48"><path d="M24 6H40v16L22 40 8 26z"/><circle cx="33" cy="14" r="2.5"/></svg><span>Deals</span></a></li>
+   <li><a href="https://blueox.dispensary.shop/rec/search?category=Flower&amp;title=Flower"><svg viewBox="0 0 48 48"><path d="M24 42V24"/><path d="M24 24c0-8 0-14 0-18 3 5 4 11 0 18z"/><path d="M24 24c-5-6-10-9-16-10 2 6 8 10 16 10z"/><path d="M24 24c5-6 10-9 16-10-2 6-8 10-16 10z"/><path d="M24 26c-5 0-10 2-13 6 5 1 10-1 13-6z"/><path d="M24 26c5 0 10 2 13 6-5 1-10-1-13-6z"/></svg><span>Flower</span></a></li>
+   <li><a href="https://blueox.dispensary.shop/rec/search?category=Preroll&amp;title=Preroll"><svg viewBox="0 0 48 48"><path d="M10 34 34 10l5 5-24 24z"/><path d="M30 14l5 5"/><path d="M38 8c2-2 4-1 4 1M41 5c2-1 3 0 3 2"/></svg><span>Preroll</span></a></li>
+   <li><a href="https://blueox.dispensary.shop/rec/search?category=Vapes&amp;title=Vapes"><svg viewBox="0 0 48 48"><rect x="19" y="14" width="10" height="28" rx="3"/><path d="M22 14V8h4v6"/><path d="M19 30h10"/></svg><span>Vapes</span></a></li>
+   <li><a href="https://blueox.dispensary.shop/rec/search?category=Edibles&amp;title=Edibles"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><circle cx="18" cy="20" r="1.8"/><circle cx="28" cy="18" r="1.8"/><circle cx="27" cy="29" r="1.8"/><circle cx="19" cy="29" r="1.8"/></svg><span>Edibles</span></a></li>
+   <li><a href="https://blueox.dispensary.shop/rec/search?category=Concentrates&amp;title=Concentrates"><svg viewBox="0 0 48 48"><path d="M24 6c6 9 11 15 11 22a11 11 0 0 1-22 0c0-7 5-13 11-22z"/><path d="M19 30a5 5 0 0 0 5 5"/></svg><span>Concentrates</span></a></li>
+   <li><a href="https://blueox.dispensary.shop/rec/search?category=CBD&amp;title=CBD"><svg viewBox="0 0 48 48"><path d="M20 6h8v6l6 6v22a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V18l6-6z"/><path d="M14 24h20M14 34h20"/></svg><span>CBD</span></a></li>
+   <li><a href="https://blueox.dispensary.shop/rec/search?category=Accessories&amp;title=Accessories"><svg viewBox="0 0 48 48"><rect x="12" y="20" width="24" height="20" rx="3"/><path d="M18 20v-4a6 6 0 0 1 12 0v4"/><path d="M24 28v4"/></svg><span>Accessories</span></a></li>
+   <li><a href="https://blueox.dispensary.shop/rec/search?category=Apparel&amp;title=Apparel"><svg viewBox="0 0 48 48"><path d="M18 8l-10 6 4 8 4-2v20h16V20l4 2 4-8-10-6c-1 3-3 5-6 5s-5-2-6-5z"/></svg><span>Apparel</span></a></li>
+  </ul>
+  </nav>
+ </section>
+
+ <!-- AD: tax included + Shop Now -->
+ <section class="eplate ad" aria-labelledby="ad-title">
+  <div class="plaque"><span class="l"></span><h2 id="ad-title">Tax Included</h2><span class="r"></span></div>
+  <p class="sub">No surprises at the counter</p>
+  <svg class="rule" aria-hidden="true"><use href="#rule"/></svg>
+  <h3>The price on the tag is <em>the price you pay.</em></h3>
+  <p class="copy" style="margin-top:14px">Every price on our menu, our shelves and our ads already includes tax.</p>
+  <div class="seal">
+   <span class="ros" data-ros></span>
+   <a class="ebtn big" href="https://blueox.dispensary.shop/rec/menu">Shop Now</a>
+   <span class="ros" data-ros></span>
+  </div>
+  <p class="fine">Order ahead online and pick up at 1112 Jackson Ave · Monday – Saturday, 11 AM – 7 PM</p>
+ </section>
+</main>
+
+<footer class="eplate foot">
+ <div class="plaque"><span class="l"></span><h2>Blue Ox Cannabis Co.</h2><span class="r"></span></div>
+ <div class="line"><a href="https://www.google.com/maps/search/?api=1&amp;query=1112%20Jackson%20Avenue%20Detroit%20Lakes%20MN%2056501">1112 Jackson Ave · Detroit Lakes, MN</a><span>Mon – Sat 11 AM – 7 PM</span><a href="tel:+12189979859">(218) 997-9859</a><a href="mailto:blueoxthc@gmail.com">blueoxthc@gmail.com</a><span>Adults 21+ Only</span></div>
+ <p class="legal"><strong>Warning:</strong> Cannabis products are not for use by anyone under the age of 21. Cannabis use may cause drowsiness, affect focus, reaction time, and decision-making. These products are not evaluated or approved by the FDA. Pregnant people should avoid cannabis due to the risk of low birth weight, premature birth, stillbirth, and harm to fetal brain development. Keep out of reach of children. Poison Control: 1-800-222-1222.<br>
+ Minnesota OCM license MICRO-L24-000333-01-AUR · Demo concept.</p>
+</footer>
+
+<script>
+(function(){
+ const NS='http://www.w3.org/2000/svg',root=document.documentElement.style;
+ function waves(w,h,lines,amp,color,sw){let p='';for(let j=0;j<lines;j++){const off=j/lines*Math.PI*2;let d='';for(let x=0;x<=w;x+=2){const y=h/2+Math.sin(x/w*Math.PI*2+off)*amp*Math.cos(j*.9)+Math.sin(x/w*Math.PI*4-off)*amp*.35;d+=(x?'L':'M')+x+' '+y.toFixed(2)}p+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="${sw}"/>`}
+  return 'url("data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="${NS}" width="${w}" height="${h}">${p}</svg>`)+'")'}
+ root.setProperty('--g-field',waves(360,130,12,44,'rgba(105,152,181,.16)',.6));
+ function rosette(size,color){const c=size/2;let s='';[[18,.2,.75],[24,.17,.82]].forEach(([k,rr,dd],li)=>{const R0=c*(li?0.82:0.97),amp=R0*rr,base=R0-amp;for(let pass=0;pass<2;pass++){let d='';const ph=pass*Math.PI/k;for(let i=0;i<=k*40;i++){const t=i/(k*40)*Math.PI*2,r=base+amp*Math.cos(k*t+ph)*dd+amp*(1-dd)*Math.cos(2*k*t);d+=(i?'L':'M')+(c+r*Math.cos(t)).toFixed(2)+' '+(c+r*Math.sin(t)).toFixed(2)}s+=`<path d="${d}Z" fill="none" stroke="${color}" stroke-width=".6"/>`}});
+  return `<svg xmlns="${NS}" viewBox="0 0 ${size} ${size}" aria-hidden="true">${s}<circle cx="${c}" cy="${c}" r="${c*.99}" fill="none" stroke="${color}" stroke-width="1"/></svg>`}
+ document.querySelectorAll('[data-ros]').forEach(el=>el.innerHTML=rosette(200,'#6998b5'));
+
+ const gate=document.getElementById('gate');
+ try{if(localStorage.getItem('bo_age_ok')==='1')gate.classList.add('hidden')}catch(e){}
+ document.getElementById('yes').onclick=()=>{try{localStorage.setItem('bo_age_ok','1')}catch(e){}gate.classList.add('hidden')};
+ document.getElementById('no').onclick=()=>{document.getElementById('msg').style.display='block'};
+})();
+</script>
+</body>
+</html>
