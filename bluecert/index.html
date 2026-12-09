@@ -190,7 +190,7 @@ main>.eplate,footer.eplate{margin-left:max(14px,calc((100% - 1240px) / 2));margi
 .plaque{--ph:min(calc(64px * var(--ps,1)),8.4cqw);display:flex;justify-content:center;align-items:stretch;height:var(--ph);margin:0 auto 10px;max-width:100%}
 .plaque .l,.plaque .r{flex:none;background:center/100% 100% no-repeat}
 .plaque .l{width:calc(var(--ph) * 2.538);background-image:url("art/plaque-l.png")}
-.plaque .r{width:calc(var(--ph) * 2.431);background-image:url("art/plaque-r.png")}
+.plaque .r{width:calc(var(--ph) * 2.538);background-image:url("art/plaque-r2.png")}
 .plaque h2,.plaque .pt{background:url("art/plaque-m.png") center/auto 100% repeat-x;display:flex;align-items:center;padding:0 6px 1px;
  font:700 calc(var(--ph) * .42) "Libre Caslon Text",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);white-space:nowrap;text-shadow:0 1px 0 rgba(255,250,235,.8)}
 .sub{text-align:center;color:var(--ink2);max-width:42em;margin:4px auto 0;font-style:italic}
@@ -264,6 +264,9 @@ main>.eplate,footer.eplate{margin-left:max(14px,calc((100% - 1240px) / 2));margi
 /* ===== footer ===== */
 .foot{--ps:.7;text-align:center;margin-bottom:16px}
 .foot .line{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;font:700 13.5px "Libre Caslon Text",serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:16px}
+.foot .map{max-width:760px;margin:0 auto 18px;padding:8px}
+.foot .map iframe{display:block;width:100%;height:240px;border:0}
+.foot .near{font-style:italic;color:var(--ink2);margin:0 0 12px}
 .foot .line a{text-decoration:none;border-bottom:1px solid var(--steel)}
 .legal{font-size:12.5px;line-height:1.7;color:var(--ink2);max-width:980px;margin:0 auto;text-align:left}
 .legal strong{color:var(--ink)}
@@ -420,6 +423,8 @@ main>.eplate,footer.eplate{margin-left:max(14px,calc((100% - 1240px) / 2));margi
 <footer class="eplate foot">
  <div class="plaque"><span class="l"></span><h2>Blue Ox Cannabis Co.</h2><span class="r"></span></div>
  <div class="line"><a href="https://www.google.com/maps/search/?api=1&amp;query=1112%20Jackson%20Avenue%20Detroit%20Lakes%20MN%2056501">1112 Jackson Ave · Detroit Lakes, MN</a><span>Mon – Sat 11 AM – 7 PM</span><a href="tel:+12189979859">(218) 997-9859</a><a href="mailto:blueoxthc@gmail.com">blueoxthc@gmail.com</a><span>Adults 21+ Only</span></div>
+ <p class="near">Next door to Sun Dog Hydroponics on Jackson Ave.</p>
+ <div class="box map"><iframe src="https://www.google.com/maps?q=1112+Jackson+Ave,+Detroit+Lakes,+MN+56501&amp;output=embed" loading="lazy" title="Map: Blue Ox Cannabis Company, 1112 Jackson Ave, Detroit Lakes, MN" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
  <p class="legal"><strong>Warning:</strong> Cannabis products are not for use by anyone under the age of 21. Cannabis use may cause drowsiness, affect focus, reaction time, and decision-making. These products are not evaluated or approved by the FDA. Pregnant people should avoid cannabis due to the risk of low birth weight, premature birth, stillbirth, and harm to fetal brain development. Keep out of reach of children. Poison Control: 1-800-222-1222.<br>
  Minnesota OCM license MICRO-L24-000333-01-AUR · Demo concept.</p>
 </footer>
