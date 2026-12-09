@@ -7,7 +7,7 @@ OUT="$(realpath -m "${2:-blueox-concept7-wix.zip}")"
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/img" "$TMP/art" "$TMP/assets/logos"
-cp "$SRC"/img/{banner-blend.webp,emblem-blend.webp,emblem.webp,og-share.jpg} "$TMP/img/"
+cp "$SRC"/img/{art-wide.webp,art-sq.webp,emblem.webp,og-share.jpg} "$TMP/img/"
 cp "$SRC"/art/{frame.png,plaque-l.png,plaque-m.png,plaque-r.png} "$TMP/art/"
 cp "$SRC/../assets/logos/blueox-store-logo.png" "$TMP/assets/logos/"
 sed -e 's#"\.\./assets/#"assets/#g' \
