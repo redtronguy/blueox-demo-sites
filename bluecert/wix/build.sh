@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds a zip of Concept 7 for wix.com/headless/drop.
 # Usage: BUILD=v7-short-note bluecert/wix/build.sh [https://www.hisdomain.com] [out.zip]
-# BUILD becomes the zip name, a ?v= cache-buster on every asset, and a marker in the page.
+# BUILD becomes the zip name, a ?v= cache-buster on every asset, and an HTML comment in <head>.
 set -euo pipefail
 DOMAIN="${1:-https://blueoxthc.com}"; DOMAIN="${DOMAIN%/}"
 BUILD="${BUILD:-dev}"; STAMP="$(date -u +%F)"
@@ -18,8 +18,7 @@ sed -e 's#"\.\./assets/#"assets/#g' \
     -e "s#https://blueoxthc.com#${DOMAIN}#g" \
     -e "s#\(src\|href\)=\"\(img\|art\|assets\)/\([^\"?]*\)\"#\1=\"\2/\3?v=${BUILD}\"#g" \
     -e "s#url(\"\(art\|img\)/\([^\"?]*\)\")#url(\"\1/\2?v=${BUILD}\")#g" \
-    -e "s#<head>#<head>\n<!-- build ${BUILD} ${STAMP} -->\n<meta name=\"build\" content=\"${BUILD} ${STAMP}\">#" \
-    -e "s#Demo concept\.#Build ${BUILD} · ${STAMP}.#" \
+    -e "s#<head>#<head>\n<!-- build ${BUILD} ${STAMP} -->#" \
     "$SRC/index.html" > "$TMP/index.html"
 sed "s#https://blueoxthc.com#${DOMAIN}#g" "$SRC/wix/robots.txt" > "$TMP/robots.txt"
 sed -e "s#https://blueoxthc.com#${DOMAIN}#g" -e "s#LASTMOD#$(date -u +%F)#" "$SRC/wix/sitemap.xml" > "$TMP/sitemap.xml"
